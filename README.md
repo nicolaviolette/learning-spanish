@@ -6,14 +6,16 @@ Ein kleines 3D-Dorf im Browser, in dem jedes Ding sein spanisches Wort trägt. Z
 
 ## Was drin ist
 
-Eine Geschichte in 23 Episoden – im Stil von *Life is Strange*: Deine Oma Carmen hat dir ein Haus in einem weißen Dorf in Andalusien hinterlassen und ein Exemplar von *El principito*, dem sieben Zeichnungen fehlen. Du suchst sie Ort für Ort – im Dorf, auf dem Land, in der Wüste und auf den Planeten aus dem Buch.
+Eine Geschichte in 32 Episoden – im Stil von *Life is Strange*: Deine Oma Carmen hat dir ein Haus in einem weißen Dorf in Andalusien hinterlassen und ein Exemplar von *El principito*, dem sieben Zeichnungen fehlen. Du suchst sie Ort für Ort – im Dorf, in Schule, Tapas-Bar und auf der Feria, an der Küste, auf dem Land, im Zug, im Gebirge, in der Wüste und auf den Planeten aus dem Buch.
 
 - **Ruhiges Tempo:** Jede Episode bringt etwa 10 neue Wörter. Nur Dinge, die gerade zur Geschichte gehören, leuchten.
 - **Reine Vokabeln:** Wort, Artikel, Übersetzung, Aussprache und ein Beispielsatz – keine Konjugationstabellen.
 - **Ziele mit Wegweiser:** Oben links steht immer das nächste Ziel (auf Spanisch), ein gelber Stern zeigt die Richtung.
 - **Tagebuch:** Nach jeder Episode ein kurzer Eintrag auf Spanisch mit den neuen Wörtern – Lesetraining fürs Buch.
 - **Kleine Wiederholungen:** höchstens 5 Wörter auf einmal, in wachsenden Abständen.
-- **Echte Orte als Vorbild:** Frigiliana (weißes Dorf), Mercado Central de Valencia, Rosaleda del Retiro, die Windmühlen von Consuegra, die Wüste von Tabernas, das Observatorium Calar Alto und die Vulkane von Timanfaya.
+- **Echte Orte als Vorbild:** Frigiliana (weißes Dorf), Mercado Central de Valencia, Rosaleda del Retiro, die Tapas-Bars von Granada, die Feria de Abril in Sevilla, Nerja mit dem Balcón de Europa, die Windmühlen von Consuegra, die Sierra Nevada mit dem Mulhacén, die Wüste von Tabernas, das Observatorium Calar Alto und die Vulkane von Timanfaya.
+- **Reisen:** Bus zwischen Dorf, Küste, Land und Wüste; Zug vom Land in die Sierra Nevada und in die Wüste; mit den Vögeln zu den Planeten.
+- **Checkpoints:** Jede erreichte Episode lässt sich neu starten; Spielstände lassen sich als Code oder Datei mitnehmen.
 
 ## Aufbau
 
@@ -24,7 +26,8 @@ Die Website ist eine einzige Datei: `index.html`. Sie wird aus den Quellen in `s
 | `src/story.js` | Die Geschichte: Episoden, Ziele, Dialoge, Tagebuch |
 | `src/data.js` | Wörterbuch (mit Principito-Kapiteln und Beispielsätzen) |
 | `src/models.js` | 3D-Modelle und Spielfigur |
-| `src/world.js` | Orte, Platzierungen und Figuren |
+| `src/world.js` | Orte, Platzierungen und Figuren (Dorf, Land, Wüste, Planeten) |
+| `src/world2.js` | Erweiterung: Schule, Tapas-Bar, Feria, Küste, Zug, Sierra Nevada |
 | `src/engine.js` | 3D-Engine: Szene, Bewegung, Kamera |
 | `src/ui.js` | Story-Ablauf, Lernsystem, Oberfläche |
 | `src/template.html` | HTML und CSS |

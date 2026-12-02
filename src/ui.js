@@ -1,4 +1,5 @@
 // ===== Story-Modus: Ziele, Freischalten, Lernen =====
+if(S.story)migrateStory(S.story);
 const CH=()=>STORY[Math.min(S.story.ch,STORY.length-1)];
 const STEP=()=>{if(!S.story||S.story.fin)return null;return CH().steps[S.story.step]||null};
 let AV=new Set(),targets=[];
@@ -12,7 +13,8 @@ function npcInStory(id){if(S.story.fin)return true;for(let i=0;i<=REACH()&&i<STO
 function eligible(ob){if(targets.includes(ob))return true;if(ob.kind==='npc')return npcInStory(ob.npc)||(ob.npc==='pio'&&regionUnlocked('farmacia'));if(ob.kind==='door')return true;return ob.words.some(k=>AV.has(k))}
 function refreshTargets(){const s=STEP();const list=REGOBJ[curReg.id]||[];targets=[];if(!s)return;
  if(s.f)targets=list.filter(o=>o.words.includes(s.f));else if(s.talk)targets=list.filter(o=>o.npc===s.talk);
- else if(s.at)targets=s.at[0]==='#'?list.filter(o=>o.o.tag===s.at.slice(1)):list.filter(o=>o.words.includes(s.at))}
+ else if(s.at)targets=s.at[0]==='#'?list.filter(o=>o.o.tag===s.at.slice(1)):list.filter(o=>o.words.includes(s.at));
+ if(!targets.length&&(s.go||s.f||s.talk)){if(curReg.id==='bus'&&s.go)targets=list.filter(o=>o.o.tag==='bell');else if(curReg.id==='tren'&&s.go)targets=list.filter(o=>o.o.tag==='door-tren');else if(curReg.env==='in'||curReg.id==='feria')targets=list.filter(o=>o.kind==='door')}}
 function storyRegion(){if(!S.story)return;const s=STEP();if(s&&s.go===curReg.id){completeStep();return}refreshTargets()}
 // ---------- Ziel-Marker ----------
 let marker=null;const tmpV=new THREE.Vector3();
@@ -56,8 +58,9 @@ function interact(ob,fromClick){if(!ob)return;if(dlg){nextLine();return}
  if(ob.kind==='npc'){startDialog(ob);return}
  if(ob.kind==='door'){const [x,z,ry]=ob.o.door.to;const rg=regionAt(x,z).id;if(!regionUnlocked(rg)&&!(s&&s.go===rg)){locked('Está cerrado.');return}fadeTo(()=>teleport(x,z,ry));return}
  const tr=ob.o.travel;
- if(tr==='bus'){if(ob.reg==='pueblo'&&!regionUnlocked('campo')&&!isStepObj){locked('Todavía no tengo billete.');return}if(isStepObj)completeStep();waitBus(ob);return}
- if(tr==='train'){if(!regionUnlocked('desierto')&&!isStepObj){locked();return}doAct(ob,null,true);if(isStepObj)completeStep();setTimeout(openTrain,isStepObj?700:0);return}
+ if(tr==='bus'){if(ob.reg==='pueblo'&&!regionUnlocked('costa')&&!isStepObj){locked('Todavía no tengo billete.');return}if(isStepObj)completeStep();waitBus(ob);return}
+ if(tr==='train'){if(ob.reg==='tren'){openTrain();return}if(!regionUnlocked('tren')&&!isStepObj&&!(s&&s.go==='tren')){locked('Todavía no tengo billete.');return}
+  doAct(ob,null,true);if(isStepObj&&s.f==='la taquilla')openCard(ob,s.f);if(isStepObj)completeStep();boardTrain(ob.reg,isStepObj?900:200);return}
  if(tr==='space'){if(!regionUnlocked('b612')&&!isStepObj){openCard(ob,mainKey(ob));return}if(isStepObj){openCard(ob,s.f);completeStep();setTimeout(openTravel,900);return}openTravel();return}
  const act=ob.o.act&&DICT[ob.o.act]?ob.o.act:null;
  if(act&&!fromClick)doAct(ob,act,isStepObj&&s.say);
@@ -77,7 +80,7 @@ function doAct(ob,act,quiet){const t=clock3.elapsedTime;actT=t+1.3;actKind='act'
  if(ob.o.sprout&&a)a.hideT=t+60;
  if(act==='reparar'){const pl=ANIM.find(x=>x.prop);if(pl)pl.spinT=t+3.5}
  if(ob.o.sunset){S.sunsets=(S.sunsets||0)+1;sunsetT=t+7}
- if(ob.o.echo){['¡Hola!','¡hola…!','hola…'].forEach((w,i)=>setTimeout(()=>{bubble(w);if(S.sound)speak(w,1-i*0.3)},i*900))}
+ if(ob.o.echo&&!quiet){['¡Buenos días!','…días…','…días…'].forEach((w,i)=>setTimeout(()=>{bubble(w);if(S.sound)speak(w,1-i*0.3)},i*900))}
  save()}
 // ---------- Schritte & Episoden ----------
 function completeStep(){const s=STEP();if(!s)return;S.story.step++;save();refreshTargets();renderObjective(true);
@@ -89,7 +92,7 @@ function startChapter(jump){const c=CH();S.story.max=Math.max(S.story.max||0,S.s
  const go=()=>{refreshTargets();renderObjective();showIntro()};const p=c.start||(jump?CP[c.id]:null);
  if(p)fadeTo(()=>{teleport(p[0],p[1],p[2]);go()});else go()}
 // Startpunkte für jede Episode (Checkpoints)
-const CP={plaza:[-18.4,17,PI/2],mercado:[-6,-9,PI],cafe:[12,-8,PI],panaderia:[-14,-4,-PI/2],parque:[-26,-22,PI*0.75],biblioteca:[15.5,17,PI/2],bus:[10,25,PI*0.5],campo:[314,30.6,PI],granja:[290,8,-PI/2],estacion:[300,-34,PI],desierto:[-286,30.6,PI],pozo:[-286,-14,PI],observatorio:[-322,-24,PI],b612:[0,-396.6,PI],rosa:[0,-396.6,PI],rey:[60,-396.6,PI],vanidoso:[120,-396.6,PI],negocios:[240,-396.6,PI],farolero:[300,-396.8,PI],geografo:[360,-396.6,PI]};
+const CP={colegio:[33.5,-12,PI/2],bar:[-33.5,-6,-PI/2],feria:[50,20,PI/2],playa:[614,30.6,PI],puerto:[628,-4,PI/2],faro:[562,-4,-PI/2],tren:[0,523.6,PI],montana:[900,34,PI],cima:[900,-32,PI],plaza:[-18.4,17,PI/2],mercado:[-6,-9,PI],cafe:[12,-8,PI],panaderia:[-14,-4,-PI/2],parque:[-26,-22,PI*0.75],biblioteca:[15.5,17,PI/2],bus:[10,25,PI*0.5],campo:[314,30.6,PI],granja:[290,8,-PI/2],estacion:[300,-34,PI],desierto:[-286,30.6,PI],pozo:[-286,-14,PI],observatorio:[-322,-24,PI],b612:[0,-396.6,PI],rosa:[0,-396.6,PI],rey:[60,-396.6,PI],vanidoso:[120,-396.6,PI],negocios:[240,-396.6,PI],farolero:[300,-396.8,PI],geografo:[360,-396.6,PI]};
 function playFrom(i){S.story=Object.assign(S.story||{},{max:REACH(),ch:i,step:0,fin:false});save();closeModal();if(!S.started){S.started=true;$('#start').classList.add('hide');document.body.classList.add('playing');try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}pickVoice()}startChapter(true);updateStats()}
 function openCheckpoints(){const mx=REACH(),cur=S.story?S.story.ch:-1;
  showModal(`<h2>Episode wählen</h2><p class="sub">Jede Episode ist ein Checkpoint. Du kannst jede erreichte Episode von vorn spielen – deine gelernten Wörter und Zeichnungen bleiben erhalten.</p><div class="eps">${STORY.map((c,i)=>i>mx?'':`<button class="ep cp ${i===cur?'now':''}" data-cp="${i}"><span class="epn">${esc(c.num)}</span><span class="ept"><b>${esc(c.t)}</b><small>${esc(c.de)}${i===cur&&S.story&&!S.story.fin&&S.story.step>0?' · du bist gerade hier (Ziel '+(S.story.step+1)+' von '+c.steps.length+')':''}</small></span><span class="go-s">Von hier</span></button>`).join('')}</div>`,'cp');
@@ -139,24 +142,29 @@ function renderObjective(flash){const el=$('#obj');if(!S.story||!S.started){el.s
  const sn=c.words.filter(k=>S.w[k]).length;$('#obj-n').textContent=sn+' / '+c.words.length+' Wörter';
  if(flash){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}
 // ---------- Reisen ----------
-const STOPS={pueblo:{x:14,z:30.6,es:'El pueblo',de:'Das Dorf'},campo:{x:314,z:30.6,es:'El campo',de:'Das Land'},desierto:{x:-286,z:30.6,es:'El desierto',de:'Die Wüste'}};
+const STOPS={pueblo:{x:14,z:30.6,es:'El pueblo',de:'Das Dorf'},costa:{x:614,z:30.6,es:'La costa',de:'Die Küste'},campo:{x:314,z:30.6,es:'El campo',de:'Das Land'},desierto:{x:-286,z:30.6,es:'El desierto',de:'Die Wüste'}};
 let busFrom='pueblo',busPending=false;
 function canGo(id){const s=STEP();return regionUnlocked(id)||(s&&s.go===id)}
-function waitBus(ob){busFrom=ob.reg;doAct(ob,'esperar',true);const st=STOPS[ob.reg];busModel.visible=true;busModel.position.set(st.x-50,0,31.6);
+let busComing=false,trainBoarding=false;
+function waitBus(ob){if(busComing)return;busComing=true;busFrom=ob.reg;doAct(ob,'esperar',true);const st=STOPS[ob.reg];busModel.visible=true;busModel.position.set(st.x-50,0,31.6);
  toast('Esperas el autobús…','Du wartest auf den Bus');const t0=performance.now();
- (function drive(){const k=Math.min(1,(performance.now()-t0)/2600);const e=1-Math.pow(1-k,3);busModel.position.x=st.x-50+50*e;if(k<1)requestAnimationFrame(drive);else fadeTo(()=>{busModel.visible=false;teleport(0,424,PI);busRide=true;busPending=true})})()}
+ (function drive(){const k=Math.min(1,(performance.now()-t0)/2600);const e=1-Math.pow(1-k,3);busModel.position.x=st.x-50+50*e;if(k<1)requestAnimationFrame(drive);else fadeTo(()=>{busComing=false;busModel.visible=false;teleport(0,424,PI);busRide=true;busPending=true})})()}
 function openBusMenu(){const opts=Object.keys(STOPS).filter(k=>k!==busFrom&&canGo(k));
  if(!opts.length){toast('Hier gibt es noch kein Ziel.');return}
  showModal(`<h2>¿Adónde vas?</h2><p class="sub">Wähle die nächste Haltestelle.</p><div class="dest">${opts.map(k=>`<button data-go="${k}"><b>${esc(STOPS[k].es)}</b><span>${esc(STOPS[k].de)}</span></button>`).join('')}<button data-go="stay"><b>Todavía no</b><span>Noch im Bus bleiben</span></button></div>`,'travel');
  $('#modal').querySelectorAll('.dest button').forEach(b=>b.onclick=()=>{const k=b.dataset.go;closeModal();if(k==='stay'){busPending=true;return}rideTo(k)})}
 function rideTo(k){busPending=false;const st=STOPS[k];toast('Próxima parada: '+esc(st.es),st.de);if(S.sound)speak('Próxima parada: '+st.es);
  setTimeout(()=>fadeTo(()=>{busRide=false;teleport(st.x,st.z,0)}),3200)}
-function openTrain(){if(!canGo('desierto')){toast('Der Zug fährt noch nicht.');return}
- showModal(`<h2>El tren</h2><p class="sub">Der Schnellzug fährt nach Süden.</p><div class="dest"><button data-go="desierto"><b>El desierto</b><span>Die Wüste von Tabernas</span></button><button data-go="stay"><b>Todavía no</b><span>Noch bleiben</span></button></div>`,'travel');
- $('#modal').querySelectorAll('.dest button').forEach(b=>b.onclick=()=>{const k=b.dataset.go;closeModal();if(k==='stay')return;toast('El tren rápido sale del andén…','Der Schnellzug fährt ab …');
-  setTimeout(()=>fadeTo(()=>teleport(STOPS.desierto.x,STOPS.desierto.z,0)),1800)})}
+const TSTOPS={campo:{x:296,z:-46,r:0,es:'El campo',de:'Bahnhof auf dem Land'},montana:{x:900,z:35.5,r:PI,es:'Sierra Nevada',de:'Das Gebirge'},desierto:{x:-258,z:38,r:PI,es:'Tabernas',de:'Die Wüste'}};
+let trainFrom='campo';
+function boardTrain(from,delay){if(trainBoarding)return;trainBoarding=true;trainFrom=TSTOPS[from]?from:'campo';setTimeout(()=>{toast('Subes al tren…','Du steigst in den Zug.');fadeTo(()=>{trainBoarding=false;teleport(0,523.6,PI)})},delay||0)}
+function openTrain(){const opts=Object.keys(TSTOPS).filter(k=>k!==trainFrom&&canGo(k));
+ if(!opts.length){toast('El tren sigue su viaje…','Der Zug fährt noch weiter – hier gibt es noch kein Ziel.');return}
+ showModal(`<h2>¿Dónde bajas?</h2><p class="sub">Wähle den nächsten Halt.</p><div class="dest">${opts.map(k=>`<button data-go="${k}"><b>${esc(TSTOPS[k].es)}</b><span>${esc(TSTOPS[k].de)}</span></button>`).join('')}<button data-go="stay"><b>Todavía no</b><span>Noch im Zug bleiben</span></button></div>`,'travel');
+ $('#modal').querySelectorAll('.dest button').forEach(b=>b.onclick=()=>{const k=b.dataset.go;closeModal();if(k==='stay')return;const st=TSTOPS[k];toast('Próxima estación: '+esc(st.es),st.de);if(S.sound)speak('Próxima estación: '+st.es);
+  setTimeout(()=>fadeTo(()=>teleport(st.x,st.z,st.r)),2000)})}
 function openTravel(){const opts=REGIONS.filter(r=>r.disc&&r.id!==curReg.id&&canGo(r.id)).map(r=>({k:r.id,es:r.es,de:ZONES[r.id]?ZONES[r.id].de:''}));
- if(curReg.env==='space'){[['desierto','La Tierra · el desierto','Zurück zur Erde: Wüste'],['campo','La Tierra · el campo','Zurück zur Erde: Land'],['pueblo','La Tierra · el pueblo','Zurück zur Erde: Dorf']].forEach(([k,es,de])=>{if(canGo(k))opts.push({k:'E:'+k,es,de})})}
+ if(curReg.env==='space'){[['desierto','La Tierra · el desierto','Zurück zur Erde: Wüste'],['costa','La Tierra · la costa','Zurück zur Erde: Küste'],['campo','La Tierra · el campo','Zurück zur Erde: Land'],['pueblo','La Tierra · el pueblo','Zurück zur Erde: Dorf']].forEach(([k,es,de])=>{if(canGo(k))opts.push({k:'E:'+k,es,de})})}
  if(!opts.length){toast('Noch kein Ziel.');return}
  showModal(`<h2>${curReg.env==='space'?'¿Adónde vuelas?':'Hacia las estrellas'}</h2><p class="sub">${curReg.env==='space'?'Die Vögel tragen dich weiter – wie den kleinen Prinzen.':'Durch das Teleskop zu den Planeten aus dem Buch.'}</p><div class="dest">${opts.map(o=>`<button data-go="${o.k}"><b>${esc(cap(o.es))}</b><span>${esc(o.de)}</span></button>`).join('')}</div>`,'travel');
  $('#modal').querySelectorAll('.dest button').forEach(b=>b.onclick=()=>{const k=b.dataset.go;closeModal();

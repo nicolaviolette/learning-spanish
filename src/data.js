@@ -564,6 +564,100 @@ desaparecer|verschwinden|v|15|El sol desaparece detrás de la montaña.|Die Sonn
 eterno|ewig|a|15|Las montañas son casi eternas.|Die Berge sind fast ewig.
 la ciudad|die Stadt|n|15|Madrid es una ciudad grande.|Madrid ist eine große Stadt.
 aconsejar|raten, empfehlen|v|15|Te aconsejo visitar la Tierra.|Ich rate dir, die Erde zu besuchen.
+# --- Erweiterung: Schule ---
+el colegio|die Schule|n||Mi hermano va al colegio en bicicleta.|Mein Bruder fährt mit dem Fahrrad zur Schule.
+la clase|die Klasse; der Unterricht|n||La clase empieza a las nueve.|Der Unterricht beginnt um neun.
+la maestra|die Lehrerin|n||La maestra explica muy bien.|Die Lehrerin erklärt sehr gut.
+la pizarra|die Tafel|n||La maestra escribe en la pizarra.|Die Lehrerin schreibt an die Tafel.
+la tiza|die Kreide|n||Se me ha roto la tiza.|Mir ist die Kreide abgebrochen.
+el pupitre|das Schulpult|n||Mi nombre está escrito en el pupitre.|Mein Name steht auf dem Schulpult.
+el alumno|der Schüler|n||Hay veinte alumnos en la clase.|In der Klasse sind zwanzig Schüler.
+el recreo|die (Schul-)Pause|n||En el recreo jugamos al fútbol.|In der Pause spielen wir Fußball.
+# --- Erweiterung: Bar de tapas ---
+el bar|die Bar, Kneipe|n||Quedamos en el bar de la esquina.|Wir treffen uns in der Bar an der Ecke.
+la tapa|die Tapa (Häppchen)|n||Con cada bebida te ponen una tapa.|Zu jedem Getränk gibt es eine Tapa.
+la tortilla|die Tortilla (Kartoffelomelett)|n||La tortilla de mi abuela es la mejor.|Omas Tortilla ist die beste.
+el gazpacho|der Gazpacho (kalte Tomatensuppe)|n||En verano tomamos gazpacho bien frío.|Im Sommer essen wir eiskalten Gazpacho.
+la aceituna|die Olive|n||¿Quieres unas aceitunas?|Möchtest du ein paar Oliven?
+el jamón|der Schinken|n:pl=los jamones||El jamón está cortado muy fino.|Der Schinken ist sehr dünn geschnitten.
+la croqueta|die Krokette|n||Estas croquetas son caseras.|Diese Kroketten sind hausgemacht.
+la servilleta|die Serviette|n||¿Me das una servilleta?|Gibst du mir eine Serviette?
+compartir|teilen|v||Vamos a compartir las tapas.|Wir teilen uns die Tapas.
+¡Que aproveche!|Guten Appetit!|f||
+# --- Erweiterung: Feria ---
+la feria|das Volksfest, die Feria|n||En abril hay feria en Sevilla.|Im April ist in Sevilla Feria.
+la portada|das Eingangstor (der Feria)|n||La portada se ilumina a medianoche.|Das Eingangstor leuchtet um Mitternacht auf.
+la caseta|das Festzelt (Caseta)|n||Cenamos en la caseta de unos amigos.|Wir essen im Festzelt von Freunden zu Abend.
+el farolillo|der Lampion|n||Miles de farolillos iluminan la calle.|Tausende Lampions beleuchten die Straße.
+la noria|das Riesenrad|n||Desde la noria se ve todo el pueblo.|Vom Riesenrad aus sieht man das ganze Dorf.
+la guitarra|die Gitarre|n||Mi tío toca la guitarra.|Mein Onkel spielt Gitarre.
+el flamenco|der Flamenco|n||El flamenco es música y baile.|Flamenco ist Musik und Tanz.
+la bailaora|die Flamencotänzerin|n||La bailaora baila con mucha fuerza.|Die Flamencotänzerin tanzt mit viel Kraft.
+el churro|der Churro (Spritzgebäck)|n||Desayunamos churros con chocolate.|Wir frühstücken Churros mit Schokolade.
+el chocolate|die (heiße) Schokolade|n||El chocolate está muy caliente.|Die Schokolade ist sehr heiß.
+# --- Erweiterung: Playa ---
+la playa|der Strand|n||Vamos a la playa el domingo.|Am Sonntag gehen wir an den Strand.
+el mar|das Meer|n||El mar está tranquilo hoy.|Das Meer ist heute ruhig.
+la ola|die Welle|n||Las olas son muy grandes.|Die Wellen sind sehr groß.
+nadar|schwimmen|v||Me encanta nadar en el mar.|Ich liebe es, im Meer zu schwimmen.
+la concha|die Muschel|n||He encontrado una concha blanca.|Ich habe eine weiße Muschel gefunden.
+el castillo de arena|die Sandburg|n:pl=los castillos de arena||Los niños hacen un castillo de arena.|Die Kinder bauen eine Sandburg.
+el sol|die Sonne|n||Hace mucho sol: ponte crema.|Die Sonne scheint stark: creme dich ein.
+la gaviota|die Möwe|n||Una gaviota me roba el bocadillo.|Eine Möwe klaut mir mein Brötchen.
+el bañador|die Badehose, der Badeanzug|n||Me pongo el bañador y voy al agua.|Ich ziehe die Badehose an und gehe ins Wasser.
+el socorrista|der Rettungsschwimmer|n||El socorrista vigila la playa.|Der Rettungsschwimmer bewacht den Strand.
+la bandera|die Flagge|n||Con bandera roja no se puede nadar.|Bei roter Flagge darf man nicht schwimmen.
+la palmera|die Palme|n||El paseo está lleno de palmeras.|Die Promenade ist voller Palmen.
+el chiringuito|die Strandbar|n||Comemos sardinas en el chiringuito.|Wir essen Sardinen in der Strandbar.
+el balcón|der Balkon; der Aussichtsbalkon|n||Desde el balcón se ve el mar.|Vom Balkon aus sieht man das Meer.
+# --- Erweiterung: Puerto ---
+el puerto|der Hafen|n||Los barcos vuelven al puerto por la tarde.|Die Schiffe kehren am Nachmittag in den Hafen zurück.
+el barco|das Schiff|n||El barco sale a las seis.|Das Schiff legt um sechs ab.
+la barca|das (kleine) Boot|n||Mi abuelo tenía una barca azul.|Mein Opa hatte ein blaues Boot.
+el pescador|der Fischer|n||El pescador sale al mar de noche.|Der Fischer fährt nachts aufs Meer.
+la red|das Netz|n:pl=las redes||El pescador repara la red.|Der Fischer flickt das Netz.
+pescar|angeln, fischen|v||Hoy no he pescado nada.|Heute habe ich nichts gefangen.
+el ancla|der Anker|n:pl=las anclas:fem||El barco echa el ancla.|Das Schiff wirft den Anker.
+la balsa|das Floß|n|2|Un náufrago construyó una balsa.|Ein Schiffbrüchiger baute ein Floß.
+la isla|die Insel|n||A lo lejos se ve una isla.|In der Ferne sieht man eine Insel.
+# --- Erweiterung: Faro ---
+el faro|der Leuchtturm|n||El faro guía a los barcos de noche.|Der Leuchtturm leitet nachts die Schiffe.
+el farero|der Leuchtturmwärter|n||El farero vive junto al mar.|Der Leuchtturmwärter wohnt am Meer.
+la escalera|die Treppe; die Leiter|n||La escalera del faro tiene cien escalones.|Die Treppe des Leuchtturms hat hundert Stufen.
+la tormenta|der Sturm, das Gewitter|n||Esta noche viene una tormenta.|Heute Nacht kommt ein Sturm.
+la niebla|der Nebel|n||Con niebla no se ve nada.|Bei Nebel sieht man nichts.
+el horizonte|der Horizont|n||El sol desaparece en el horizonte.|Die Sonne verschwindet am Horizont.
+el rayo|der Blitz; der (Licht-)Strahl|n||Un rayo de luz entra por la ventana.|Ein Lichtstrahl fällt durchs Fenster.
+iluminar|beleuchten|v||La luz del faro ilumina el mar.|Das Licht des Leuchtturms beleuchtet das Meer.
+la brújula|der Kompass|n||Con la brújula siempre encuentras el norte.|Mit dem Kompass findest du immer Norden.
+# --- Erweiterung: Tren ---
+el vagón|der Waggon|n:pl=los vagones||Nuestro asiento está en el vagón tres.|Unser Platz ist in Wagen drei.
+el revisor|der Schaffner|n||El revisor pide los billetes.|Der Schaffner kontrolliert die Fahrkarten.
+el pasillo|der Gang, Flur|n||No dejes la maleta en el pasillo.|Lass den Koffer nicht im Gang stehen.
+el equipaje|das Gepäck|n:-||Pon el equipaje arriba.|Leg das Gepäck nach oben.
+el retraso|die Verspätung|n||El tren tiene diez minutos de retraso.|Der Zug hat zehn Minuten Verspätung.
+el túnel|der Tunnel|n:pl=los túneles||Todo se pone oscuro en el túnel.|Im Tunnel wird alles dunkel.
+el paisaje|die Landschaft|n|27|Para mí es el paisaje más bonito del mundo.|Für mich ist es die schönste Landschaft der Welt.
+el destino|das (Reise-)Ziel; das Schicksal|n||¿Cuál es tu destino?|Wohin fährst du?
+# --- Erweiterung: Sierra Nevada ---
+la sierra|das Gebirge|n||En invierno subimos a la sierra.|Im Winter fahren wir ins Gebirge.
+la guía|die (Berg-)Führerin; der Reiseführer|n||La guía conoce todos los senderos.|Die Bergführerin kennt alle Wanderwege.
+el sendero|der Wanderweg|n||Seguimos el sendero hasta la cascada.|Wir folgen dem Wanderweg bis zum Wasserfall.
+el pino|die Kiefer|n||El bosque huele a pino.|Der Wald riecht nach Kiefer.
+la cascada|der Wasserfall|n||La cascada hace mucho ruido.|Der Wasserfall ist sehr laut.
+la cabra|die Ziege|n||Una cabra salta de roca en roca.|Eine Ziege springt von Fels zu Fels.
+la cabaña|die Hütte|n||Dormimos en una cabaña de madera.|Wir schlafen in einer Holzhütte.
+la nieve|der Schnee|n:-||Arriba todavía hay nieve.|Oben liegt noch Schnee.
+el mirador|der Aussichtspunkt|n||Desde el mirador se ve todo el valle.|Vom Aussichtspunkt sieht man das ganze Tal.
+escalar|klettern|v||Me gusta escalar con cuerda.|Ich klettere gern mit Seil.
+el pico|die (Berg-)Spitze, der Gipfel|n||El pico más alto se llama Mulhacén.|Der höchste Gipfel heißt Mulhacén.
+la cima|der Gipfel|n||Llegamos a la cima a mediodía.|Mittags erreichen wir den Gipfel.
+el montañero|der Bergsteiger|n||El montañero lleva una mochila enorme.|Der Bergsteiger trägt einen riesigen Rucksack.
+gritar|schreien, rufen|v||No hace falta gritar, te oigo.|Du musst nicht schreien, ich höre dich.
+el valle|das Tal|n||El pueblo está en el valle.|Das Dorf liegt im Tal.
+puntiagudo|spitz|a|19|Las rocas son puntiagudas como agujas.|Die Felsen sind spitz wie Nadeln.
+la imaginación|die Fantasie, Vorstellungskraft|n:-|19|Los niños tienen mucha imaginación.|Kinder haben viel Fantasie.
+el águila|der Adler|n:pl=las águilas:fem||Un águila vuela sobre la montaña.|Ein Adler fliegt über dem Berg.
 # --- Kernverben (in Dialogen) ---
 ser|sein (Wesen, Identität)|v||Soy el panadero del pueblo.|Ich bin der Bäcker des Dorfes.
 estar|sein (Zustand, Ort)|v||El pan está caliente.|Das Brot ist warm.

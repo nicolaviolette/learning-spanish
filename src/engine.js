@@ -45,8 +45,8 @@ function addNPC(d){const g=d.model?MD[d.model](d.mo||{}):chibi(d.look);if(d.scal
  prepGlow(ob);registerObj(ob);NPCS.push(ob);return ob}
 // ---------- Animationen ----------
 function hookAnim(g,o,x,z){const a={g,o,x,z,ph:Math.random()*6};let any=false;
- g.traverse(m=>{if(m.name==='bulb')a.bulb=m;if(m.name==='bob')a.bob=m;if(m.name==='sails')a.sails=m;if(m.name==='seat')a.seat=m;if(m.name==='prop')a.prop=m;if(m.name==='flock')a.flock=m;if(m.name==='wings')a.wings=m;if(m.name==='wag')a.wag=m;if(m.name==='spin')a.spin=m;if(m.name==='smoke')(a.smoke=a.smoke||[]).push(m);if(m.name&&m.name[0]==='L'&&m.name.length===2)(a.lights=a.lights||{})[m.name[1]]=m});
- for(const k of ['bulb','bob','sails','seat','prop','flock','wings','wag','spin','smoke','lights'])if(a[k])any=true;
+ g.traverse(m=>{if(m.name==='bulb')a.bulb=m;if(m.name==='bob')a.bob=m;if(m.name==='sails')a.sails=m;if(m.name==='seat')a.seat=m;if(m.name==='prop')a.prop=m;if(m.name==='flock')a.flock=m;if(m.name==='wings')a.wings=m;if(m.name==='wag')a.wag=m;if(m.name==='spin')a.spin=m;if(m.name==='wave')a.wave=m;if(m.name==='flagcloth')a.flagc=m;if(m.name==='beam')a.beam=m;if(m.name==='rotz')a.rotz=m;if(m.name==='smoke')(a.smoke=a.smoke||[]).push(m);if(m.name&&m.name[0]==='L'&&m.name.length===2)(a.lights=a.lights||{})[m.name[1]]=m});
+ for(const k of ['bulb','bob','sails','seat','prop','flock','wings','wag','spin','smoke','lights','wave','flagc','beam','rotz'])if(a[k])any=true;
  if(o.pigeon||o.duck||o.fly||o.bee||o.fish||o.hen||o.drive||o.sprout||o.farol||o.dog)any=true;if(any)ANIM.push(a);return a}
 let semState='g';
 function animate(t,dt){const night=isNight();
@@ -59,6 +59,7 @@ function animate(t,dt){const night=isNight();
   if(a.flock){a.flock.rotation.y=t*0.6;a.flock.children.forEach((b,i)=>{b.position.y=2.5+Math.sin(t*2+i)*0.4;b.children.forEach(w=>{if(w.name==='bw')w.rotation.z=Math.sin(t*14+i)*0.6*(w.position.x>0?1:-1)})})}
   if(a.wings){a.wings.children.forEach(w=>w.rotation.z=Math.sin(t*16)*0.9*(w.position.x>0?1:-1));g.position.set(a.x+Math.cos(t*0.7+a.ph)*1.4,1.2+Math.sin(t*2)*0.3,a.z+Math.sin(t*0.9+a.ph)*1.2);g.rotation.y=-t*0.7}
   if(a.wag)a.wag.rotation.z=Math.sin(t*12)*0.5;
+  if(a.wave)a.wave.position.z=Math.sin(t*1.3+a.ph)*0.5;if(a.flagc)a.flagc.rotation.y=Math.sin(t*3+a.ph)*0.25;if(a.beam)a.beam.rotation.y=t*0.9;if(a.rotz)a.rotz.rotation.z=t*0.25;
   if(a.spin){a.spin.rotation.y=t*1.5;a.spin.position.y=(a.o.mo&&a.o.mo.y||1.6)+Math.sin(t*2+a.ph)*0.15}
   if(a.smoke)a.smoke.forEach(s=>{const k=((t*0.4+s.userData.i/3)%1);s.position.y=1.2+k*1.6;s.scale.setScalar(0.6+k*1.4);s.material.opacity=0.8*(1-k)});
   if(a.lights){const c=(t%14);semState=c<6?'g':c<8?'y':'r';for(const k in a.lights)a.lights[k].material.emissive.set(k===semState?{r:0xff4d4d,y:0xffc83d,g:0x3ddc7b}[k]:0x000000)}
@@ -74,6 +75,7 @@ function animate(t,dt){const night=isNight();
  if(train){const c=(t%32);train.visible=c<10&&curReg.id==='campo';train.position.x=420-c*26;if(c<0.05&&curReg.id==='campo'&&Math.abs(player.position.z+48)<20&&AV.has('el tren'))toast('¡Viene un <b>tren</b>!','Ein Zug kommt!')}
  // Busszene
  if(curReg.id==='bus'&&busScenery)busScenery.children.forEach(o=>{o.position.z+=dt*(busRide?14:0);if(o.position.z>445)o.position.z-=50});
+ if(typeof animate2==='function')animate2(t,dt);
  if(farolPlanet&&curReg.id==='farolero'){const on=Math.floor(t/2.5)%2===0;bgTarget=on?0x1a1f4a:0x6a8fd0}
 }
 // ---------- Szene ----------
@@ -88,7 +90,7 @@ function init(){
  sun=new THREE.DirectionalLight(0xfff6e0,0.62);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);const sc=sun.shadow.camera;sc.left=-26;sc.right=26;sc.top=26;sc.bottom=-26;sc.near=1;sc.far=140;sun.shadow.bias=-0.0008;sun.shadow.normalBias=0.02;scene.add(sun);scene.add(sun.target);
  const sg=new THREE.BufferGeometry();const sp=[];for(let i=0;i<1400;i++){const v=new THREE.Vector3().randomDirection?new THREE.Vector3().randomDirection():new THREE.Vector3(Math.random()-0.5,Math.random()-0.5,Math.random()-0.5).normalize();if(v.y<-0.1)v.y=-v.y;v.multiplyScalar(300);sp.push(v.x,v.y,v.z)}
  sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:2,sizeAttenuation:false,transparent:true,opacity:0,fog:false}));scene.add(stars);
- buildWorld();buildExtras();
+ buildWorld();buildWorld2();buildExtras();
  player=chibi(lookOf());scene.add(player);pRig=player.userData.rig;
  const p=S.pos&&S.pos.length===3&&S.story?S.pos:STORY[0].start;teleport(p[0],p[1],p[2],true);
  clock3=new THREE.Clock();bindUI();loop();
