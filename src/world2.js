@@ -53,7 +53,7 @@ Object.assign(MD,{
  tunnel:()=>{const g=grp();[-1,1].forEach(s=>{part(g,'b',[2.4,5,10],0x5a5650,[s*2.9,2.5,0]);part(g,'s',[4,10,8],0x86bb66,[s*5.2,3.5,0],null,[1,1,1.5])});part(g,'t',[2.6,0.35,6,20,PI],0x8f8a80,[0,3.2,4.9]);return g},
  olive:o=>{const g=grp();part(g,'c',[0.12,0.2,1,6],0x7a6a5a,[0,0.5,0]);part(g,'s',[0.9,8,6],0x8aa060,[0,1.45,0],null,[1,0.7,1]);part(g,'s',[0.6,8,6],0x9ab070,[0.4,1.65,0.2],null,[1,0.7,1]);return g},
  lanterns:o=>{const g=grp();const L=o.l||28;[-L/2,L/2].forEach(x=>part(g,'c',[0.07,0.07,5,6],C.dark,[x,2.5,0]));part(g,'c',[0.012,0.012,L,4],C.dark,[0,4.7,0],[0,0,PI/2]);
-  const cols=[0xff6f8a,0xffe066,0x7fd3ff,0x9fe6a0,0xffffff];for(let i=0;i<L/1.1;i++){part(g,'s',[0.28,10,8],cols[i%5],[-L/2+0.6+i*1.1,4.35,0],null,[1,1.15,1],{emissive:cols[i%5]})}return g},
+  const cols=[0xff6f8a,0xffe066,0x7fd3ff,0x9fe6a0,0xffffff];for(let i=0;i<L/1.1;i++){part(g,'s',[0.2,10,8],cols[i%5],[-L/2+0.6+i*1.1,4.45,0],null,[1,1.15,1],{emissive:cols[i%5]})}return g},
  noria:()=>{const g=grp();[-1,1].forEach(z=>{part(g,'b',[0.25,7,0.25],0x5a6d8e,[-1.6,3.3,z*1.2],[0,0,-0.25]);part(g,'b',[0.25,7,0.25],0x5a6d8e,[1.6,3.3,z*1.2],[0,0,0.25])});
   const w=grp();w.name='rotz';w.position.y=6.6;g.add(w);[-0.9,0.9].forEach(z=>part(w,'t',[5,0.1,6,40],0xffd54f,[0,0,z],null,null,{emissive:0x806010}));
   for(let i=0;i<12;i++){const a=i/12*PI*2;const sp=part(w,'b',[0.08,5,0.08],0xffffff,[Math.cos(a)*2.5,Math.sin(a)*2.5,0],[0,0,a+PI/2]);const cab=part(w,'b',[0.9,0.8,1.2],[0xe8394a,0x5ab0ea,0x8fd36a,0xffa040][i%4],[Math.cos(a)*5,Math.sin(a)*5-0.4,0])}
@@ -135,7 +135,7 @@ function buildWorld2(){
  O('building',-40,-6,'el bar',{ry:PI/2,mo:{w:9,d:8,h:4.6,wall:0xfdf9f2,roof:0xd9774f,sign:'BAR · TAPAS',awning:0x3f8e6a,door:0x8a4f2a},rect:[9,8],h:6.8,front:true});
  O('none',-35.4,-6,'la puerta,entrar',{door:{to:[300,302.6,PI]},r:0.6,solid:false,h:2.6,tag:'door-bar'});
  Z('feria','La feria','Das Volksfest','feria');
- O('portada',54,20,'la feria',{ry:-PI/2,mo:{s:0.42,t:'FERIA'},door:{to:[-600,31,PI]},r:1.2,solid:false,h:3.8,tag:'door-feria'});
+ O('portada',54,20,'la feria',{ry:-PI/2,mo:{s:0.42,t:'FERIA'},door:{to:[-551,20,-PI/2]},r:1.2,solid:false,h:3.8,tag:'door-feria'});
  // --- Innen: Schule ---
  Z('colegio','El colegio','Die Schule','colegio');
  D('room',240,300,{mo:{w:14,d:10,wall:0xf2f6e8,floor:0xd9b48a}});
@@ -164,28 +164,28 @@ function buildWorld2(){
  // --- Feria (Nacht, Albero) ---
  Z('feria','La feria','Das Volksfest','feria');
  ground(-600,-7,130,110,0xe9c46a);rect(-600,-5,10,90,0xf0d27e,0.03);
- O('portada',-600,38,'la portada,la feria',{mo:{s:1,t:'FERIA DE ABRIL'},r:0.5,solid:false,h:7.6});
- O('none',-600,41.5,'la puerta',{door:{to:[51,20,PI/2]},r:1.2,solid:false,h:2.6});
+ O('portada',-546,20,'la portada,la feria',{ry:PI/2,mo:{s:1,t:'FERIA DE ABRIL'},r:0.5,solid:false,h:7.6});
+ O('none',-542,20,'la puerta',{door:{to:[51,20,-PI/2]},r:1.2,solid:false,h:2.6});
  const cc=[0xe8394a,0x2f8a6a,0x2f6fd6,0xe8a33a,0x8a5ad6];
  for(let i=0;i<6;i++){const z=24-i*11;D('caseta',-586,z,{ry:-PI/2,mo:{c:cc[i%5]},rect:[5,6]});if(i!==1)D('caseta',-614,z,{ry:PI/2,mo:{c:cc[(i+2)%5]},rect:[5,6]})}
  O('caseta',-614,13,'la caseta',{ry:PI/2,mo:{c:cc[3]},rect:[5,6],h:3.6,front:true});
- for(let i=0;i<6;i++){const z=30-i*11;D('lanterns',-600,z,{mo:{l:20}})}
- O('none',-600,8,'el farolillo',{r:1,solid:false,h:4.9});
+ for(let i=0;i<4;i++){const z=30-i*16.5;D('lanterns',-600,z,{mo:{l:20}})}
+ O('none',-600,13.5,'el farolillo',{r:1,solid:false,h:4.9});
  O('noria',-634,-38,'la noria',{r:3,h:12});
  O('churreria',-572,-30,'el churro,el chocolate',{ry:-PI/2,rect:[3,1.6],h:3.4});
  O('tablao',-600,-40,'bailar',{act:'bailar',solid:false,r:2.5,h:1.4,pad:[8,5,0.4]});
  O('guitar',-603.6,-40.6,'la guitarra',{y:0.4,r:0.2,solid:false,h:2});D('chair',-603.6,-41,{y:0.4,ry:0});
  O('post',-593,-35,'el flamenco',{mo:{t:'TABLAO FLAMENCO',bg:'#e8394a',fg:'#ffffff'},r:0.2,h:2.6});
- [[-560,20],[-560,-10],[-640,20],[-645,0],[-556,-45]].forEach(([x,z])=>D('farola',x,z,{r:0.3,lamp:true}));
+ [[-560,32],[-560,-10],[-640,20],[-645,0],[-556,-45]].forEach(([x,z])=>D('farola',x,z,{r:0.3,lamp:true}));
  // --- Küste (Vorbild Nerja) ---
  Z('playa','La playa','Der Strand','costa');
- ground(600,30,130,28,C.grass);ground(600,-8,130,32,0xf0d9a0);rect(600,15,124,12,0xe6ddd0,0.03);
+ ground(600,30,130,28,C.grass);ground(600,-7,130,34,0xf0d9a0);rect(600,15,124,12,0xe6ddd0,0.03);
  rect(600,33,124,7,0x7a7f8c,0.03);rect(600,28.9,124,1.3,0xe9e4da,0.04);rect(600,37.1,124,1.3,0xe9e4da,0.04);
  D('sea',600,-134,{mo:{w:400,d:220},raw:true});
  O('busstop',614,28.6,'la parada de autobús,el autobús,esperar',{travel:'bus',act:'esperar',rect:[3.6,1.5],h:3.6,front:true});
  O('post',600,8,'la playa,el mar,el sol',{mo:{t:'PLAYA',bg:'#2f6fd6',fg:'#ffffff'},r:0.2,h:2.6});
  O('none',600,-22.6,'la ola,nadar',{r:3,solid:false,h:1});
- O('shell',592,-16,'la concha',{r:0.15,solid:false,h:0.7});D('shell',607,-19,{mo:{c:0xfff3e0}});D('shell',586,-20,{mo:{c:0xffc9a0}});
+ O('shell',592,-16,'la concha',{s:2,r:0.3,solid:false,h:0.8});D('shell',607,-19,{s:2,mo:{c:0xfff3e0}});D('shell',586,-20,{s:2,mo:{c:0xffc9a0}});
  O('sandcastle',612,-12,'el castillo de arena',{r:0.8,h:2});
  O('lifeguard',582,-8,'el socorrista',{rect:[1.3,1.3],h:3.2});O('flag',579.4,-6.5,'la bandera',{mo:{c:0x3fae5b},r:0.1,h:3.3});
  O('gull',622,-20,'la gaviota',{r:0.2,h:1.9});
