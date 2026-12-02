@@ -9,13 +9,13 @@ MD.cap=o=>{const g=grp();const m=part(g,'h',[o.R+0.04,Math.asin(o.r/o.R)],o.c,[0
 const REGIONS=[
  {id:'pueblo',es:'el pueblo',env:'out',b:[-62,62,-58,44],ground:C.grass},
  {id:'campo',es:'el campo',env:'out',b:[240,360,-58,44],ground:0xa6d873},
- {id:'desierto',es:'el desierto',env:'desert',b:[-352,-248,-58,44],ground:C.sand},
+ {id:'desierto',es:'el desierto',env:'desert',b:[-352,-248,-58,44],ground:0xe6c48c},
  {id:'casa',es:'mi casa',env:'in',b:[-9.6,9.6,294.4,305.8]},
  {id:'panaderia',es:'la panadería',env:'in',b:[54.4,65.6,296.4,303.8]},
  {id:'farmacia',es:'la farmacia',env:'in',b:[114.4,125.6,296.4,303.8]},
  {id:'biblioteca',es:'la biblioteca',env:'in',b:[172.4,187.6,295.4,304.8]},
  {id:'bus',es:'el autobús',env:'bus',b:[-0.35,0.35,415.3,425]},
- {id:'b612',es:'el asteroide B 612',env:'space',disc:[0,-400,8.2],R:12,c:0xd9c79e},
+ {id:'b612',es:'el asteroide B 612',env:'space',disc:[0,-400,8.2],R:12,c:0x8a5a48},
  {id:'rey',es:'el planeta del rey',env:'space',disc:[60,-400,6.3],R:9,c:0xc9b6e6},
  {id:'vanidoso',es:'el planeta del vanidoso',env:'space',disc:[120,-400,6.3],R:9,c:0xf2b8c6},
  {id:'bebedor',es:'el planeta del bebedor',env:'space',disc:[180,-400,6.3],R:9,c:0x9fc6d9},
@@ -103,7 +103,7 @@ const NPCDEF=[
   ['Solo los niños miran por la [ventanilla]. [Aplastan=aplastar] la [nariz] contra el [cristal].','Nur die Kinder schauen aus dem Fenster. Sie drücken die Nase an die Scheibe.'],
   ['Una niña perdió su [muñeca de trapo] en el [andén]. ¿La ves, junto a la [maleta]?','Ein Mädchen hat ihre Stoffpuppe auf dem Bahnsteig verloren. Siehst du sie, neben dem Koffer?'],
   ['Tu [billete] lo compras en la [taquilla]. Yo trabajo en esta [cabina] desde hace veinte años.','Deine Fahrkarte kaufst du am Schalter. Ich arbeite seit zwanzig Jahren in diesem Häuschen.']]},
- {id:'luna',name:'Dra. Luna',role:'la astrónoma',zone:'observatorio',at:[336.5,-24.3,-0.4],look:{ears:'cat',skin:0x3d3d4c,shirt:0xffffff,pants:0x4a4a6a,glasses:true,muzzle:0x6a6a7a},lines:[
+ {id:'luna',name:'Dra. Luna',role:'la astrónoma',zone:'observatorio',at:[-329,-31.5,-0.4],look:{ears:'cat',skin:0x3d3d4c,shirt:0xffffff,pants:0x4a4a6a,glasses:true,muzzle:0x6a6a7a},lines:[
   ['¡Hola! Soy [astrónoma=la astrónoma]. Desde este [observatorio] [veo=ver] las [estrellas=la estrella] cada [noche=la noche].','Hallo! Ich bin Astronomin. Von dieser Sternwarte aus sehe ich jede Nacht die Sterne.'],
   ['Mira el [cielo]: allí hay un [asteroide] muy pequeño, el B 612. Tiene tres [volcanes=el volcán] y una sola [rosa].','Schau in den Himmel: Dort gibt es einen winzigen Asteroiden, B 612. Er hat drei Vulkane und eine einzige Rose.'],
   ['Mi [telescopio] es especial. Si miras por él... ¡puedes [viajar] hasta allí!','Mein Teleskop ist besonders. Wenn du hindurchschaust … kannst du dorthin reisen!'],
@@ -189,7 +189,7 @@ function buildWorld(){
  O('bench',-6.8,4.2,'el banco,sentarse,descansar',{act:'sentarse',face:[0,0],rect:[1.8,0.6],h:1.4,front:true});D('bench',6.8,4.2,{face:[0,0],rect:[1.8,0.6]});D('bench',-6.8,-4.2,{face:[0,0],rect:[1.8,0.6]});D('bench',6.8,-4.2,{face:[0,0],rect:[1.8,0.6]});
  O('statue',0,-9.2,'la estatua',{r:1.1,h:4.4,front:true});
  O('townhall',0,-22,'el ayuntamiento,la torre,el reloj,la hora',{rect:[12,8],h:13,front:true});
- O('tree',-10,-10,'el árbol,la sombra,la rama,la hoja',{r:0.5,h:4.2,tree:true});
+ O('tree',-10,-10,'el naranjo,el árbol,la sombra,la rama,la hoja',{r:0.5,h:4.2,tree:true,mo:{fruit:0xffa020,c:0x4fae5b}});[[-12.5,-4],[12.5,-4],[12,6],[-12,6],[7,-12]].forEach(([x,z])=>D('tree',x,z,{r:0.5,tree:true,mo:{fruit:0xffa020,c:0x4fae5b}}));O('pots',-11.6,9.6,'la maceta,el geranio',{ry:0.8,r:0.4,h:1});
  [[-15,-14],[10,-9],[-16,9],[15,9],[-11,14],[11,15],[-30,0],[30,2],[-36,14],[36,22],[-48,10],[48,-6],[42,-30],[52,8],[-55,26],[55,26],[-8,-32],[8,-36],[22,-38],[-20,-50],[30,-48]].forEach(([x,z])=>D('tree',x,z,{r:0.5,tree:true,mo:{c:[C.leaf,0x7ccf6e,0x5fb87a][Math.abs(x*z)%3|0]}}));
  O('paloma',2.6,4.6,'la paloma,el pájaro,volar',{act:'volar',r:0.25,solid:false,h:0.8,pigeon:true});D('paloma',3.4,4.0,{pigeon:true,ry:2});D('paloma',-2.8,-4.4,{pigeon:true,ry:4});
  O('papelera',5.2,-8.2,'la papelera,tirar',{act:'tirar',r:0.35,h:1.3});
@@ -200,9 +200,9 @@ function buildWorld(){
  O('flowerbed',6.5,-12.2,'la flor,el suelo',{mo:{w:3,d:1.2},rect:[3,1.2],h:1});
  O('post',4,13,'la plaza,el pueblo',{mo:{t:'PLAZA MAYOR'},r:0.2,h:2.6,face:[0,30]});
  Z('cafe','La cafetería','Das Café','pueblo');
- O('building',18,-24,'la cafetería',{mo:{w:9,d:6,h:4.5,wall:C.wallP,roof:C.roofB,sign:'CAFETERÍA',awning:0x5f93dc},rect:[9,6],h:6.5,front:true});
+ O('building',18,-24,'la cafetería',{mo:{w:9,d:6,h:4.5,wall:0xfdf9f2,roof:0xd9774f,sign:'CAFETERÍA',awning:0x2f6fd6},rect:[9,6],h:6.5,front:true});
  O('table',14.5,-15,'la mesa,la terraza,la cuenta',{r:0.6,h:1.6});D('table',20,-15.5,{r:0.6});D('table',17,-11.5,{r:0.6});
- O('chair',13.6,-15.6,'la silla',{face:[14.5,-15],r:0.3,h:1.3});D('chair',15.4,-14.4,{face:[14.5,-15],r:0.3});D('chair',19.1,-16,{face:[20,-15.5],r:0.3});D('chair',20.9,-15,{face:[20,-15.5],r:0.3});D('chair',16.2,-11,{face:[17,-11.5],r:0.3});
+ O('chair',13.6,-15.6,'la silla',{act:'sentarse',face:[14.5,-15],r:0.3,h:1.3});D('chair',15.4,-14.4,{face:[14.5,-15],r:0.3});D('chair',19.1,-16,{face:[20,-15.5],r:0.3});D('chair',20.9,-15,{face:[20,-15.5],r:0.3});D('chair',16.2,-11,{face:[17,-11.5],r:0.3});
  O('sombrilla',20,-15.5,'la sombrilla',{r:0.1,h:2.9,solid:false});D('sombrilla',17,-11.5,{mo:{c:0x8fc7ff}});
  O('cup',14.3,-15.1,'la taza,el café con leche',{y:0.79,r:0.1,solid:false,h:1.2});O('glass',14.75,-14.85,'el vaso,el zumo de naranja',{y:0.79,mo:{fill:0xffa733},r:0.1,solid:false,h:1.2});
  O('sugar',14.55,-15.3,'el azúcar',{y:0.79,r:0.1,solid:false,h:1.1});O('spoon',14.2,-14.8,'la cuchara',{y:0.79,r:0.1,solid:false,h:1});
@@ -224,17 +224,17 @@ function buildWorld(){
  D('car',30,35,{ry:-PI/2,mo:{c:0x7fb2ff},drive:true});
  Z('casa','Mi casa','Mein Zuhause','casa');
  O('building',-24,17,'la casa,el tejado,la chimenea,el ladrillo',{ry:PI/2,mo:{w:9,d:8,h:4.5,wall:0xffd9c9,roof:C.roofR,chimney:true,sign:'MI CASA'},rect:[9,8],h:7.4,front:true});
- O('none',-19.5,17,'la puerta,abrir,entrar,la llave',{door:{to:[0,304.6,PI]},r:0.6,solid:false,h:2.6});
+ O('none',-19.5,17,'la puerta,abrir,entrar',{door:{to:[0,304.6,PI]},r:0.6,solid:false,h:2.6,tag:'door-casa'});
  O('none',-19.6,14.3,'la ventana',{r:0.5,solid:false,h:2.4});
  Z('panaderia','La panadería','Die Bäckerei','panaderia');
  O('building',-22,-4,'la panadería',{ry:PI/2,mo:{w:9,d:8,h:4.6,wall:C.wallY,roof:0xd9894a,sign:'PANADERÍA',awning:0xd9894a},rect:[9,8],h:6.8,front:true});
- O('none',-17.5,-4,'la puerta,entrar',{door:{to:[60,302.6,PI]},r:0.6,solid:false,h:2.6});
+ O('none',-17.5,-4,'la puerta,entrar',{door:{to:[60,302.6,PI]},r:0.6,solid:false,h:2.6,tag:'door-panaderia'});
  Z('farmacia','La farmacia','Die Apotheke','farmacia');
  O('building',22,-4,'la farmacia',{ry:-PI/2,mo:{w:9,d:8,h:4.6,wall:C.wallG,roof:0x4fae5b,sign:'FARMACIA',cross:true},rect:[9,8],h:6.8,front:true});
- O('none',17.5,-4,'la puerta,entrar',{door:{to:[120,302.6,PI]},r:0.6,solid:false,h:2.6});
+ O('none',17.5,-4,'la puerta,entrar',{door:{to:[120,302.6,PI]},r:0.6,solid:false,h:2.6,tag:'door-farmacia'});
  Z('biblioteca','La biblioteca','Die Bibliothek','biblioteca');
  O('building',24,17,'la biblioteca',{ry:-PI/2,mo:{w:10,d:8,h:7,wall:C.wallB,roof:C.roofB,sign:'BIBLIOTECA'},rect:[10,8],h:9,front:true});
- O('none',19.5,17,'la puerta,entrar',{door:{to:[180,303.8,PI]},r:0.6,solid:false,h:2.6});
+ O('none',19.5,17,'la puerta,entrar',{door:{to:[180,303.8,PI]},r:0.6,solid:false,h:2.6,tag:'door-biblioteca'});
  Z('parque','El parque','Der Park','pueblo');
  O('post',-30,-28,'el parque,el jardín',{mo:{t:'PARQUE',bg:'#62c16a',fg:'#ffffff'},r:0.2,h:2.6,face:[0,0]});
  O('pond',-48,-30,'el estanque',{r:3.4,h:1});O('duck',-47,-29.6,'el pato',{r:0.1,solid:false,h:0.8,duck:true});D('duck',-49,-31,{duck:true});
@@ -281,7 +281,7 @@ function buildWorld(){
  O('towel',9.75,303.6,'la toalla',{ry:-PI/2,r:0.1,solid:false,h:1.7});O('toilet',9.1,305,'el inodoro',{ry:-PI/2,r:0.35,h:1.1});
  O('desk',-1.6,304,'el escritorio',{ry:0,rect:[1.4,0.75],h:1.4});
  O('drawing',-1.9,304,'el dibujo,dibujar',{act:'dibujar',y:0.8,r:0.1,solid:false,h:1.2,mo:{draw:(x,W,H)=>{x.fillStyle='#fff';x.fillRect(0,0,W,H);x.strokeStyle='#333';x.lineWidth=3;x.strokeRect(W*0.25,H*0.3,W*0.5,H*0.45);[0.38,0.5,0.62].forEach(f=>{x.beginPath();x.arc(W*f,H*0.52,6,0,7);x.fill()})}}});
- O('pencil',-1.3,304.1,'el lápiz',{y:0.8,r:0.05,solid:false,h:1.1});O('paper',-1.0,303.9,'el papel',{y:0.8,r:0.05,solid:false,h:1.05});
+ O('letter',-2.1,303.8,'la carta',{y:0.8,ry:0.3,r:0.08,solid:false,h:1.2});O('key',1.3,305.75,'la llave',{y:1.4,r:0.1,solid:false,h:1.9});O('pencil',-1.3,304.1,'el lápiz',{y:0.8,r:0.05,solid:false,h:1.1});O('paper',-1.0,303.9,'el papel',{y:0.8,r:0.05,solid:false,h:1.05});
  O('sheepbox',-3.1,304.2,'la caja,el agujero',{r:0.3,h:0.9});
  O('none',0,305.6,'la puerta,cerrar',{door:{to:[-18.4,17,PI/2]},r:0.6,solid:false,h:2.4});
  // ---------- INNEN: Panadería ----------
@@ -326,7 +326,7 @@ function buildWorld(){
  rect(0,420,3,12,0x5a6070,0.0,0,true);
  for(let i=0;i<6;i++){const z=416.8+i*1.4;D('bseat',-0.85,z,{ry:0,rect:[0.9,0.5]});D('bseat',0.85,z,{ry:0,rect:[0.9,0.5]})}
  O('bseat',0.85,423.8,'el asiento,sentarse',{act:'sentarse',rect:[0.9,0.5],h:1.5});
- O('pole',0.4,419.4,'la barra',{r:0.05,h:2.6});O('bell',-0.4,421.5,'el timbre,parar,bajar,la próxima parada,llegar',{act:'parar',r:0.05,h:2.2});
+ O('pole',0.4,419.4,'la barra',{r:0.05,h:2.6});O('bell',-0.4,421.5,'el timbre,parar,bajar,la próxima parada,llegar',{act:'parar',r:0.05,h:2.2,tag:'bell'});
  O('ticketm',0.85,415.6,'la máquina de billetes,el billete',{rect:[0.5,0.4],h:1.7});
  O('none',-1.2,418.2,'la ventanilla,el viaje,viajar',{r:0.4,solid:false,h:1.9});
  O('passenger',-0.85,419.6,'el pasajero',{look:{ears:'cat',skin:0xffb76b,shirt:0x8fd36a,pants:0x4f6fa8},r:0.3,h:1.6,mo:{look:{ears:'cat',skin:0xffb76b,shirt:0x8fd36a,pants:0x4f6fa8}}});
@@ -340,7 +340,7 @@ function buildWorld(){
  O('post',306,27.5,'el campo',{mo:{t:'EL CAMPO',bg:'#62c16a',fg:'#ffffff'},r:0.2,h:2.6});
  Z('zorro','El zorro y el trigo','Der Fuchs und der Weizen','campo');
  O('tree',300,-8,'el manzano,la manzana',{mo:{fruit:C.red},r:0.5,h:4.2,tree:true});O('den',304.5,-4,'la madriguera',{r:1.3,h:1.4});
- O('wheatsign',309,-4,'el campo de trigo,el trigo,dorado,el pan',{r:0.4,h:1.9});
+ O('none',302.2,-2.4,'la hierba,sentarse',{act:'sentarse',r:0.6,solid:false,h:0.7});O('wheatsign',309,-4,'el campo de trigo,el trigo,dorado,el pan',{r:0.4,h:1.9});
  wheat(311,338,-22,-3);
  O('none',318,4,'el camino',{r:1,solid:false,h:1});
  Z('granja','La granja','Der Bauernhof','campo');
@@ -352,24 +352,21 @@ function buildWorld(){
  O('fence',271,18,'la valla',{mo:{l:14},rect:[14,0.2],h:1.4});D('fence',264,18,{mo:{l:0}});D('fence',258,23,{ry:PI/2,mo:{l:10},rect:[10,0.2]});D('fence',284,23,{ry:PI/2,mo:{l:10},rect:[10,0.2]});D('fence',271,28,{mo:{l:26},rect:[26,0.2]});
  O('stake',279.5,19.6,'la estaca,la cuerda,atar',{act:'atar',r:0.15,h:1.1});
  O('muzzle',285.5,17.5,'el bozal,la correa',{r:0.15,h:1.5});
- O('tractor',290,13,'el tractor',{ry:-0.4,rect:[1.6,2.4],h:2.8});O('windmill',336,18,'el molino,el viento',{r:1.7,h:8});
+ [[322,42],[332,43.5],[342,42.5],[352,43]].forEach(([x,z])=>D('windmill',x,z,{r:1.7,ry:PI}));D('hill',337,56,{mo:{r:16,c:0xc9b77a,f:0.45}});O('tractor',290,13,'el tractor',{ry:-0.4,rect:[1.6,2.4],h:2.8});O('windmill',336,18,'el molino,el viento',{r:1.7,h:8});
  O('river',352,-8,'el río',{mo:{w:4,l:104},r:0,solid:false,h:0.6,water:true});O('bridge',352,10,'el puente',{solid:false,h:1.8,r:3});O('fish',351.5,-4,'el pez',{y:0.02,r:0.1,solid:false,h:0.6,fish:true});
  O('vines',262,-30,'la viña',{rect:[4,6],h:1.8});
  Z('estacion','La estación','Der Bahnhof','campo');
  D('rails',300,-52,{mo:{l:200}});O('none',300,-52,'la vía,el tren,el ruido',{r:2,solid:false,h:1});
  O('platform',294,-46,'el andén',{mo:{w:44},solid:false,r:0,h:1.2,pad:[44,4,0.3]});
  O('station',290,-38,'la estación,el viajero',{ry:0,rect:[14,6],h:6});
- O('ticketoffice',298,-44.6,'la taquilla,el billete',{ry:PI,rect:[2,0.8],h:2.8,y:0.3});
+ O('ticketoffice',298,-44.6,'la taquilla,el billete',{travel:'train',ry:PI,rect:[2,0.8],h:2.8,y:0.3});
  O('stationclock',284,-45,'el reloj,la hora',{r:0.2,h:3.9,y:0.3});O('bench',292,-44.8,'el banco',{rect:[1.8,0.6],h:1.4,y:0.3,ry:PI});
  O('ragdoll',292.4,-44.75,'la muñeca de trapo',{y:0.82,r:0.1,solid:false,h:1.3});O('suitcase',300,-45.5,'la maleta,viajar',{r:0.35,h:1.1,y:0.3});
  O('cabin',322,-47.2,'la cabina',{rect:[2.2,2.2],h:3.2});
- Z('observatorio','El observatorio','Die Sternwarte','campo');
- O('observatory',340,-31,'el observatorio,la colina,la luna,la noche',{r:3.3,h:6.6});
- O('telescope',333.5,-26.5,'el telescopio,la estrella,el cielo,ver',{mo:{big:true},travel:'space',act:'ver',r:0.7,h:4.2});
  [[248,-48],[252,30],[358,30],[246,10],[334,-56],[258,-56],[318,22],[296,22]].forEach(([x,z])=>D('tree',x,z,{r:0.5,tree:true,mo:{c:[C.leaf,0x7ccf6e][Math.abs(x)%2]}}));
  [[230,-30,14],[372,0,16],[300,-75,18],[250,60,12]].forEach(([x,z,r])=>D('hill',x,z,{mo:{r}}));
  // ---------- DESIERTO ----------
- ground(-300,-7,130,110,C.sand);rect(-300,33,124,7,0xd9b77a,0.03);
+ ground(-300,-7,130,110,0xe6c48c);rect(-300,33,124,7,0xd9b77a,0.03);
  Z('avion','El avión','Das Flugzeug','desierto');
  O('busstop',-286,28.6,'la parada de autobús,el autobús,esperar',{travel:'bus',act:'esperar',rect:[3.6,1.5],h:3.6,front:true});
  O('plane',-300,-6.5,'el avión,el ala,la hélice,la avería,despegar',{rect:[8,5.5],h:3.4});
@@ -387,6 +384,10 @@ function buildWorld(){
  O('well',-276,-26,'el pozo,la polea,el cubo,sacar,la canción',{act:'sacar',r:1.3,h:3.8});
  O('stonewall',-322,-26,'el muro,la piedra',{rect:[6,0.8],h:2.2});
  O('birds',-262,-4,'la bandada de pájaros,volar',{travel:'space',r:0.3,h:4.2,flock:true});
+ Z('observatorio','El observatorio','Die Sternwarte','desierto');
+ D('mountain',-344,-50,{mo:{r:14,h:12,c:0x9a8a78},r:12});
+ O('observatory',-336,-38,'el observatorio,la noche,la luna',{r:3.3,h:6.6});D('observatory',-326,-46,{r:3.3});
+ O('telescope',-331,-33,'el telescopio,el cielo,ver',{mo:{big:true},travel:'space',act:'ver',r:0.7,h:4.2});
  // ---------- PLANETEN ----------
  for(const R of REGIONS)if(R.disc){const [x,z]=R.disc;D('planet',x,z,{mo:{R:R.R,c:R.c},raw:true});}
  Z('b612','El asteroide B 612','Der Asteroid B 612','b612');
@@ -394,7 +395,7 @@ function buildWorld(){
  O('volcano',-5,-400.6,'calentar,el desayuno',{r:0.8,h:2});O('volcano',3.8,-397.6,'apagado',{mo:{off:true},r:0.8,h:1.8});
  O('sprout',2,-403,'el brote,arrancar',{act:'arrancar',r:0.1,solid:false,h:0.8,sprout:true});D('sprout',3.3,-402,{sprout:true});D('sprout',-0.6,-405,{sprout:true});
  O('baobab',5.6,-403.4,'el baobab,la catástrofe,el perezoso,la disciplina',{r:0.6,h:3});
- O('dome',-3.3,-403.6,'la campana de cristal',{r:0.4,h:1.2});O('screen',-0.6,-404.2,'el biombo',{r:0.5,h:1.5});
+ O('dome',-3.3,-403.6,'la campana de cristal',{r:0.4,h:1.2});O('screen',-0.6,-404.2,'el biombo,la corriente de aire',{r:0.5,h:1.5});
  O('chair',1.6,-399.2,'la silla,mover,la puesta de sol,triste,la tristeza,la melancolía',{act:'mover',r:0.3,h:1.4,sunset:true});
  O('wateringcan',-0.9,-401.4,'la regadera,regar',{act:'regar',r:0.2,h:0.8});
  O('asteroidsign',0,-395.6,'el asteroide,el planeta,el principito',{r:0.1,h:1.8});

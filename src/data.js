@@ -39,6 +39,9 @@ el periódico|die Zeitung|n||Mi abuelo lee el periódico cada mañana.|Mein Opa 
 la revista|die Zeitschrift|n||Esta revista habla de viajes.|Diese Zeitschrift handelt von Reisen.
 el cartel|das Plakat, Schild|n||El cartel dice: «Fiesta el sábado».|Auf dem Plakat steht: „Fest am Samstag".
 el perro|der Hund|n||Mi perro se llama Toby.|Mein Hund heißt Toby.
+el naranjo|der Orangenbaum|n||En Sevilla hay naranjos en muchas calles.|In Sevilla stehen in vielen Straßen Orangenbäume.
+la maceta|der Blumentopf|n||En las paredes blancas hay macetas azules.|An den weißen Wänden hängen blaue Blumentöpfe.
+el geranio|die Geranie|n|4|La casa tiene geranios en las ventanas.|Das Haus hat Geranien an den Fenstern.
 pasear|spazieren gehen|v|21|Los domingos paseamos por el parque.|Sonntags gehen wir im Park spazieren.
 el vecino|der Nachbar|n||Mi vecino siempre me saluda.|Mein Nachbar grüßt mich immer.
 saludar|grüßen|v|11|Saludo a todo el mundo con una sonrisa.|Ich grüße alle mit einem Lächeln.

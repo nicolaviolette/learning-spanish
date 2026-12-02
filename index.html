@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#3fa66b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='38' r='22' fill='%233fa66b'/%3E%3Cpath d='M32 4l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z' fill='%23ffd54f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Caveat:wght@500;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, verspielt, wie ein gemütliches Dorfspiel – aber klar lesbar zum Lernen
    IDEA: ein Inselleben-Spiel, in dem jedes Ding sein spanisches Namensschild trägt
@@ -138,6 +138,39 @@ details.ch .chips{margin:10px 0}.ppsum{font:700 15px Nunito;margin-bottom:6px}.p
 .tbtn{position:fixed;right:max(20px,env(safe-area-inset-right));width:74px;height:74px;border-radius:50%;background:var(--sun);font:800 22px "Baloo 2";box-shadow:0 4px 0 #d9a92f;touch-action:manipulation}
 #btnA{bottom:max(40px,env(safe-area-inset-bottom))}#btnJ{bottom:calc(max(40px,env(safe-area-inset-bottom)) + 86px);width:58px;height:58px;right:calc(max(20px,env(safe-area-inset-right)) + 70px);background:#fff;box-shadow:0 4px 0 #d9d2c4;font-size:15px}
 .touch #stats .pp{min-width:90px}
+
+/* Story-HUD */
+#obj{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;background:rgba(255,255,255,.95);border-radius:18px;padding:10px 14px 10px;box-shadow:0 3px 0 #d9d2c4,0 6px 18px rgba(40,30,10,.12);pointer-events:auto;max-width:min(400px,calc(100vw - 200px));border-left:5px solid var(--sun)}
+#obj-ch{font:800 11.5px/1.2 Nunito;color:var(--sub);text-transform:none;letter-spacing:.2px}
+#obj-es{font:800 17px/1.25 "Baloo 2";color:var(--ink)}#obj-de{font:600 13px/1.3 Nunito;color:var(--sub)}
+.orow{display:flex;align-items:center;gap:10px;margin-top:4px}#obj-dots{display:flex;gap:4px}#obj-dots i{width:8px;height:8px;border-radius:50%;background:#e8e0d0}#obj-dots i.d{background:var(--leaf)}#obj-dots i.c{background:var(--sun);box-shadow:0 0 0 2px #fff3c4}
+#obj-n{font:800 11.5px Nunito;color:var(--leafD)}
+#obj.flash{animation:fl .8s ease}@keyframes fl{0%{transform:scale(1)}30%{transform:scale(1.05);box-shadow:0 0 0 4px var(--sun)}100%{transform:scale(1)}}
+#arrow{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);display:none;align-items:center;gap:6px;background:rgba(255,255,255,.95);border-radius:999px;padding:6px 12px;font:800 13px Nunito;color:var(--ink);box-shadow:0 3px 0 #d9d2c4;pointer-events:none}#arrow svg{color:#e8a33a;transition:transform .15s}
+.touch #arrow{top:auto;bottom:calc(max(24px,env(safe-area-inset-bottom)) + 140px)}
+#toasts{top:calc(max(12px,env(safe-area-inset-top)) + 46px)}
+/* Overlays */
+#ov{position:fixed;inset:0;display:none;place-items:center;z-index:12;padding:14px;background:radial-gradient(ellipse at center,rgba(20,24,50,.55),rgba(10,12,30,.82))}#ov.show{display:grid;animation:ovin .5s ease}@keyframes ovin{from{opacity:0}}
+.ovb{width:min(640px,100%);max-height:calc(100vh - 28px);overflow:auto}
+.tc{color:#fff;text-align:center;padding:10px}.tc-num{font:700 30px/1 Caveat,cursive;color:#ffd54f;margin-bottom:4px}.tc h2{font:800 clamp(34px,6vw,52px)/1.05 "Baloo 2";margin:0;text-wrap:balance}.tc-de{font:600 16px Nunito;color:#d9def5;margin-top:4px}
+.tc-lines{margin:20px auto 10px;max-width:520px;text-align:left}.tc-lines p{margin:0 0 12px}.tc-lines .say{color:#fff;font:700 19px/1.4 Nunito;text-align:left}.tc-lines small{display:block;color:#b9c0e0;font-size:14px;margin-top:2px}
+.tc-insp{font:italic 600 13.5px Nunito;color:#b9c0e0;margin:14px auto 4px;max-width:520px}.tc-n{font:800 13px Nunito;color:#ffd54f;margin:6px 0 12px}
+.tc .row{margin-top:16px}.tc .ghost{background:rgba(255,255,255,.14);color:#fff}
+.tc.done{background:#fffdf6;color:var(--ink);border-radius:26px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.4)}.tc.done .tc-num{color:#e8a33a}.tc.done .ghost{background:var(--soft);color:var(--ink)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0;text-align:left}.wcell{background:var(--soft);border-radius:14px;padding:9px 11px;display:flex;flex-direction:column}.wcell span{font:800 16px/1.2 "Baloo 2"}.wcell small{color:var(--sub);font-size:12.5px}
+.diary-snip{background:#fff8e1 repeating-linear-gradient(transparent 0 27px,#efe3c4 27px 28px);border-radius:12px;padding:12px 16px;text-align:left;margin-top:10px}.diary-snip p{font:600 21px/28px Caveat,cursive;margin:4px 0}.diary-snip small{color:var(--sub)}
+.dl{font:700 22px Caveat,cursive;color:#b9752a}
+.paper{background:#fffaf0 repeating-linear-gradient(transparent 0 31px,#efe3c4 31px 32px);border-radius:10px;padding:26px 28px;box-shadow:0 20px 60px rgba(0,0,0,.45);color:#3b2f26;transform:rotate(-.6deg)}.paper.center{text-align:center}
+.hand{font:600 23px/32px Caveat,cursive;margin:0}.hand-de{display:none;font:600 14.5px/1.5 Nunito;color:var(--sub);margin-top:12px;border-top:1px dashed #d9c9a5;padding-top:10px}.hand-de.on{display:block}
+.paper canvas{width:min(300px,100%);height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.12);margin:8px 0}
+.tc-big{font:700 28px Caveat,cursive;color:#e8a33a;margin:8px 0}
+.draws{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:10px 0}.draws canvas,.draws figure canvas{width:100%;height:auto;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.12)}.draws figure{margin:0;text-align:center}.draws figcaption{font:700 17px Caveat,cursive}
+.page{background:#fff8e1;border-radius:12px;padding:12px 16px;margin:10px 0}.page .hand{font-size:21px;line-height:28px}.page details{font-size:14px;color:var(--sub)}
+.eps{display:flex;flex-direction:column;gap:6px}.ep{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:14px;padding:10px 12px}.ep.now{background:#fff3c4}.ep.lock{opacity:.55}.epn{font:700 18px Caveat,cursive;color:#b9752a;min-width:92px}.ept{flex:1;display:flex;flex-direction:column}.ept b{font:800 15.5px "Baloo 2"}.ept small{color:var(--sub);font-size:12.5px}
+.stamp.blue{background:var(--sky)}.more{font-size:12.5px;color:var(--sub);align-self:center}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tag{font:800 12px Nunito;border-radius:8px;padding:5px 8px}.tag.ep{background:#eaf4e2;color:#2f6b3f}.tag.pp{background:#fff4d6;color:#8a5a12}
+#go-sub{text-align:center;font:700 13px Nunito;color:var(--sub);margin-top:6px}.linkbtn{display:block;margin:8px auto 0;font:700 13px Nunito;color:var(--sub);text-decoration:underline}
+@media(max-width:600px){#obj{max-width:calc(100vw - 24px)}#obj-es{font-size:15px}.tc-lines .say{font-size:17px}}
 #fade{position:fixed;inset:0;background:#fff8ea;opacity:0;pointer-events:none;transition:opacity .4s;z-index:30}#fade.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -147,132 +180,27 @@ details.ch .chips{margin:10px 0}.ppsum{font:700 15px Nunito;margin-bottom:6px}.p
 <div id="loading">Das Dorf wird gebaut …</div>
 <div id="labels"></div>
 <div id="bubble"></div>
-<div id="hud"><div id="place">El pueblo</div><div class="say-line" id="loc"></div><div class="say-line" id="act"></div><div class="say-line" id="clock"></div></div>
+<div id="hud"><div id="place">El pueblo</div><button id="obj" type="button" aria-label="Aktuelles Ziel"><span id="obj-ch"></span><b id="obj-es"></b><span id="obj-de"></span><span class="orow"><span id="obj-dots"></span><span id="obj-n"></span></span></button></div><div id="arrow"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2l7 18-7-4-7 4z" fill="currentColor"/></svg><span></span></div>
 <div id="tr">
  <button class="rb" id="b-book" aria-label="Cuaderno (B)" title="Cuaderno (B)"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 4.5C4 3.7 4.7 3 5.5 3H11v17H5.5C4.7 20 4 19.3 4 18.5z" fill="#3fa66b"/><path d="M13 3h5.5c.8 0 1.5.7 1.5 1.5v14c0 .8-.7 1.5-1.5 1.5H13z" fill="#5ab0ea"/><path d="M6.5 7h2.5M6.5 10h2.5M15.5 7h2M15.5 10h2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></button>
  <button class="rb" id="b-rev" aria-label="Wiederholen (R)" title="Wiederholen (R)"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="15" rx="3" fill="#ffd54f"/><rect x="8" y="3" width="13" height="15" rx="3" fill="#ff9fc9" stroke="#fff" stroke-width="1.5"/><path d="M12 10.5l2 2 3.5-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span id="due">0</span></button>
  <button class="rb" id="b-snd" aria-label="Ton" title="Ton (M)"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
  <button class="rb" id="b-help" aria-label="Hilfe" title="Hilfe"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#5ab0ea"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="#fff"/></svg></button>
 </div>
-<div id="stats"><div><b id="st-seen">0</b><span class="hide-t">entdeckt</span></div><div><b id="st-learn">0</b><span class="hide-t">gelernt</span></div><div class="pp"><span class="hide-t">El principito · </span><span id="st-pp">0</span><div class="pbar"><i id="st-ppbar"></i><i id="st-pplbar"></i></div></div></div>
+<div id="stats"><div><b id="st-seen">0</b><span class="hide-t">Wörter</span></div><div><b id="st-learn">0</b><span class="hide-t">gelernt</span></div><div><b id="st-draw">0 / 7</b><span class="hide-t">Zeichnungen</span></div></div>
 <div id="toasts"></div>
 <aside id="card" aria-label="Wortkarte"><button class="x" aria-label="Schließen">×</button><div class="in"></div></aside>
 <div id="dialog" role="dialog" aria-label="Gespräch"><div id="dlg-name"></div><div id="dlg-text"></div><div id="dlg-de"></div>
- <div class="drow"><button class="pill" id="dlg-say" aria-label="Vorlesen"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><button class="pill" id="dlg-detog">DE</button><span id="dlg-prog"></span><span class="sp"></span><button class="pill" id="dlg-quiz">Mini-Quiz</button><button class="pill go" id="dlg-next">Weiter</button></div></div>
+ <div class="drow"><button class="pill" id="dlg-say" aria-label="Vorlesen"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><button class="pill" id="dlg-detog">DE</button><span id="dlg-prog"></span><span class="sp"></span><button class="pill go" id="dlg-next">Weiter</button></div></div>
 <div id="modal"><div class="box"></div></div>
 <div id="touch"><div id="joy" aria-label="Joystick"><i></i></div><button class="tbtn" id="btnA" aria-label="Aktion">E</button><button class="tbtn" id="btnJ" aria-label="Springen">Salto</button></div>
 <div id="start"><div class="sc">
- <h1>Pueblo Estrella</h1><p class="tag">Ein kleines Dorf, in dem jedes Ding sein spanisches Wort trägt – von A2 zu B2, mit dem Wortschatz aus <i>El principito</i>.</p>
+ <h1>Pueblo Estrella</h1><p class="tag">Deine Oma hat dir ein Haus in einem weißen Dorf in Spanien hinterlassen – und ein Buch, dem sieben Zeichnungen fehlen. Finde sie, Ort für Ort, Wort für Wort. Am Ende kannst du <i>El principito</i> auf Spanisch lesen.</p>
  <ul class="pts" id="pts"></ul>
- <div class="cr"></div><button class="go" id="go">¡Vamos!</button></div></div>
+ <div class="cr"></div><button class="go" id="go">¡Empezar!</button><div id="go-sub"></div><button class="linkbtn" id="newgame">Neu beginnen</button></div></div><div id="ov"><div class="ovb"></div></div>
 <div id="fade"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-// ===== Spanischer Konjugator =====
-const PERS=['yo','tú','él/ella','nosotros','vosotros','ellos'];
-const RPRON=['me','te','se','nos','os','se'];
-const HABER=['he','has','ha','hemos','habéis','han'];
-const ws=s=>s.split(' ');
-const IRR={
- ser:{p:ws('soy eres es somos sois son'),pa:ws('fui fuiste fue fuimos fuisteis fueron'),i:ws('era eras era éramos erais eran'),s:ws('sea seas sea seamos seáis sean'),im:'sé',g:'siendo',pp:'sido'},
- ir:{p:ws('voy vas va vamos vais van'),pa:ws('fui fuiste fue fuimos fuisteis fueron'),i:ws('iba ibas iba íbamos ibais iban'),s:ws('vaya vayas vaya vayamos vayáis vayan'),im:'ve',g:'yendo',pp:'ido'},
- estar:{p:ws('estoy estás está estamos estáis están'),pr:'estuv',s:ws('esté estés esté estemos estéis estén'),im:'está'},
- dar:{p:ws('doy das da damos dais dan'),pa:ws('di diste dio dimos disteis dieron'),s:ws('dé des dé demos deis den')},
- ver:{p:ws('veo ves ve vemos veis ven'),pa:ws('vi viste vio vimos visteis vieron'),i:ws('veía veías veía veíamos veíais veían'),pp:'visto'},
- tener:{y:'tengo',pr:'tuv',f:'tendr',im:'ten'},
- hacer:{y:'hago',pr:'hic',f:'har',im:'haz',pp:'hecho'},
- decir:{y:'digo',pr:'dij',f:'dir',im:'di',pp:'dicho'},
- poder:{pr:'pud',f:'podr',g:'pudiendo'},
- querer:{pr:'quis',f:'querr'},
- saber:{y:'sé',pr:'sup',f:'sabr',ss:'sep'},
- venir:{y:'vengo',pr:'vin',f:'vendr',im:'ven'},
- poner:{y:'pongo',pr:'pus',f:'pondr',im:'pon',pp:'puesto'},
- salir:{y:'salgo',f:'saldr',im:'sal'},
- traer:{y:'traigo',pr:'traj'},
- caer:{y:'caigo'},
- oír:{p:ws('oigo oyes oye oímos oís oyen'),im:'oye'},
- andar:{pr:'anduv'},
- conducir:{pr:'conduj'},
- traducir:{pr:'traduj'},
- oler:{p:ws('huelo hueles huele olemos oléis huelen'),s:ws('huela huelas huela olamos oláis huelan'),im:'huele'},
- avergonzar:{p:ws('avergüenzo avergüenzas avergüenza avergonzamos avergonzáis avergüenzan'),s:ws('avergüence avergüences avergüence avergoncemos avergoncéis avergüencen'),im:'avergüenza'},
- reír:{p:ws('río ríes ríe reímos reís ríen'),pa:ws('reí reíste rio reímos reísteis rieron'),s:ws('ría rías ría riamos riais rían'),g:'riendo',pp:'reído',im:'ríe'},
- escribir:{pp:'escrito'},describir:{pp:'descrito'},abrir:{pp:'abierto'},romper:{pp:'roto'},cubrir:{pp:'cubierto'},descubrir:{pp:'descubierto'},
- volver:{pp:'vuelto'},devolver:{pp:'devuelto'},morir:{pp:'muerto'},resolver:{pp:'resuelto'},
-};
-IRR['sonreír']=(()=>{const r=IRR['reír'],o={};for(const k in r)o[k]=Array.isArray(r[k])?r[k].map(x=>'son'+x):'son'+r[k];return o})();
-// Stammwechsel-Flags
-const VF={pensar:'ie',cerrar:'ie',empezar:'ie',comenzar:'ie',despertar:'ie',sentar:'ie',calentar:'ie',regar:'ie',merendar:'ie',nevar:'ie',
- entender:'ie',encender:'ie',perder:'ie',querer:'ie',defender:'ie',tener:'ie',venir:'ie',sentir:'ie',preferir:'ie',mentir:'ie',divertir:'ie',convertir:'ie',
- contar:'ue',encontrar:'ue',recordar:'ue',acordar:'ue',costar:'ue',mostrar:'ue',acostar:'ue',probar:'ue',soñar:'ue',volar:'ue',colgar:'ue',almorzar:'ue',sonar:'ue',
- volver:'ue',devolver:'ue',poder:'ue',mover:'ue',llover:'ue',doler:'ue',morder:'ue',resolver:'ue',dormir:'ue',morir:'ue',jugar:'ue',
- pedir:'i',vestir:'i',repetir:'i',seguir:'i',servir:'i',decir:'i',elegir:'i',despedir:'i',medir:'i',reír:'i'};
-const VOW='aeiouáéíóúü';
-function chgStem(st,type,inf){
- if(type==='ie'){const i=st.lastIndexOf('e');return st.slice(0,i)+'ie'+st.slice(i+1)}
- if(type==='ue'){const c=inf==='jugar'?'u':'o';const i=st.lastIndexOf(c);return st.slice(0,i)+'ue'+st.slice(i+1)}
- if(type==='i'||type==='e>i'){const i=st.lastIndexOf('e');return i<0?st:st.slice(0,i)+'i'+st.slice(i+1)}
- if(type==='o>u'){const i=st.lastIndexOf('o');return i<0?st:st.slice(0,i)+'u'+st.slice(i+1)}
- return st}
-// Rechtschreibung vor e (ar-Verben): c->qu, g->gu, z->c
-const fixE=s=>s.endsWith('c')?s.slice(0,-1)+'qu':s.endsWith('g')?s+'u':s.endsWith('z')?s.slice(0,-1)+'c':s;
-// Rechtschreibung vor a/o (er/ir): g->j, gu->g, c(nach Vokal)->zc, c(nach Kons.)->z
-function fixAO(s,inf){
- if(/gu$/.test(s)&&/guir$/.test(inf))return s.slice(0,-1);
- if(/g$/.test(s)&&/g[ei]r$/.test(inf))return s.slice(0,-1)+'j';
- if(/c$/.test(s)&&/c[ei]r$/.test(inf))return VOW.includes(s[s.length-2])?s.slice(0,-1)+'zc':s.slice(0,-1)+'z';
- return s}
-function stressAcc(w){ // Akzent auf betonte Silbe setzen (für Imperativ + Pronomen)
- const t=w.replace(/qu([ei])/g,'q#$1').replace(/gu([ei])/g,'g#$1');
- if(/[áéíóú]/.test(t))return w;
- const nuc=[];let i=0;while(i<t.length){if(VOW.includes(t[i])){let j=i;while(j<t.length&&VOW.includes(t[j]))j++;nuc.push([i,j]);i=j}else i++}
- if(nuc.length<2)return w;
- const [a,b]=nuc[nuc.length-2];const g=t.slice(a,b);
- let k=a;if(g.length>1){const strong=[...g].findIndex(c=>'aeo'.includes(c));k=a+(strong>=0?strong:g.length-1)}
- const m={a:'á',e:'é',i:'í',o:'ó',u:'ú'};const ch=t[k];
- const out=t.slice(0,k)+(m[ch]||ch)+t.slice(k+1);return out.replace(/#/g,'u')}
-function conj(v0){
- let refl=/[aeií]rse$/.test(v0);const inf=refl?v0.slice(0,-2):v0;
- const X=IRR[inf]||{};const cls=inf.slice(-2).replace('í','i');const st=inf.slice(0,-2);
- const fl=VF[inf]||'';const isIr=cls==='ir';
- const vstem=cls!=='ar'&&/[aeo]$/.test(st); // leer, caer, oír
- const uir=/[^g]uir$/.test(inf);
- const chg=fl?chgStem(st,fl,inf):st;
- const ir2=isIr&&fl?chgStem(st,fl==='ue'?'o>u':'e>i',inf):st; // pret 3/6, subj 4/5, gerundio
- // Presente
- const E={ar:['o','as','a','amos','áis','an'],er:['o','es','e','emos','éis','en'],ir:['o','es','e','imos','ís','en']}[cls];
- let p=X.p;
- if(!p){p=E.map((e,i)=>{const sc=[0,1,2,5].includes(i);let s=sc?chg:st;if(uir&&sc)s+='y';return s+e});
-  p[0]=X.y||(cls==='ar'?chg+'o':fixAO(chg,inf)+(uir?'yo':'o'));if(uir)p[0]=chg+'yo'}
- // Subjuntivo
- let s=X.s;
- if(!s){const yo=p[0];let ys=X.ss||(yo.endsWith('o')?yo.slice(0,-1):chg);
-  const SE=cls==='ar'?['e','es','e','emos','éis','en']:['a','as','a','amos','áis','an'];
-  s=SE.map((e,i)=>{let b=ys;if((i===3||i===4)&&fl&&!X.y&&!X.ss){b=cls==='ar'?st:(isIr?(fl==='i'?ys:fixAO(ir2,inf)):fixAO(st,inf))}
-   return (cls==='ar'?fixE(b):b)+e})}
- // Indefinido
- let pa=X.pa;
- if(!pa){if(X.pr){const j=X.pr.endsWith('j');pa=['e','iste','o','imos','isteis',j?'eron':'ieron'].map(e=>X.pr+e);if(X.pr==='hic')pa[2]='hizo'}
-  else if(cls==='ar')pa=[fixE(st)+'é',st+'aste',st+'ó',st+'amos',st+'asteis',st+'aron'];
-  else if(vstem)pa=[st+'í',st+'íste',st+'yó',st+'ímos',st+'ísteis',st+'yeron'];
-  else if(uir)pa=[st+'í',st+'iste',st+'yó',st+'imos',st+'isteis',st+'yeron'];
-  else pa=[st+'í',st+'iste',ir2+'ió',st+'imos',st+'isteis',ir2+'ieron'];}
- // Imperfecto
- const i=X.i||(cls==='ar'?['aba','abas','aba','ábamos','abais','aban']:['ía','ías','ía','íamos','íais','ían']).map(e=>st+e);
- const fs=X.f||inf.replace('í','i');
- const f=['é','ás','á','emos','éis','án'].map(e=>fs+e);
- const c=['ía','ías','ía','íamos','íais','ían'].map(e=>fs+e);
- const g=X.g||(cls==='ar'?st+'ando':(vstem||uir)?st+'yendo':ir2+'iendo');
- const pp=X.pp||(cls==='ar'?st+'ado':vstem?st+'ído':st+'ido');
- let im=X.im||p[2];
- const pf=HABER.map(h=>h+' '+pp);
- const T={Presente:p,Indefinido:pa,Imperfecto:i,Perfecto:pf,Futuro:f,Condicional:c,Subjuntivo:s};
- let gg=g;
- if(refl){for(const k in T)T[k]=T[k].map((x,n)=>RPRON[n]+' '+x);
-  im=inf==='ir'?'vete':stressAcc(im)+'te';gg=g.replace(/ando$/,'ándo').replace(/endo$/,'éndo')+'se'}
- return {T,im,g:gg,pp,refl}
-}
-
 // ===== Wörterbuch =====
 // es | de | Typ (n=Nomen, v=Verb, a=Adjektiv, d=Adverb/Präposition, f=Ausdruck) [:pl=Plural | :- kein Plural | :fem] | Principito-Kapitel | Beispiel | Übersetzung
 const DICT_TXT=`
@@ -314,6 +242,9 @@ el periódico|die Zeitung|n||Mi abuelo lee el periódico cada mañana.|Mein Opa 
 la revista|die Zeitschrift|n||Esta revista habla de viajes.|Diese Zeitschrift handelt von Reisen.
 el cartel|das Plakat, Schild|n||El cartel dice: «Fiesta el sábado».|Auf dem Plakat steht: „Fest am Samstag".
 el perro|der Hund|n||Mi perro se llama Toby.|Mein Hund heißt Toby.
+el naranjo|der Orangenbaum|n||En Sevilla hay naranjos en muchas calles.|In Sevilla stehen in vielen Straßen Orangenbäume.
+la maceta|der Blumentopf|n||En las paredes blancas hay macetas azules.|An den weißen Wänden hängen blaue Blumentöpfe.
+el geranio|die Geranie|n|4|La casa tiene geranios en las ventanas.|Das Haus hat Geranien an den Fenstern.
 pasear|spazieren gehen|v|21|Los domingos paseamos por el parque.|Sonntags gehen wir im Park spazieren.
 el vecino|der Nachbar|n||Mi vecino siempre me saluda.|Mein Nachbar grüßt mich immer.
 saludar|grüßen|v|11|Saludo a todo el mundo con una sonrisa.|Ich grüße alle mit einem Lächeln.
@@ -977,6 +908,9 @@ function animChar(c,t,spd,extra){const R=c.userData.rig;if(!R)return;const s=Mat
  if(extra==='act'){R.armR.rotation.x=-1.2+Math.sin(t*10)*0.2;R.armL.rotation.x=-1.0}}
 // ---------- Modellbibliothek ----------
 const MD={
+ letter:()=>{const g=grp();part(g,'b',[0.3,0.012,0.2],0xfff6e0,[0,0.006,0]);part(g,'b',[0.3,0.013,0.01],0xe0c9a0,[0,0.007,0],[0,0.6,0]);part(g,'c',[0.03,0.03,0.015,10],0xc94f4f,[0,0.016,0]);return g},
+ key:()=>{const g=grp();part(g,'b',[0.3,0.06,0.04],C.woodD,[0,0,0]);part(g,'t',[0.05,0.015,6,12],C.gold,[0,-0.09,0.03]);part(g,'b',[0.02,0.12,0.012],C.gold,[0,-0.2,0.03]);part(g,'b',[0.05,0.02,0.012],C.gold,[0.02,-0.24,0.03]);return g},
+ pots:()=>{const g=grp();for(let i=0;i<3;i++){part(g,'c',[0.16,0.11,0.24,10],0x2f6fd6,[i*0.5-0.5,0.12,0]);part(g,'s',[0.16,8,6],[0xe8394a,0xff7aa8,0xffffff][i],[i*0.5-0.5,0.3,0],null,[1,0.7,1]);part(g,'s',[0.12,8,6],0x4fae5b,[i*0.5-0.45,0.26,0.05],null,[1.2,0.6,1])}return g},
  tree:o=>{const g=grp();const lc=o.c||C.leaf;part(g,'c',[0.2,0.3,1.7,10],C.trunk,[0,0.85,0]);part(g,'s',[1.25,14,12],lc,[0,2.4,0]);part(g,'s',[0.85,12,10],lc,[0.75,2.0,0.3]);part(g,'s',[0.8,12,10],o.c2||C.leaf2,[-0.65,2.1,-0.3]);
   if(o.fruit)for(let i=0;i<9;i++){const a=i*2.4;part(g,'s',[0.13,8,6],o.fruit,[Math.cos(a)*1.1,2.0+Math.sin(i)*0.7,Math.sin(a)*1.1])}return g},
  pine:o=>{const g=grp();part(g,'c',[0.18,0.25,1,8],C.trunk,[0,0.5,0]);part(g,'k',[1.2,1.8,10],0x4aa35c,[0,1.8,0]);part(g,'k',[0.9,1.4,10],0x55b268,[0,2.7,0]);return g},
@@ -991,9 +925,10 @@ const MD={
  building:o=>{const g=grp();const w=o.w||9,d=o.d||8,h=o.h||5;part(g,'b',[w,h,d],o.wall||C.wall,[0,h/2,0]);
   const r=(d+1)/1.732;part(g,'c',[r,r,w+0.6,3],o.roof||C.roofR,[0,h+r*0.5,0],[-PI/2,0,PI/2]);
   if(o.chimney)part(g,'b',[0.8,1.8,0.8],0xb0644a,[w*0.28,h+1.4,-d*0.15]);
-  part(g,'b',[1.5,2.4,0.14],o.door||C.woodD,[0,1.2,d/2+0.04]);part(g,'s',[0.07],C.gold,[0.5,1.2,d/2+0.14]);
+  part(g,'b',[1.5,2.4,0.14],o.door||0x2f6fd6,[0,1.2,d/2+0.04]);part(g,'b',[1.7,0.16,0.18],0xfdf9f2,[0,2.48,d/2+0.06]);part(g,'s',[0.07],C.gold,[0.5,1.2,d/2+0.14]);
   [-1,1].forEach(s=>{part(g,'b',[1.4,1.2,0.12],0xbfe6ff,[s*w*0.3,2.3,d/2+0.05]);part(g,'b',[1.6,0.14,0.2],C.white,[s*w*0.3,1.65,d/2+0.1]);
    if(h>6)part(g,'b',[1.4,1.2,0.12],0xbfe6ff,[s*w*0.3,5.2,d/2+0.05])});
+  if(o.pots!==false)[-1,1].forEach(s=>{for(let i=0;i<3;i++){const px=s*w*0.3-0.45+i*0.45;part(g,'c',[0.11,0.08,0.18,10],0x2f6fd6,[px,1.85,d/2+0.12]);part(g,'s',[0.1,8,6],[0xe8394a,0xff7aa8,0xe8394a][i],[px,2.0,d/2+0.12],null,[1,0.7,1]);part(g,'s',[0.08,8,6],0x4fae5b,[px+0.05,1.97,d/2+0.16],null,[1,0.5,1])}});
   if(o.awning){for(let i=0;i<6;i++)part(g,'b',[w*0.8/6,0.1,1.3],i%2?C.white:o.awning,[-w*0.4+w*0.8/6*(i+0.5),3.3,d/2+0.6],[0.35,0,0])}
   if(o.sign)sign(g,o.sign,Math.min(w*0.75,o.sign.length*0.55+1),0.9,o.signbg||'#fffaf0',o.signfg||'#5a3e2b',[0,o.awning?4.05:3.4,d/2+0.12]);
   if(o.cross){const cr=grp();cr.position.set(w/2-0.6,h-0.6,d/2+0.25);part(cr,'b',[0.9,0.3,0.12],0x3ccf6e,null,null,null,{emissive:0x1a7a3a});part(cr,'b',[0.3,0.9,0.12],0x3ccf6e,null,null,null,{emissive:0x1a7a3a});g.add(cr)}
@@ -1255,13 +1190,13 @@ MD.cap=o=>{const g=grp();const m=part(g,'h',[o.R+0.04,Math.asin(o.r/o.R)],o.c,[0
 const REGIONS=[
  {id:'pueblo',es:'el pueblo',env:'out',b:[-62,62,-58,44],ground:C.grass},
  {id:'campo',es:'el campo',env:'out',b:[240,360,-58,44],ground:0xa6d873},
- {id:'desierto',es:'el desierto',env:'desert',b:[-352,-248,-58,44],ground:C.sand},
+ {id:'desierto',es:'el desierto',env:'desert',b:[-352,-248,-58,44],ground:0xe6c48c},
  {id:'casa',es:'mi casa',env:'in',b:[-9.6,9.6,294.4,305.8]},
  {id:'panaderia',es:'la panadería',env:'in',b:[54.4,65.6,296.4,303.8]},
  {id:'farmacia',es:'la farmacia',env:'in',b:[114.4,125.6,296.4,303.8]},
  {id:'biblioteca',es:'la biblioteca',env:'in',b:[172.4,187.6,295.4,304.8]},
  {id:'bus',es:'el autobús',env:'bus',b:[-0.35,0.35,415.3,425]},
- {id:'b612',es:'el asteroide B 612',env:'space',disc:[0,-400,8.2],R:12,c:0xd9c79e},
+ {id:'b612',es:'el asteroide B 612',env:'space',disc:[0,-400,8.2],R:12,c:0x8a5a48},
  {id:'rey',es:'el planeta del rey',env:'space',disc:[60,-400,6.3],R:9,c:0xc9b6e6},
  {id:'vanidoso',es:'el planeta del vanidoso',env:'space',disc:[120,-400,6.3],R:9,c:0xf2b8c6},
  {id:'bebedor',es:'el planeta del bebedor',env:'space',disc:[180,-400,6.3],R:9,c:0x9fc6d9},
@@ -1349,7 +1284,7 @@ const NPCDEF=[
   ['Solo los niños miran por la [ventanilla]. [Aplastan=aplastar] la [nariz] contra el [cristal].','Nur die Kinder schauen aus dem Fenster. Sie drücken die Nase an die Scheibe.'],
   ['Una niña perdió su [muñeca de trapo] en el [andén]. ¿La ves, junto a la [maleta]?','Ein Mädchen hat ihre Stoffpuppe auf dem Bahnsteig verloren. Siehst du sie, neben dem Koffer?'],
   ['Tu [billete] lo compras en la [taquilla]. Yo trabajo en esta [cabina] desde hace veinte años.','Deine Fahrkarte kaufst du am Schalter. Ich arbeite seit zwanzig Jahren in diesem Häuschen.']]},
- {id:'luna',name:'Dra. Luna',role:'la astrónoma',zone:'observatorio',at:[336.5,-24.3,-0.4],look:{ears:'cat',skin:0x3d3d4c,shirt:0xffffff,pants:0x4a4a6a,glasses:true,muzzle:0x6a6a7a},lines:[
+ {id:'luna',name:'Dra. Luna',role:'la astrónoma',zone:'observatorio',at:[-329,-31.5,-0.4],look:{ears:'cat',skin:0x3d3d4c,shirt:0xffffff,pants:0x4a4a6a,glasses:true,muzzle:0x6a6a7a},lines:[
   ['¡Hola! Soy [astrónoma=la astrónoma]. Desde este [observatorio] [veo=ver] las [estrellas=la estrella] cada [noche=la noche].','Hallo! Ich bin Astronomin. Von dieser Sternwarte aus sehe ich jede Nacht die Sterne.'],
   ['Mira el [cielo]: allí hay un [asteroide] muy pequeño, el B 612. Tiene tres [volcanes=el volcán] y una sola [rosa].','Schau in den Himmel: Dort gibt es einen winzigen Asteroiden, B 612. Er hat drei Vulkane und eine einzige Rose.'],
   ['Mi [telescopio] es especial. Si miras por él... ¡puedes [viajar] hasta allí!','Mein Teleskop ist besonders. Wenn du hindurchschaust … kannst du dorthin reisen!'],
@@ -1435,7 +1370,7 @@ function buildWorld(){
  O('bench',-6.8,4.2,'el banco,sentarse,descansar',{act:'sentarse',face:[0,0],rect:[1.8,0.6],h:1.4,front:true});D('bench',6.8,4.2,{face:[0,0],rect:[1.8,0.6]});D('bench',-6.8,-4.2,{face:[0,0],rect:[1.8,0.6]});D('bench',6.8,-4.2,{face:[0,0],rect:[1.8,0.6]});
  O('statue',0,-9.2,'la estatua',{r:1.1,h:4.4,front:true});
  O('townhall',0,-22,'el ayuntamiento,la torre,el reloj,la hora',{rect:[12,8],h:13,front:true});
- O('tree',-10,-10,'el árbol,la sombra,la rama,la hoja',{r:0.5,h:4.2,tree:true});
+ O('tree',-10,-10,'el naranjo,el árbol,la sombra,la rama,la hoja',{r:0.5,h:4.2,tree:true,mo:{fruit:0xffa020,c:0x4fae5b}});[[-12.5,-4],[12.5,-4],[12,6],[-12,6],[7,-12]].forEach(([x,z])=>D('tree',x,z,{r:0.5,tree:true,mo:{fruit:0xffa020,c:0x4fae5b}}));O('pots',-11.6,9.6,'la maceta,el geranio',{ry:0.8,r:0.4,h:1});
  [[-15,-14],[10,-9],[-16,9],[15,9],[-11,14],[11,15],[-30,0],[30,2],[-36,14],[36,22],[-48,10],[48,-6],[42,-30],[52,8],[-55,26],[55,26],[-8,-32],[8,-36],[22,-38],[-20,-50],[30,-48]].forEach(([x,z])=>D('tree',x,z,{r:0.5,tree:true,mo:{c:[C.leaf,0x7ccf6e,0x5fb87a][Math.abs(x*z)%3|0]}}));
  O('paloma',2.6,4.6,'la paloma,el pájaro,volar',{act:'volar',r:0.25,solid:false,h:0.8,pigeon:true});D('paloma',3.4,4.0,{pigeon:true,ry:2});D('paloma',-2.8,-4.4,{pigeon:true,ry:4});
  O('papelera',5.2,-8.2,'la papelera,tirar',{act:'tirar',r:0.35,h:1.3});
@@ -1446,9 +1381,9 @@ function buildWorld(){
  O('flowerbed',6.5,-12.2,'la flor,el suelo',{mo:{w:3,d:1.2},rect:[3,1.2],h:1});
  O('post',4,13,'la plaza,el pueblo',{mo:{t:'PLAZA MAYOR'},r:0.2,h:2.6,face:[0,30]});
  Z('cafe','La cafetería','Das Café','pueblo');
- O('building',18,-24,'la cafetería',{mo:{w:9,d:6,h:4.5,wall:C.wallP,roof:C.roofB,sign:'CAFETERÍA',awning:0x5f93dc},rect:[9,6],h:6.5,front:true});
+ O('building',18,-24,'la cafetería',{mo:{w:9,d:6,h:4.5,wall:0xfdf9f2,roof:0xd9774f,sign:'CAFETERÍA',awning:0x2f6fd6},rect:[9,6],h:6.5,front:true});
  O('table',14.5,-15,'la mesa,la terraza,la cuenta',{r:0.6,h:1.6});D('table',20,-15.5,{r:0.6});D('table',17,-11.5,{r:0.6});
- O('chair',13.6,-15.6,'la silla',{face:[14.5,-15],r:0.3,h:1.3});D('chair',15.4,-14.4,{face:[14.5,-15],r:0.3});D('chair',19.1,-16,{face:[20,-15.5],r:0.3});D('chair',20.9,-15,{face:[20,-15.5],r:0.3});D('chair',16.2,-11,{face:[17,-11.5],r:0.3});
+ O('chair',13.6,-15.6,'la silla',{act:'sentarse',face:[14.5,-15],r:0.3,h:1.3});D('chair',15.4,-14.4,{face:[14.5,-15],r:0.3});D('chair',19.1,-16,{face:[20,-15.5],r:0.3});D('chair',20.9,-15,{face:[20,-15.5],r:0.3});D('chair',16.2,-11,{face:[17,-11.5],r:0.3});
  O('sombrilla',20,-15.5,'la sombrilla',{r:0.1,h:2.9,solid:false});D('sombrilla',17,-11.5,{mo:{c:0x8fc7ff}});
  O('cup',14.3,-15.1,'la taza,el café con leche',{y:0.79,r:0.1,solid:false,h:1.2});O('glass',14.75,-14.85,'el vaso,el zumo de naranja',{y:0.79,mo:{fill:0xffa733},r:0.1,solid:false,h:1.2});
  O('sugar',14.55,-15.3,'el azúcar',{y:0.79,r:0.1,solid:false,h:1.1});O('spoon',14.2,-14.8,'la cuchara',{y:0.79,r:0.1,solid:false,h:1});
@@ -1470,17 +1405,17 @@ function buildWorld(){
  D('car',30,35,{ry:-PI/2,mo:{c:0x7fb2ff},drive:true});
  Z('casa','Mi casa','Mein Zuhause','casa');
  O('building',-24,17,'la casa,el tejado,la chimenea,el ladrillo',{ry:PI/2,mo:{w:9,d:8,h:4.5,wall:0xffd9c9,roof:C.roofR,chimney:true,sign:'MI CASA'},rect:[9,8],h:7.4,front:true});
- O('none',-19.5,17,'la puerta,abrir,entrar,la llave',{door:{to:[0,304.6,PI]},r:0.6,solid:false,h:2.6});
+ O('none',-19.5,17,'la puerta,abrir,entrar',{door:{to:[0,304.6,PI]},r:0.6,solid:false,h:2.6,tag:'door-casa'});
  O('none',-19.6,14.3,'la ventana',{r:0.5,solid:false,h:2.4});
  Z('panaderia','La panadería','Die Bäckerei','panaderia');
  O('building',-22,-4,'la panadería',{ry:PI/2,mo:{w:9,d:8,h:4.6,wall:C.wallY,roof:0xd9894a,sign:'PANADERÍA',awning:0xd9894a},rect:[9,8],h:6.8,front:true});
- O('none',-17.5,-4,'la puerta,entrar',{door:{to:[60,302.6,PI]},r:0.6,solid:false,h:2.6});
+ O('none',-17.5,-4,'la puerta,entrar',{door:{to:[60,302.6,PI]},r:0.6,solid:false,h:2.6,tag:'door-panaderia'});
  Z('farmacia','La farmacia','Die Apotheke','farmacia');
  O('building',22,-4,'la farmacia',{ry:-PI/2,mo:{w:9,d:8,h:4.6,wall:C.wallG,roof:0x4fae5b,sign:'FARMACIA',cross:true},rect:[9,8],h:6.8,front:true});
- O('none',17.5,-4,'la puerta,entrar',{door:{to:[120,302.6,PI]},r:0.6,solid:false,h:2.6});
+ O('none',17.5,-4,'la puerta,entrar',{door:{to:[120,302.6,PI]},r:0.6,solid:false,h:2.6,tag:'door-farmacia'});
  Z('biblioteca','La biblioteca','Die Bibliothek','biblioteca');
  O('building',24,17,'la biblioteca',{ry:-PI/2,mo:{w:10,d:8,h:7,wall:C.wallB,roof:C.roofB,sign:'BIBLIOTECA'},rect:[10,8],h:9,front:true});
- O('none',19.5,17,'la puerta,entrar',{door:{to:[180,303.8,PI]},r:0.6,solid:false,h:2.6});
+ O('none',19.5,17,'la puerta,entrar',{door:{to:[180,303.8,PI]},r:0.6,solid:false,h:2.6,tag:'door-biblioteca'});
  Z('parque','El parque','Der Park','pueblo');
  O('post',-30,-28,'el parque,el jardín',{mo:{t:'PARQUE',bg:'#62c16a',fg:'#ffffff'},r:0.2,h:2.6,face:[0,0]});
  O('pond',-48,-30,'el estanque',{r:3.4,h:1});O('duck',-47,-29.6,'el pato',{r:0.1,solid:false,h:0.8,duck:true});D('duck',-49,-31,{duck:true});
@@ -1527,7 +1462,7 @@ function buildWorld(){
  O('towel',9.75,303.6,'la toalla',{ry:-PI/2,r:0.1,solid:false,h:1.7});O('toilet',9.1,305,'el inodoro',{ry:-PI/2,r:0.35,h:1.1});
  O('desk',-1.6,304,'el escritorio',{ry:0,rect:[1.4,0.75],h:1.4});
  O('drawing',-1.9,304,'el dibujo,dibujar',{act:'dibujar',y:0.8,r:0.1,solid:false,h:1.2,mo:{draw:(x,W,H)=>{x.fillStyle='#fff';x.fillRect(0,0,W,H);x.strokeStyle='#333';x.lineWidth=3;x.strokeRect(W*0.25,H*0.3,W*0.5,H*0.45);[0.38,0.5,0.62].forEach(f=>{x.beginPath();x.arc(W*f,H*0.52,6,0,7);x.fill()})}}});
- O('pencil',-1.3,304.1,'el lápiz',{y:0.8,r:0.05,solid:false,h:1.1});O('paper',-1.0,303.9,'el papel',{y:0.8,r:0.05,solid:false,h:1.05});
+ O('letter',-2.1,303.8,'la carta',{y:0.8,ry:0.3,r:0.08,solid:false,h:1.2});O('key',1.3,305.75,'la llave',{y:1.4,r:0.1,solid:false,h:1.9});O('pencil',-1.3,304.1,'el lápiz',{y:0.8,r:0.05,solid:false,h:1.1});O('paper',-1.0,303.9,'el papel',{y:0.8,r:0.05,solid:false,h:1.05});
  O('sheepbox',-3.1,304.2,'la caja,el agujero',{r:0.3,h:0.9});
  O('none',0,305.6,'la puerta,cerrar',{door:{to:[-18.4,17,PI/2]},r:0.6,solid:false,h:2.4});
  // ---------- INNEN: Panadería ----------
@@ -1572,7 +1507,7 @@ function buildWorld(){
  rect(0,420,3,12,0x5a6070,0.0,0,true);
  for(let i=0;i<6;i++){const z=416.8+i*1.4;D('bseat',-0.85,z,{ry:0,rect:[0.9,0.5]});D('bseat',0.85,z,{ry:0,rect:[0.9,0.5]})}
  O('bseat',0.85,423.8,'el asiento,sentarse',{act:'sentarse',rect:[0.9,0.5],h:1.5});
- O('pole',0.4,419.4,'la barra',{r:0.05,h:2.6});O('bell',-0.4,421.5,'el timbre,parar,bajar,la próxima parada,llegar',{act:'parar',r:0.05,h:2.2});
+ O('pole',0.4,419.4,'la barra',{r:0.05,h:2.6});O('bell',-0.4,421.5,'el timbre,parar,bajar,la próxima parada,llegar',{act:'parar',r:0.05,h:2.2,tag:'bell'});
  O('ticketm',0.85,415.6,'la máquina de billetes,el billete',{rect:[0.5,0.4],h:1.7});
  O('none',-1.2,418.2,'la ventanilla,el viaje,viajar',{r:0.4,solid:false,h:1.9});
  O('passenger',-0.85,419.6,'el pasajero',{look:{ears:'cat',skin:0xffb76b,shirt:0x8fd36a,pants:0x4f6fa8},r:0.3,h:1.6,mo:{look:{ears:'cat',skin:0xffb76b,shirt:0x8fd36a,pants:0x4f6fa8}}});
@@ -1586,7 +1521,7 @@ function buildWorld(){
  O('post',306,27.5,'el campo',{mo:{t:'EL CAMPO',bg:'#62c16a',fg:'#ffffff'},r:0.2,h:2.6});
  Z('zorro','El zorro y el trigo','Der Fuchs und der Weizen','campo');
  O('tree',300,-8,'el manzano,la manzana',{mo:{fruit:C.red},r:0.5,h:4.2,tree:true});O('den',304.5,-4,'la madriguera',{r:1.3,h:1.4});
- O('wheatsign',309,-4,'el campo de trigo,el trigo,dorado,el pan',{r:0.4,h:1.9});
+ O('none',302.2,-2.4,'la hierba,sentarse',{act:'sentarse',r:0.6,solid:false,h:0.7});O('wheatsign',309,-4,'el campo de trigo,el trigo,dorado,el pan',{r:0.4,h:1.9});
  wheat(311,338,-22,-3);
  O('none',318,4,'el camino',{r:1,solid:false,h:1});
  Z('granja','La granja','Der Bauernhof','campo');
@@ -1598,24 +1533,21 @@ function buildWorld(){
  O('fence',271,18,'la valla',{mo:{l:14},rect:[14,0.2],h:1.4});D('fence',264,18,{mo:{l:0}});D('fence',258,23,{ry:PI/2,mo:{l:10},rect:[10,0.2]});D('fence',284,23,{ry:PI/2,mo:{l:10},rect:[10,0.2]});D('fence',271,28,{mo:{l:26},rect:[26,0.2]});
  O('stake',279.5,19.6,'la estaca,la cuerda,atar',{act:'atar',r:0.15,h:1.1});
  O('muzzle',285.5,17.5,'el bozal,la correa',{r:0.15,h:1.5});
- O('tractor',290,13,'el tractor',{ry:-0.4,rect:[1.6,2.4],h:2.8});O('windmill',336,18,'el molino,el viento',{r:1.7,h:8});
+ [[322,42],[332,43.5],[342,42.5],[352,43]].forEach(([x,z])=>D('windmill',x,z,{r:1.7,ry:PI}));D('hill',337,56,{mo:{r:16,c:0xc9b77a,f:0.45}});O('tractor',290,13,'el tractor',{ry:-0.4,rect:[1.6,2.4],h:2.8});O('windmill',336,18,'el molino,el viento',{r:1.7,h:8});
  O('river',352,-8,'el río',{mo:{w:4,l:104},r:0,solid:false,h:0.6,water:true});O('bridge',352,10,'el puente',{solid:false,h:1.8,r:3});O('fish',351.5,-4,'el pez',{y:0.02,r:0.1,solid:false,h:0.6,fish:true});
  O('vines',262,-30,'la viña',{rect:[4,6],h:1.8});
  Z('estacion','La estación','Der Bahnhof','campo');
  D('rails',300,-52,{mo:{l:200}});O('none',300,-52,'la vía,el tren,el ruido',{r:2,solid:false,h:1});
  O('platform',294,-46,'el andén',{mo:{w:44},solid:false,r:0,h:1.2,pad:[44,4,0.3]});
  O('station',290,-38,'la estación,el viajero',{ry:0,rect:[14,6],h:6});
- O('ticketoffice',298,-44.6,'la taquilla,el billete',{ry:PI,rect:[2,0.8],h:2.8,y:0.3});
+ O('ticketoffice',298,-44.6,'la taquilla,el billete',{travel:'train',ry:PI,rect:[2,0.8],h:2.8,y:0.3});
  O('stationclock',284,-45,'el reloj,la hora',{r:0.2,h:3.9,y:0.3});O('bench',292,-44.8,'el banco',{rect:[1.8,0.6],h:1.4,y:0.3,ry:PI});
  O('ragdoll',292.4,-44.75,'la muñeca de trapo',{y:0.82,r:0.1,solid:false,h:1.3});O('suitcase',300,-45.5,'la maleta,viajar',{r:0.35,h:1.1,y:0.3});
  O('cabin',322,-47.2,'la cabina',{rect:[2.2,2.2],h:3.2});
- Z('observatorio','El observatorio','Die Sternwarte','campo');
- O('observatory',340,-31,'el observatorio,la colina,la luna,la noche',{r:3.3,h:6.6});
- O('telescope',333.5,-26.5,'el telescopio,la estrella,el cielo,ver',{mo:{big:true},travel:'space',act:'ver',r:0.7,h:4.2});
  [[248,-48],[252,30],[358,30],[246,10],[334,-56],[258,-56],[318,22],[296,22]].forEach(([x,z])=>D('tree',x,z,{r:0.5,tree:true,mo:{c:[C.leaf,0x7ccf6e][Math.abs(x)%2]}}));
  [[230,-30,14],[372,0,16],[300,-75,18],[250,60,12]].forEach(([x,z,r])=>D('hill',x,z,{mo:{r}}));
  // ---------- DESIERTO ----------
- ground(-300,-7,130,110,C.sand);rect(-300,33,124,7,0xd9b77a,0.03);
+ ground(-300,-7,130,110,0xe6c48c);rect(-300,33,124,7,0xd9b77a,0.03);
  Z('avion','El avión','Das Flugzeug','desierto');
  O('busstop',-286,28.6,'la parada de autobús,el autobús,esperar',{travel:'bus',act:'esperar',rect:[3.6,1.5],h:3.6,front:true});
  O('plane',-300,-6.5,'el avión,el ala,la hélice,la avería,despegar',{rect:[8,5.5],h:3.4});
@@ -1633,6 +1565,10 @@ function buildWorld(){
  O('well',-276,-26,'el pozo,la polea,el cubo,sacar,la canción',{act:'sacar',r:1.3,h:3.8});
  O('stonewall',-322,-26,'el muro,la piedra',{rect:[6,0.8],h:2.2});
  O('birds',-262,-4,'la bandada de pájaros,volar',{travel:'space',r:0.3,h:4.2,flock:true});
+ Z('observatorio','El observatorio','Die Sternwarte','desierto');
+ D('mountain',-344,-50,{mo:{r:14,h:12,c:0x9a8a78},r:12});
+ O('observatory',-336,-38,'el observatorio,la noche,la luna',{r:3.3,h:6.6});D('observatory',-326,-46,{r:3.3});
+ O('telescope',-331,-33,'el telescopio,el cielo,ver',{mo:{big:true},travel:'space',act:'ver',r:0.7,h:4.2});
  // ---------- PLANETEN ----------
  for(const R of REGIONS)if(R.disc){const [x,z]=R.disc;D('planet',x,z,{mo:{R:R.R,c:R.c},raw:true});}
  Z('b612','El asteroide B 612','Der Asteroid B 612','b612');
@@ -1640,7 +1576,7 @@ function buildWorld(){
  O('volcano',-5,-400.6,'calentar,el desayuno',{r:0.8,h:2});O('volcano',3.8,-397.6,'apagado',{mo:{off:true},r:0.8,h:1.8});
  O('sprout',2,-403,'el brote,arrancar',{act:'arrancar',r:0.1,solid:false,h:0.8,sprout:true});D('sprout',3.3,-402,{sprout:true});D('sprout',-0.6,-405,{sprout:true});
  O('baobab',5.6,-403.4,'el baobab,la catástrofe,el perezoso,la disciplina',{r:0.6,h:3});
- O('dome',-3.3,-403.6,'la campana de cristal',{r:0.4,h:1.2});O('screen',-0.6,-404.2,'el biombo',{r:0.5,h:1.5});
+ O('dome',-3.3,-403.6,'la campana de cristal',{r:0.4,h:1.2});O('screen',-0.6,-404.2,'el biombo,la corriente de aire',{r:0.5,h:1.5});
  O('chair',1.6,-399.2,'la silla,mover,la puesta de sol,triste,la tristeza,la melancolía',{act:'mover',r:0.3,h:1.4,sunset:true});
  O('wateringcan',-0.9,-401.4,'la regadera,regar',{act:'regar',r:0.2,h:0.8});
  O('asteroidsign',0,-395.6,'el asteroide,el planeta,el principito',{r:0.1,h:1.8});
@@ -1675,6 +1611,347 @@ function buildWorld(){
  for(const n of NPCDEF)addNPC(n);
 }
 
+// ===== Die Geschichte: „La estrella de la abuela“ =====
+// Jede Episode: ~10 neue Wörter, wenige Ziele, ein Tagebucheintrag.
+// Ziele: {f:'Wort'} = Ding mit diesem Wort ansehen · {talk:'npc',lines} = sprechen · {go:'region',at:'Wort'} = dorthin gehen/fahren
+const LETTER={es:'Querido nieto, querida nieta:\n\nTe dejo mi casa y mi libro favorito, «El principito». Al libro le faltan siete dibujos. Los he escondido en el pueblo… y mucho más lejos.\n\nPregunta a mis amigos: ellos te ayudarán. Cuando tengas los siete, mira el cielo de noche. Una estrella se reirá para ti.\n\nUn beso muy grande,\ntu abuela Carmen',
+ de:'Liebes Enkelkind,\n\nich hinterlasse dir mein Haus und mein Lieblingsbuch, „Der kleine Prinz“. Dem Buch fehlen sieben Zeichnungen. Ich habe sie im Dorf versteckt … und noch viel weiter weg.\n\nFrag meine Freunde: Sie werden dir helfen. Wenn du alle sieben hast, schau nachts in den Himmel. Ein Stern wird für dich lachen.\n\nEin dicker Kuss,\ndeine Oma Carmen'};
+const DRAWINGS=[null,
+ {es:'El sombrero',de:'Der Hut (oder eine Boa, die einen Elefanten verdaut)'},
+ {es:'El cordero en la caja',de:'Das Schaf in der Kiste'},
+ {es:'La rosa',de:'Die Rose'},
+ {es:'El asteroide B 612',de:'Der Asteroid B 612'},
+ {es:'El zorro',de:'Der Fuchs'},
+ {es:'El pozo',de:'Der Brunnen'},
+ {es:'Las estrellas',de:'Die Sterne'}];
+const STORY=[
+ {id:'prologo',num:'Prólogo',t:'La casa de la abuela',de:'Das Haus der Großmutter',time:8,start:[7.2,298.4,0],zones:['casa'],
+  insp:'Vorbild: die weißen Dörfer Andalusiens wie Frigiliana – weiße Häuser, blaue Türen, Blumentöpfe mit Geranien.',
+  intro:[['Anoche llegaste a Pueblo Estrella, un pueblo blanco del sur de España.','Gestern Abend bist du in Pueblo Estrella angekommen, einem weißen Dorf im Süden Spaniens.'],['Aquí vivía tu abuela Carmen. Ahora la casa es tuya… y está llena de secretos.','Hier hat deine Großmutter Carmen gelebt. Jetzt gehört das Haus dir … und es steckt voller Geheimnisse.']],
+  words:['la cama','el despertador','el armario','la ropa','el escritorio','la carta','el cuadro','el sombrero','la llave','la puerta'],
+  steps:[{f:'el despertador',es:'Apaga el despertador.',de:'Mach den Wecker aus.',say:'¡Qué sueño! Son las ocho.'},
+   {f:'el armario',es:'Busca tu ropa en el armario.',de:'Such deine Kleidung im Schrank.',say:'Esta camiseta me gusta.'},
+   {f:'la carta',es:'Encima del escritorio hay una carta.',de:'Auf dem Schreibtisch liegt ein Brief.',note:true},
+   {f:'el cuadro',es:'Mira el cuadro del salón.',de:'Schau dir das Bild im Wohnzimmer an.',say:'¿Un sombrero? No… ¡es una boa que se come un elefante!',draw:1},
+   {f:'la llave',es:'Coge la llave. Está junto a la puerta.',de:'Nimm den Schlüssel. Er hängt neben der Tür.'},
+   {go:'pueblo',at:'la puerta',es:'Abre la puerta y sal a la calle.',de:'Öffne die Tür und geh hinaus.'}],
+  diary:['Hoy me he despertado en la casa de la abuela. Encima del escritorio había una carta: la abuela me deja su libro favorito, pero le faltan siete dibujos. El primero estaba en el salón, en un cuadro. ¿Un sombrero? No: una boa que se come un elefante.','Heute bin ich in Omas Haus aufgewacht. Auf dem Schreibtisch lag ein Brief: Oma hinterlässt mir ihr Lieblingsbuch, aber ihm fehlen sieben Zeichnungen. Die erste war im Wohnzimmer, in einem Bild. Ein Hut? Nein: eine Boa, die einen Elefanten frisst.']},
+ {id:'plaza',num:'Episodio 1',t:'La plaza',de:'Der Platz',time:9.5,zones:['plaza'],
+  insp:'Vorbild: andalusische Dorfplätze mit Brunnen, Bänken und Orangenbäumen.',
+  intro:[['El pueblo es blanco y tranquilo. En la plaza huele a naranjas.','Das Dorf ist weiß und ruhig. Auf dem Platz riecht es nach Orangen.'],['Un señor con un perro te saluda desde lejos.','Ein Herr mit einem Hund grüßt dich von Weitem.']],
+  words:['la plaza','el vecino','el perro','la fuente','el agua','beber','el naranjo','el banco','la paloma','el buzón'],
+  steps:[{talk:'gomez',es:'Saluda a tu vecino, el señor Gómez.',de:'Begrüße deinen Nachbarn, Herrn Gómez.',lines:[
+    ['¡Hola! Tú eres de la familia de Carmen, ¿verdad? Soy Gómez, tu [vecino].','Hallo! Du gehörst zu Carmens Familie, oder? Ich bin Gómez, dein Nachbar.'],
+    ['Este es mi [perro], Toby. Cada mañana paseamos por la [plaza].','Das ist mein Hund Toby. Jeden Morgen gehen wir über den Platz spazieren.'],
+    ['Tu abuela se sentaba siempre en el [banco], junto a la [fuente], debajo del [naranjo].','Deine Oma saß immer auf der Bank am Brunnen, unter dem Orangenbaum.']]},
+   {f:'la fuente',es:'Bebe agua de la fuente.',de:'Trink Wasser aus dem Brunnen.'},
+   {f:'el naranjo',es:'Busca el naranjo de la abuela.',de:'Such Omas Orangenbaum.',say:'Huele a naranjas.'},
+   {f:'el banco',es:'Siéntate en el banco.',de:'Setz dich auf die Bank.',say:'Desde aquí se ve todo el pueblo.'},
+   {f:'la paloma',es:'Una paloma vuela hacia el buzón amarillo.',de:'Eine Taube fliegt zum gelben Briefkasten.'},
+   {f:'el buzón',es:'Mira el buzón.',de:'Schau dir den Briefkasten an.',say:'Hay una nota: «Rosa tiene algo para ti. — Mercado».'}],
+  diary:['En la plaza conocí a Gómez, mi vecino, y a su perro Toby. La abuela se sentaba en un banco, junto a la fuente, debajo de un naranjo. En el buzón encontré una nota: Rosa, del mercado, tiene algo para mí.','Auf dem Platz habe ich Gómez kennengelernt, meinen Nachbarn, und seinen Hund Toby. Oma saß auf einer Bank am Brunnen, unter einem Orangenbaum. Im Briefkasten habe ich einen Zettel gefunden: Rosa vom Markt hat etwas für mich.']},
+ {id:'mercado',num:'Episodio 2',t:'El mercado',de:'Der Markt',time:10,zones:['mercado'],
+  insp:'Vorbild: der Mercado Central de Valencia – Obst- und Gemüsestände dicht an dicht.',
+  intro:[['Junto a la plaza hay un mercado lleno de colores.','Neben dem Platz gibt es einen bunten Markt.'],['¿Quién será Rosa?','Wer wohl Rosa ist?']],
+  words:['el mercado','el puesto','la vendedora','la fruta','la verdura','la naranja','la fresa','la sandía','el tomate','¿Cuánto cuesta?'],
+  steps:[{f:'el puesto',es:'Busca los puestos del mercado.',de:'Such die Marktstände.'},
+   {talk:'rosa',es:'Habla con Rosa.',de:'Sprich mit Rosa.',lines:[
+    ['¡Hola! Soy Rosa, la [vendedora]. Vendo [fruta=la fruta] y [verdura=la verdura] en este [puesto].','Hallo! Ich bin Rosa, die Verkäuferin. Ich verkaufe Obst und Gemüse an diesem Stand.'],
+    ['¿Algo de Carmen para ti? Sí… pero antes, ayúdame: ¡he perdido mis gafas!','Etwas von Carmen für dich? Ja … aber hilf mir erst: Ich habe meine Brille verloren!'],
+    ['Búscame una [naranja], una [fresa] y la [sandía] más grande.','Such mir eine Orange, eine Erdbeere und die größte Wassermelone.']]},
+   {f:'la naranja',es:'Busca una naranja.',de:'Such eine Orange.'},
+   {f:'la fresa',es:'Busca una fresa.',de:'Such eine Erdbeere.'},
+   {f:'la sandía',es:'Busca la sandía más grande.',de:'Such die größte Wassermelone.'},
+   {talk:'rosa',es:'Vuelve con Rosa.',de:'Geh zurück zu Rosa.',lines:[
+    ['¡Gracias! Para comprar, pregunta siempre: «[¿Cuánto cuesta?]».','Danke! Beim Einkaufen fragst du immer: „Wie viel kostet das?"'],
+    ['Toma, un [tomate] para ti. Gratis.','Hier, eine Tomate für dich. Umsonst.'],
+    ['Tu abuela desayunaba cada mañana en la cafetería. Pregunta a Tomás, el camarero.','Deine Oma hat jeden Morgen im Café gefrühstückt. Frag Tomás, den Kellner.']]}],
+  diary:['Hoy fui al mercado. Rosa, la vendedora, vende fruta y verdura. La ayudé a buscar una naranja, una fresa y una sandía enorme. Ahora sé preguntar: ¿Cuánto cuesta? La próxima pista está en la cafetería.','Heute war ich auf dem Markt. Rosa, die Verkäuferin, verkauft Obst und Gemüse. Ich habe ihr geholfen, eine Orange, eine Erdbeere und eine riesige Wassermelone zu finden. Jetzt kann ich fragen: Wie viel kostet das? Der nächste Hinweis ist im Café.']},
+ {id:'cafe',num:'Episodio 3',t:'La cafetería',de:'Das Café',time:9,zones:['cafe'],
+  insp:'Vorbild: Terrassen-Cafés auf andalusischen Dorfplätzen.',
+  intro:[['La cafetería tiene una terraza al sol.','Das Café hat eine Terrasse in der Sonne.'],['Allí desayunaba la abuela cada mañana.','Dort hat Oma jeden Morgen gefrühstückt.']],
+  words:['la cafetería','la terraza','el camarero','la mesa','la silla','la taza','el café con leche','¿Qué vas a tomar?','la cuenta','la propina'],
+  steps:[{f:'la mesa',es:'Busca una mesa libre en la terraza.',de:'Such einen freien Tisch auf der Terrasse.'},
+   {f:'la silla',es:'Siéntate en una silla.',de:'Setz dich auf einen Stuhl.'},
+   {talk:'tomas',es:'Habla con Tomás, el camarero.',de:'Sprich mit Tomás, dem Kellner.',lines:[
+    ['¡Buenos días! Soy Tomás, el [camarero]. [¿Qué vas a tomar?]','Guten Morgen! Ich bin Tomás, der Kellner. Was nimmst du?'],
+    ['¿Un [café con leche]? Muy bien. Aquí tienes tu [taza].','Einen Milchkaffee? Sehr gut. Hier ist deine Tasse.'],
+    ['¿Carmen? Venía cada mañana a esta [terraza] y leía «El principito».','Carmen? Sie kam jeden Morgen auf diese Terrasse und las „Der kleine Prinz".']]},
+   {f:'la taza',es:'Tómate el café con leche.',de:'Trink deinen Milchkaffee.',say:'¡Qué rico!'},
+   {talk:'tomas',es:'Pide la cuenta.',de:'Bitte um die Rechnung.',lines:[
+    ['¿La [cuenta]? Son dos euros. La [propina] no es obligatoria… ¡pero me encanta!','Die Rechnung? Das macht zwei Euro. Trinkgeld ist kein Muss … aber ich liebe es!'],
+    ['Tu abuela compraba el pan en la panadería de Bruno. Creo que él guarda algo para ti.','Deine Oma hat ihr Brot in Brunos Bäckerei gekauft. Ich glaube, er hat etwas für dich.']]}],
+  diary:['En la cafetería me senté en la terraza. Tomás, el camarero, me preguntó: ¿Qué vas a tomar? Pedí un café con leche. Al final pedí la cuenta y dejé una propina. Mañana voy a la panadería.','Im Café habe ich mich auf die Terrasse gesetzt. Tomás, der Kellner, fragte mich: Was nimmst du? Ich habe einen Milchkaffee bestellt. Am Ende bat ich um die Rechnung und gab Trinkgeld. Morgen gehe ich in die Bäckerei.']},
+ {id:'panaderia',num:'Episodio 4',t:'La panadería',de:'Die Bäckerei',time:8.5,zones:['panaderia','farmacia'],
+  insp:'Vorbild: kleine Dorfbäckereien mit Holzofen.',
+  intro:[['La panadería huele a pan caliente.','Die Bäckerei riecht nach warmem Brot.'],['Bruno conocía muy bien a tu abuela.','Bruno kannte deine Oma sehr gut.']],
+  words:['la panadería','el panadero','el pan','la barra de pan','el cruasán','la tarta','el horno','Quisiera...','pagar','el dinero'],
+  steps:[{go:'panaderia',at:'#door-panaderia',es:'Entra en la panadería.',de:'Geh in die Bäckerei.'},
+   {talk:'bruno',es:'Habla con Bruno, el panadero.',de:'Sprich mit Bruno, dem Bäcker.',lines:[
+    ['¡Buenos días! Soy Bruno, el [panadero]. ¿Hueles el [horno]? ¡Acabo de hacer [pan=el pan]!','Guten Morgen! Ich bin Bruno, der Bäcker. Riechst du den Ofen? Ich habe gerade Brot gebacken!'],
+    ['Para pedir algo, di: «[Quisiera...] una [barra de pan=la barra de pan], por favor».','Um etwas zu bestellen, sag: „Ich hätte gern ein Baguette, bitte."']]},
+   {f:'la barra de pan',es:'Busca una barra de pan.',de:'Such ein Baguette.'},
+   {f:'el cruasán',es:'¿Y un cruasán?',de:'Und ein Croissant?',say:'¡Mmm, todavía está caliente!'},
+   {f:'pagar',es:'Paga en la caja.',de:'Bezahl an der Kasse.'},
+   {talk:'bruno',es:'Despídete de Bruno.',de:'Verabschiede dich von Bruno.',draw:2,lines:[
+    ['Gracias. Aquí tienes el cambio: tu [dinero].','Danke. Hier ist dein Wechselgeld.'],
+    ['¡Ah! Carmen me dejó esto para ti: un dibujo de una caja con tres agujeros. Dice que dentro duerme un cordero.','Ah! Carmen hat mir das für dich dagelassen: eine Zeichnung von einer Kiste mit drei Löchern. Sie sagt, darin schläft ein Schaf.'],
+    ['Y esta [tarta] es para ti. Ahora ve al parque: allí está la rosa de Carmen.','Und diese Torte ist für dich. Jetzt geh in den Park: Dort ist Carmens Rose.']]}],
+  diary:['En la panadería, Bruno me enseñó a pedir: «Quisiera una barra de pan». Pagué con mi dinero y me dio un cruasán y una tarta. ¡Y el segundo dibujo! Una caja con tres agujeros: dentro duerme un cordero.','In der Bäckerei hat Bruno mir beigebracht, zu bestellen: „Ich hätte gern ein Baguette". Ich habe mit meinem Geld bezahlt, und er gab mir ein Croissant und eine Torte. Und die zweite Zeichnung! Eine Kiste mit drei Löchern: Darin schläft ein Schaf.']},
+ {id:'parque',num:'Episodio 5',t:'El parque y la rosa',de:'Der Park und die Rose',time:17,zones:['parque'],
+  insp:'Vorbild: die Rosaleda im Retiro-Park von Madrid, 1915 vom Gärtner Cecilio Rodríguez angelegt.',
+  intro:[['Por la tarde, el parque está lleno de flores.','Am Nachmittag ist der Park voller Blumen.'],['En algún lugar está la rosa de la abuela.','Irgendwo ist Omas Rose.']],
+  words:['el parque','el jardín','la jardinera','el rosal','la espina','la regadera','regar','la rosa','la oruga','la mariposa'],
+  steps:[{f:'el parque',es:'Ve al parque, al norte de la plaza.',de:'Geh in den Park, nördlich vom Platz.'},
+   {talk:'flora',es:'Habla con Flora, la jardinera.',de:'Sprich mit Flora, der Gärtnerin.',lines:[
+    ['¡Hola! Soy Flora, la [jardinera]. Cuido este [jardín] desde hace treinta años.','Hallo! Ich bin Flora, die Gärtnerin. Ich pflege diesen Garten seit dreißig Jahren.'],
+    ['¿La [rosa] de Carmen? Está entre los rosales. Cuidado con las [espinas=la espina].','Carmens Rose? Sie steht zwischen den Rosensträuchern. Vorsicht mit den Dornen.'],
+    ['Pero primero coge la [regadera]. Hay que [regar] las flores.','Aber nimm zuerst die Gießkanne. Die Blumen müssen gegossen werden.']]},
+   {f:'la regadera',es:'Coge la regadera y riega las flores.',de:'Nimm die Gießkanne und gieß die Blumen.'},
+   {f:'el rosal',es:'Huele el rosal.',de:'Riech am Rosenstrauch.',say:'¡Qué perfume!'},
+   {f:'la oruga',es:'Algo se mueve en la hierba…',de:'Im Gras bewegt sich etwas …',say:'Una oruga. Un día será una mariposa.'},
+   {f:'la mariposa',es:'Sigue a la mariposa.',de:'Folge dem Schmetterling.'},
+   {f:'la rosa',es:'Busca la rosa de la abuela.',de:'Such Omas Rose.',say:'Es diferente de todas las demás. Debajo hay un papel…',draw:3}],
+  diary:['En el parque conocí a Flora, la jardinera. Regué las flores con la regadera, vi una oruga y una mariposa. Entre los rosales estaba la rosa de la abuela, con sus espinas. Debajo había el tercer dibujo. Detrás ponía: «Biblioteca».','Im Park habe ich Flora kennengelernt, die Gärtnerin. Ich habe die Blumen mit der Gießkanne gegossen und eine Raupe und einen Schmetterling gesehen. Zwischen den Rosensträuchern stand Omas Rose, mit ihren Dornen. Darunter lag die dritte Zeichnung. Auf der Rückseite stand: „Bibliothek".']},
+ {id:'biblioteca',num:'Episodio 6',t:'La biblioteca',de:'Die Bibliothek',time:11,zones:['biblioteca'],
+  insp:'Vorbild: kleine Stadtbibliotheken mit Lesesaal.',
+  intro:[['La biblioteca es silenciosa y huele a papel viejo.','Die Bibliothek ist still und riecht nach altem Papier.'],['La abuela venía aquí cada jueves.','Oma kam jeden Donnerstag hierher.']],
+  words:['la biblioteca','la bibliotecaria','la estantería','el libro','leer','el planeta','el asteroide','el telescopio','la estrella','el cuaderno'],
+  steps:[{go:'biblioteca',at:'#door-biblioteca',es:'Entra en la biblioteca.',de:'Geh in die Bibliothek.'},
+   {talk:'olga',es:'Habla con Olga, la bibliotecaria.',de:'Sprich mit Olga, der Bibliothekarin.',lines:[
+    ['Bienvenido a la [biblioteca]. Soy Olga, la [bibliotecaria]. ¡Habla bajito, por favor!','Willkommen in der Bibliothek. Ich bin Olga, die Bibliothekarin. Bitte sprich leise!'],
+    ['Tu abuela venía cada jueves. Siempre pedía el mismo [libro].','Deine Oma kam jeden Donnerstag. Sie wollte immer dasselbe Buch.'],
+    ['Lo encontrarás en la [estantería]… o encima de la mesa, si alguien lo está leyendo.','Du findest es im Regal … oder auf dem Tisch, falls es gerade jemand liest.']]},
+   {f:'la estantería',es:'Busca en la estantería.',de:'Such im Regal.',say:'Aquí no está…'},
+   {f:'leer',es:'Lee el libro de la mesa.',de:'Lies das Buch auf dem Tisch.',say:'Es «El principito». Hay una página marcada: el asteroide B 612.'},
+   {f:'el planeta',es:'Mira el póster del planeta.',de:'Schau dir das Planeten-Poster an.',say:'Un planeta muy pequeño… ¡el asteroide B 612!',draw:4},
+   {f:'el telescopio',es:'Mira por el telescopio.',de:'Schau durch das Teleskop.'},
+   {talk:'olga',es:'Habla otra vez con Olga.',de:'Sprich noch einmal mit Olga.',lines:[
+    ['Carmen siempre decía: «Para entender las [estrellas=la estrella], primero hay que conocer a un zorro».','Carmen sagte immer: „Um die Sterne zu verstehen, muss man zuerst einen Fuchs kennenlernen."'],
+    ['En el campo vive un zorro. Toma el autobús. Y apunta todo en tu [cuaderno].','Auf dem Land lebt ein Fuchs. Nimm den Bus. Und schreib alles in dein Heft.']]}],
+  diary:['En la biblioteca, Olga me dio el libro de la abuela. Había una página marcada con un planeta muy pequeño: el asteroide B 612. Lo vi también por un telescopio. Olga dice que para entender las estrellas hay que conocer a un zorro.','In der Bibliothek hat Olga mir Omas Buch gegeben. Eine Seite war markiert, mit einem winzigen Planeten: dem Asteroiden B 612. Ich habe ihn auch durch ein Teleskop gesehen. Olga sagt, um die Sterne zu verstehen, muss man einen Fuchs kennenlernen.']},
+ {id:'bus',num:'Episodio 7',t:'El autobús 612',de:'Der Bus 612',time:10,zones:['calle','bus'],
+  insp:'Vorbild: die Überlandbusse, die Spaniens Dörfer verbinden.',
+  intro:[['Es hora de salir del pueblo.','Es ist Zeit, das Dorf zu verlassen.'],['La parada de autobús está junto a la calle grande.','Die Bushaltestelle ist an der großen Straße.']],
+  words:['la parada de autobús','el autobús','esperar','el billete','el conductor','el asiento','la ventanilla','el viaje','el timbre','bajar'],
+  steps:[{f:'la parada de autobús',es:'Ve a la parada de autobús y espera.',de:'Geh zur Bushaltestelle und warte.'},
+   {talk:'paco',es:'Saluda al conductor.',de:'Begrüße den Fahrer.',lines:[
+    ['¡Hola! Soy Paco, el [conductor]. ¿Tienes [billete=el billete]? … ¡Perfecto!','Hallo! Ich bin Paco, der Fahrer. Hast du eine Fahrkarte? … Perfekt!'],
+    ['Siéntate en un [asiento] junto a la [ventanilla]. El [viaje] dura un ratito.','Setz dich auf einen Platz am Fenster. Die Fahrt dauert ein Weilchen.'],
+    ['Cuando quieras [bajar], pulsa el [timbre].','Wenn du aussteigen willst, drück die Klingel.']]},
+   {f:'el asiento',es:'Siéntate en un asiento.',de:'Setz dich auf einen Platz.'},
+   {f:'la ventanilla',es:'Mira por la ventanilla.',de:'Schau aus dem Fenster.',say:'Campos, árboles, molinos… ¡qué bonito!'},
+   {f:'el timbre',es:'Pulsa el timbre para bajar en el campo.',de:'Drück die Klingel, um auf dem Land auszusteigen.'},
+   {go:'campo',es:'Baja del autobús en el campo.',de:'Steig auf dem Land aus.'}],
+  diary:['Hoy tomé el autobús 612. Esperé en la parada y Paco, el conductor, me pidió el billete. Me senté en un asiento junto a la ventanilla. El viaje fue precioso. Pulsé el timbre para bajar en el campo.','Heute habe ich den Bus 612 genommen. Ich habe an der Haltestelle gewartet, und Paco, der Fahrer, wollte meine Fahrkarte sehen. Ich habe mich ans Fenster gesetzt. Die Fahrt war wunderschön. Ich habe die Klingel gedrückt, um auf dem Land auszusteigen.']},
+ {id:'campo',num:'Episodio 8',t:'El campo de trigo',de:'Das Weizenfeld',time:11,zones:['zorro'],
+  insp:'Vorbild: La Mancha – Weizenfelder und die weißen Windmühlen von Consuegra auf dem Cerro Calderico.',
+  intro:[['El campo es amplio y dorado. En la colina hay molinos blancos.','Das Land ist weit und golden. Auf dem Hügel stehen weiße Windmühlen.'],['Hace viento. En algún lugar vive un zorro.','Es ist windig. Irgendwo lebt ein Fuchs.']],
+  words:['el campo','el molino','el viento','el trigo','el campo de trigo','dorado','el manzano','el zorro','domesticar','jugar'],
+  steps:[{f:'el molino',es:'Mira el molino de viento.',de:'Schau dir die Windmühle an.',say:'¡Parece un gigante!'},
+   {f:'el campo de trigo',es:'Camina hasta el campo de trigo.',de:'Geh bis zum Weizenfeld.',say:'Todo es dorado.'},
+   {f:'el manzano',es:'Busca el manzano.',de:'Such den Apfelbaum.'},
+   {talk:'zorro',es:'Habla con el zorro.',de:'Sprich mit dem Fuchs.',lines:[
+    ['¡Eh! Aquí abajo, junto al [manzano]. Soy un [zorro].','He! Hier unten, beim Apfelbaum. Ich bin ein Fuchs.'],
+    ['¿[Jugar] contigo? No puedo. Todavía no me has [domesticado=domesticar].','Mit dir spielen? Ich kann nicht. Du hast mich noch nicht gezähmt.'],
+    ['Vuelve mañana a la misma hora. Mientras tanto, visita la granja de Lupe.','Komm morgen zur selben Stunde wieder. Besuch inzwischen Lupes Bauernhof.']]}],
+  diary:['El campo es dorado y hace mucho viento. En la colina hay molinos que parecen gigantes. Debajo de un manzano conocí a un zorro. No quiere jugar conmigo: dice que primero tengo que domesticarlo.','Das Land ist golden, und es ist sehr windig. Auf dem Hügel stehen Windmühlen, die wie Riesen aussehen. Unter einem Apfelbaum habe ich einen Fuchs kennengelernt. Er will nicht mit mir spielen: Er sagt, zuerst muss ich ihn zähmen.']},
+ {id:'granja',num:'Episodio 9',t:'La granja',de:'Der Bauernhof',time:13,zones:['granja'],
+  insp:'Vorbild: Bauernhöfe in Kastilien mit Schafen, Hühnern und Weiden.',
+  intro:[['La granja de Lupe está cerca del camino.','Lupes Bauernhof liegt nah am Weg.'],['Se oyen gallinas y ovejas.','Man hört Hühner und Schafe.']],
+  words:['la granja','la granjera','la vaca','la oveja','el cordero','la gallina','el huevo','la estaca','la cuerda','atar'],
+  steps:[{talk:'lupe',es:'Habla con Lupe, la granjera.',de:'Sprich mit Lupe, der Bäuerin.',lines:[
+    ['¡Hola! Soy Lupe, la [granjera]. Bienvenido a mi [granja].','Hallo! Ich bin Lupe, die Bäuerin. Willkommen auf meinem Bauernhof.'],
+    ['Tengo una [vaca], muchas [ovejas=la oveja] y un [cordero] muy pequeño.','Ich habe eine Kuh, viele Schafe und ein ganz kleines Lamm.'],
+    ['Por la noche [ato=atar] el cordero a una [estaca] con una [cuerda]. ¡Así no se pierde!','Nachts binde ich das Lamm mit einem Seil an einen Pflock. So verläuft es sich nicht!']]},
+   {f:'la vaca',es:'Busca la vaca.',de:'Such die Kuh.'},
+   {f:'el cordero',es:'Busca el cordero.',de:'Such das Lamm.',say:'Se parece al cordero de la caja.'},
+   {f:'la gallina',es:'Mira las gallinas.',de:'Schau dir die Hühner an.',say:'Una gallina, un huevo… ¡y cuidado con el zorro!'},
+   {f:'atar',es:'Ata el cordero a la estaca.',de:'Binde das Lamm an den Pflock.'}],
+  diary:['En la granja de Lupe hay una vaca, ovejas, gallinas y un cordero pequeño. Las gallinas ponen huevos. Por la noche, Lupe ata el cordero a una estaca con una cuerda. Mañana vuelvo con el zorro, a la misma hora.','Auf Lupes Bauernhof gibt es eine Kuh, Schafe, Hühner und ein kleines Lamm. Die Hühner legen Eier. Nachts bindet Lupe das Lamm mit einem Seil an einen Pflock. Morgen gehe ich wieder zum Fuchs, zur selben Stunde.']},
+ {id:'zorro',num:'Episodio 10',t:'El secreto del zorro',de:'Das Geheimnis des Fuchses',time:11,start:[303,0.5,PI],zones:['zorro'],
+  insp:'Al día siguiente, a la misma hora. – Am nächsten Tag, zur selben Stunde.',
+  intro:[['Al día siguiente, a la misma hora…','Am nächsten Tag, zur selben Stunde …'],['El zorro ya te está esperando.','Der Fuchs wartet schon auf dich.']],
+  words:['el rito','la paciencia','crear lazos','el amigo','el secreto','el ojo','el corazón','lo esencial','invisible','responsable'],
+  steps:[{talk:'zorro',es:'Saluda al zorro.',de:'Begrüße den Fuchs.',lines:[
+    ['¡Has vuelto a la misma hora! Eso es un [rito].','Du bist zur selben Stunde zurückgekommen! Das ist ein Ritual.'],
+    ['Domesticar quiere decir [crear lazos]. Pero hace falta mucha [paciencia].','Zähmen bedeutet, Bande zu knüpfen. Aber dafür braucht man viel Geduld.'],
+    ['Siéntate en la hierba. Sin hablar. Poco a poco.','Setz dich ins Gras. Ohne zu reden. Ganz langsam.']]},
+   {f:'la hierba',es:'Siéntate en la hierba, cerca del zorro.',de:'Setz dich ins Gras, nah beim Fuchs.',say:'…'},
+   {talk:'zorro',es:'Habla con el zorro.',de:'Sprich mit dem Fuchs.',draw:5,lines:[
+    ['Ahora somos [amigos=el amigo]. Te regalo mi [secreto].','Jetzt sind wir Freunde. Ich schenke dir mein Geheimnis.'],
+    ['Lo importante no se ve con los [ojos=el ojo]. Se ve con el [corazón]. [Lo esencial] es [invisible].','Das Wichtige sieht man nicht mit den Augen. Man sieht es mit dem Herzen. Das Wesentliche ist unsichtbar.'],
+    ['Eres [responsable] de lo que quieres. Toma: tu abuela me dio este dibujo. Ahora ve a la estación.','Du bist verantwortlich für das, was du liebst. Hier: Deine Oma hat mir diese Zeichnung gegeben. Jetzt geh zum Bahnhof.']]}],
+  diary:['Volví con el zorro a la misma hora: es nuestro rito. Me senté en la hierba con paciencia. Ahora somos amigos. Su secreto: lo esencial es invisible a los ojos; solo se ve con el corazón. Me dio el quinto dibujo.','Ich bin zur selben Stunde zum Fuchs zurückgekehrt: Das ist unser Ritual. Ich habe mich geduldig ins Gras gesetzt. Jetzt sind wir Freunde. Sein Geheimnis: Das Wesentliche ist für die Augen unsichtbar; man sieht es nur mit dem Herzen. Er hat mir die fünfte Zeichnung gegeben.']},
+ {id:'estacion',num:'Episodio 11',t:'La estación',de:'Der Bahnhof',time:16,zones:['estacion'],
+  insp:'Vorbild: kleine Landbahnhöfe in La Mancha.',
+  intro:[['Al norte del campo hay una pequeña estación.','Nördlich des Feldes liegt ein kleiner Bahnhof.'],['Desde aquí sale el tren hacia el sur… hacia el desierto.','Von hier fährt der Zug nach Süden … in Richtung Wüste.']],
+  words:['la estación','el tren','la vía','el andén','el viajero','la maleta','la taquilla','el guardagujas','viajar','rápido'],
+  steps:[{f:'la estación',es:'Ve a la estación, al norte.',de:'Geh zum Bahnhof, im Norden.'},
+   {talk:'vias',es:'Habla con el guardagujas.',de:'Sprich mit dem Weichensteller.',lines:[
+    ['Hola. Soy el [guardagujas]. Mando los [trenes=el tren] a la derecha o a la izquierda.','Hallo. Ich bin der Weichensteller. Ich schicke die Züge nach rechts oder nach links.'],
+    ['¿Oyes eso? Es un tren [rápido]. Pasa por la [vía] como un trueno.','Hörst du das? Ein Schnellzug. Er rauscht über das Gleis wie Donner.'],
+    ['Los [viajeros=el viajero] siempre tienen prisa. ¿Quieres [viajar] al desierto? Compra el billete en la [taquilla].','Die Reisenden haben es immer eilig. Willst du in die Wüste reisen? Kauf die Fahrkarte am Schalter.']]},
+   {f:'el andén',es:'Espera en el andén.',de:'Warte auf dem Bahnsteig.'},
+   {f:'la maleta',es:'Alguien olvidó una maleta…',de:'Jemand hat einen Koffer vergessen …',say:'Tiene una etiqueta: «Desierto».'},
+   {f:'la taquilla',es:'Compra un billete en la taquilla.',de:'Kauf eine Fahrkarte am Schalter.'},
+   {go:'desierto',es:'Sube al tren hacia el desierto.',de:'Steig in den Zug zur Wüste.'}],
+  diary:['En la estación conocí al guardagujas. Manda los trenes a la derecha o a la izquierda. Los viajeros siempre tienen prisa. Esperé en el andén, compré un billete en la taquilla y viajé en un tren rápido hacia el sur.','Am Bahnhof habe ich den Weichensteller kennengelernt. Er schickt die Züge nach rechts oder links. Die Reisenden haben es immer eilig. Ich habe auf dem Bahnsteig gewartet, am Schalter eine Fahrkarte gekauft und bin mit einem Schnellzug nach Süden gefahren.']},
+ {id:'desierto',num:'Episodio 12',t:'El desierto',de:'Die Wüste',time:14,zones:['avion'],
+  insp:'Vorbild: die Wüste von Tabernas in Almería – die einzige Wüste Europas.',
+  intro:[['Hace calor. Arena, piedras y silencio.','Es ist heiß. Sand, Steine und Stille.'],['A lo lejos ves un avión pequeño.','In der Ferne siehst du ein kleines Flugzeug.']],
+  words:['el desierto','la arena','la duna','el avión','el aviador','la avería','el motor','reparar','el martillo','la sed'],
+  steps:[{f:'la duna',es:'Sube a la duna.',de:'Steig auf die Düne.',say:'Arena, arena y más arena.'},
+   {f:'el avión',es:'Ve hacia el avión.',de:'Geh zum Flugzeug.'},
+   {talk:'aviador',es:'Habla con el aviador.',de:'Sprich mit dem Flieger.',lines:[
+    ['¡Hola! ¿Tú aquí, en el [desierto]? Soy [aviador=el aviador]. Mi [avión] tiene una [avería].','Hallo! Du hier, in der Wüste? Ich bin Flieger. Mein Flugzeug hat eine Panne.'],
+    ['El [motor] no funciona. ¿Me pasas el [martillo]? Está en la [arena], junto a la caja.','Der Motor läuft nicht. Gibst du mir den Hammer? Er liegt im Sand, bei der Kiste.']]},
+   {f:'el martillo',es:'Busca el martillo.',de:'Such den Hammer.'},
+   {f:'el motor',es:'Ayuda a reparar el motor.',de:'Hilf, den Motor zu reparieren.'},
+   {talk:'aviador',es:'Habla otra vez con el aviador.',de:'Sprich noch einmal mit dem Flieger.',lines:[
+    ['¡Gracias! Ya casi está. Pero tengo una [sed] terrible…','Danke! Fast geschafft. Aber ich habe schrecklichen Durst …'],
+    ['Dicen que hay un pozo en el desierto. ¿Vamos a buscarlo?','Man sagt, es gibt einen Brunnen in der Wüste. Wollen wir ihn suchen?']]}],
+  diary:['El desierto es enorme: arena, dunas y silencio. Conocí a un aviador. Su avión tiene una avería en el motor. Le pasé el martillo y lo reparamos juntos. Ahora tenemos sed y buscamos un pozo.','Die Wüste ist riesig: Sand, Dünen und Stille. Ich habe einen Flieger kennengelernt. Sein Flugzeug hat eine Panne am Motor. Ich habe ihm den Hammer gegeben, und wir haben ihn zusammen repariert. Jetzt haben wir Durst und suchen einen Brunnen.']},
+ {id:'pozo',num:'Episodio 13',t:'El pozo y la serpiente',de:'Der Brunnen und die Schlange',time:19,zones:['pozo'],
+  insp:'Vorbild: die Ramblas und Lehmhänge der Tabernas-Wüste im Abendlicht.',
+  intro:[['Cae la tarde. El cielo se pone rosa.','Es wird Abend. Der Himmel färbt sich rosa.'],['El desierto esconde algo.','Die Wüste verbirgt etwas.']],
+  words:['el pozo','la polea','el cubo','sacar','la canción','el muro','la piedra','la serpiente','el tesoro','esconder'],
+  steps:[{f:'el pozo',es:'Busca el pozo y saca agua.',de:'Such den Brunnen und hol Wasser.',say:'La polea suena como una canción. Y en el cubo… ¡un dibujo!',draw:6},
+   {f:'el muro',es:'Alguien te mira desde el muro de piedra.',de:'Jemand beobachtet dich von der Steinmauer aus.'},
+   {talk:'serpiente',es:'Habla con la serpiente.',de:'Sprich mit der Schlange.',lines:[
+    ['Psss… Soy una [serpiente]. ¿Buscas un [tesoro]?','Psss … Ich bin eine Schlange. Suchst du einen Schatz?'],
+    ['El desierto [esconde=esconder] cosas bonitas. Un pozo… o una estrella.','Die Wüste verbirgt schöne Dinge. Einen Brunnen … oder einen Stern.'],
+    ['Para ver las estrellas de verdad, sube al observatorio de la montaña.','Um die Sterne wirklich zu sehen, steig hinauf zur Sternwarte auf dem Berg.']]}],
+  diary:['Al atardecer encontramos el pozo. Saqué agua con el cubo y la polea cantaba como una canción. En el cubo estaba el sexto dibujo. Una serpiente me dijo que el desierto esconde un tesoro.','Bei Sonnenuntergang haben wir den Brunnen gefunden. Ich habe mit dem Eimer Wasser geholt, und die Rolle sang wie ein Lied. Im Eimer lag die sechste Zeichnung. Eine Schlange hat mir gesagt, dass die Wüste einen Schatz verbirgt.']},
+ {id:'observatorio',num:'Episodio 14',t:'El observatorio',de:'Die Sternwarte',time:22,zones:['observatorio'],
+  insp:'Vorbild: das Observatorium Calar Alto in der Sierra de los Filabres, über 2.000 m hoch, nördlich der Tabernas-Wüste.',
+  intro:[['Es de noche. En la montaña brillan las cúpulas blancas del observatorio.','Es ist Nacht. Auf dem Berg leuchten die weißen Kuppeln der Sternwarte.'],['Nunca has visto tantas estrellas.','Du hast noch nie so viele Sterne gesehen.']],
+  words:['el observatorio','la astrónoma','el cielo','la noche','la luna','ver','el universo','brillar'],
+  steps:[{f:'el observatorio',es:'Sube al observatorio.',de:'Geh hinauf zur Sternwarte.'},
+   {talk:'luna',es:'Habla con la astrónoma.',de:'Sprich mit der Astronomin.',lines:[
+    ['Buenas noches. Soy [astrónoma=la astrónoma]. Desde aquí [veo=ver] todo el [universo].','Guten Abend. Ich bin Astronomin. Von hier aus sehe ich das ganze Universum.'],
+    ['Mira el [cielo]: la [luna] y las estrellas [brillan=brillar] como nunca.','Schau in den Himmel: Der Mond und die Sterne leuchten wie nie.'],
+    ['Tu abuela me pidió algo: «Enséñale el asteroide B 612». Mira por el telescopio…','Deine Oma hat mich um etwas gebeten: „Zeig ihm den Asteroiden B 612." Schau durch das Teleskop …']]},
+   {f:'el telescopio',es:'Mira por el telescopio.',de:'Schau durch das Teleskop.'},
+   {go:'b612',es:'Viaja al asteroide B 612.',de:'Reise zum Asteroiden B 612.'}],
+  diary:['Esta noche subí al observatorio. La astrónoma me enseñó el cielo: la luna y miles de estrellas que brillan. Miré por el telescopio y, de repente… ¡estaba en el asteroide B 612!','Heute Nacht bin ich zur Sternwarte hinaufgestiegen. Die Astronomin hat mir den Himmel gezeigt: den Mond und tausende leuchtende Sterne. Ich habe durch das Teleskop geschaut und plötzlich … war ich auf dem Asteroiden B 612!']},
+ {id:'b612',num:'Episodio 15',t:'El asteroide B 612',de:'Der Asteroid B 612',zones:['b612'],
+  insp:'Vorbild: die Vulkanlandschaft von Timanfaya auf Lanzarote – Lava, rote und schwarze Erde.',
+  intro:[['Un planeta tan pequeño como una casa.','Ein Planet, so klein wie ein Haus.'],['Hay volcanes, una silla… y una flor.','Es gibt Vulkane, einen Stuhl … und eine Blume.']],
+  words:['el volcán','activo','apagado','deshollinar','el brote','arrancar','el baobab','mover','la puesta de sol','triste'],
+  steps:[{f:'el asteroide',es:'Mira el cartel.',de:'Schau dir das Schild an.',say:'¡Estoy en el asteroide B 612!'},
+   {f:'el volcán',es:'Deshollina el volcán activo.',de:'Fege den aktiven Vulkan.'},
+   {f:'apagado',es:'Mira el volcán apagado.',de:'Schau dir den erloschenen Vulkan an.',say:'Nunca se sabe… también lo deshollino.'},
+   {f:'el brote',es:'Arranca el brote.',de:'Reiß den Trieb aus.',say:'Si no lo arranco, crecerá un baobab enorme.'},
+   {f:'el baobab',es:'Mira el baobab.',de:'Schau dir den Affenbrotbaum an.'},
+   {f:'la puesta de sol',es:'Mueve la silla y mira la puesta de sol.',de:'Rück den Stuhl und schau den Sonnenuntergang an.',say:'Cuando uno está triste, le gustan las puestas de sol.'}],
+  diary:['En el asteroide B 612 hay tres volcanes: dos activos y uno apagado. Los deshollino cada mañana. Arranqué un brote de baobab. Si mueves la silla unos pasos, puedes ver otra puesta de sol.','Auf dem Asteroiden B 612 gibt es drei Vulkane: zwei aktive und einen erloschenen. Ich fege sie jeden Morgen. Ich habe einen Affenbrotbaum-Trieb ausgerissen. Wenn man den Stuhl ein paar Schritte rückt, kann man noch einen Sonnenuntergang sehen.']},
+ {id:'rosa',num:'Episodio 16',t:'La rosa',de:'Die Rose',zones:['b612'],
+  insp:'Die Rose des kleinen Prinzen – stolz, zerbrechlich und einzigartig.',
+  intro:[['Junto a los volcanes vive una flor.','Neben den Vulkanen lebt eine Blume.'],['Es muy bonita… y lo sabe.','Sie ist sehr schön … und sie weiß es.']],
+  words:['la flor','el perfume','orgulloso','la campana de cristal','el biombo','la corriente de aire','frágil','perdonar','feliz','el adiós'],
+  steps:[{talk:'flor',es:'Habla con la flor.',de:'Sprich mit der Blume.',lines:[
+    ['¡Ah! Por fin una visita. Soy una [flor] muy especial.','Ah! Endlich Besuch. Ich bin eine ganz besondere Blume.'],
+    ['¿Hueles mi [perfume]? Soy un poco [orgullosa=orgulloso], lo sé.','Riechst du meinen Duft? Ich bin ein bisschen stolz, ich weiß.'],
+    ['Por la noche tengo frío. ¿Me traes la [campana de cristal]? Y pon el [biombo] contra la [corriente de aire].','Nachts friere ich. Bringst du mir die Glasglocke? Und stell den Wandschirm gegen den Luftzug.']]},
+   {f:'la campana de cristal',es:'Busca la campana de cristal.',de:'Such die Glasglocke.'},
+   {f:'el biombo',es:'Pon el biombo.',de:'Stell den Wandschirm auf.'},
+   {talk:'flor',es:'Despídete de la flor.',de:'Verabschiede dich von der Blume.',lines:[
+    ['Gracias. Soy [frágil]… pero no se lo digas a nadie.','Danke. Ich bin zerbrechlich … aber sag es niemandem.'],
+    ['[Perdóname=perdonar] si fui difícil. Sé [feliz].','Verzeih mir, wenn ich schwierig war. Sei glücklich.'],
+    ['Ahora vete. Di [adiós=el adiós] rápido… Los pájaros te llevarán a otros planetas.','Jetzt geh. Sag schnell Lebewohl … Die Vögel bringen dich zu anderen Planeten.']]},
+   {go:'rey',at:'la bandada de pájaros',es:'Vuela con los pájaros al siguiente planeta.',de:'Flieg mit den Vögeln zum nächsten Planeten.'}],
+  diary:['La flor es orgullosa y tiene un perfume maravilloso. Por la noche le traje la campana de cristal y puse el biombo contra la corriente de aire. Es frágil. Al final me dijo: «Perdóname. Sé feliz». Le dije adiós.','Die Blume ist stolz und hat einen wunderbaren Duft. Abends habe ich ihr die Glasglocke gebracht und den Wandschirm gegen den Luftzug gestellt. Sie ist zerbrechlich. Am Ende sagte sie: „Verzeih mir. Sei glücklich." Ich habe Lebewohl gesagt.']},
+ {id:'rey',num:'Episodio 17',t:'El rey',de:'Der König',zones:['rey'],
+  insp:'Der erste Planet: ein König ohne Untertanen.',
+  intro:[['Un planeta pequeño, cubierto por un manto enorme.','Ein kleiner Planet, bedeckt von einem riesigen Mantel.'],['En el trono hay un rey.','Auf dem Thron sitzt ein König.']],
+  words:['el rey','el súbdito','ordenar','bostezar','obedecer','razonable','el manto','el trono','la corona','juzgar'],
+  steps:[{talk:'rey',es:'Habla con el rey.',de:'Sprich mit dem König.',lines:[
+    ['¡Ah, un [súbdito]! Acércate. Soy el [rey].','Ah, ein Untertan! Komm näher. Ich bin der König.'],
+    ['Te [ordeno=ordenar] que te sientes. ¡Y no te atrevas a [bostezar]! … Bueno, sí: te ordeno bostezar.','Ich befehle dir, dich zu setzen. Und wage es nicht zu gähnen! … Na gut: Ich befehle dir zu gähnen.'],
+    ['Todos me [obedecen=obedecer]. Pero soy [razonable]: solo ordeno cosas posibles.','Alle gehorchen mir. Aber ich bin vernünftig: Ich befehle nur Mögliches.']]},
+   {f:'el manto',es:'Mira el manto del rey.',de:'Schau dir den Mantel des Königs an.',say:'¡Cubre todo el planeta!'},
+   {f:'el trono',es:'Mira el trono.',de:'Schau dir den Thron an.'},
+   {f:'la corona',es:'Busca la corona.',de:'Such die Krone.'},
+   {talk:'rey',es:'Despídete del rey.',de:'Verabschiede dich vom König.',lines:[
+    ['Te nombro juez. Puedes [juzgar] a la vieja rata… y después perdonarla. ¡Buen viaje!','Ich ernenne dich zum Richter. Du kannst die alte Ratte verurteilen … und ihr danach verzeihen. Gute Reise!']]},
+   {go:'vanidoso',at:'la bandada de pájaros',es:'Vuela al siguiente planeta.',de:'Flieg zum nächsten Planeten.'}],
+  diary:['El rey cree que todos son sus súbditos. Me ordenó bostezar. Dice que es razonable porque solo ordena cosas posibles. Su manto cubre todo el planeta.','Der König glaubt, alle seien seine Untertanen. Er hat mir befohlen zu gähnen. Er sagt, er sei vernünftig, weil er nur Mögliches befiehlt. Sein Mantel bedeckt den ganzen Planeten.']},
+ {id:'vanidoso',num:'Episodio 18',t:'El vanidoso y el bebedor',de:'Der Eitle und der Trinker',zones:['vanidoso','bebedor'],
+  insp:'Zwei kleine Planeten, zwei seltsame Bewohner.',
+  intro:[['En este planeta vive alguien con un sombrero enorme.','Auf diesem Planeten lebt jemand mit einem riesigen Hut.'],['Te mira como si fueras su público.','Er schaut dich an, als wärst du sein Publikum.']],
+  words:['el vanidoso','el admirador','aplaudir','saludar','admirar','el bebedor','la botella','lleno','vacío','la vergüenza'],
+  steps:[{talk:'vanidoso',es:'Habla con el vanidoso.',de:'Sprich mit dem Eitlen.',lines:[
+    ['¡Un [admirador]! Por fin. Soy el [vanidoso=el vanidoso].','Ein Bewunderer! Endlich. Ich bin der Eitle.'],
+    ['Cuando [aplaudes=aplaudir], yo [saludo=saludar] con mi sombrero. ¡Venga, aplaude!','Wenn du klatschst, grüße ich mit meinem Hut. Los, klatsch!'],
+    ['¿Me [admiras=admirar]? Di que sí.','Bewunderst du mich? Sag ja.']]},
+   {f:'saludar',es:'Saluda con el sombrero.',de:'Grüß mit dem Hut.'},
+   {go:'bebedor',at:'la bandada de pájaros',es:'Vuela al planeta siguiente.',de:'Flieg zum nächsten Planeten.'},
+   {talk:'bebedor',es:'Habla con el bebedor.',de:'Sprich mit dem Trinker.',lines:[
+    ['¿Qué hago? Bebo. Soy el [bebedor].','Was ich mache? Ich trinke. Ich bin der Trinker.'],
+    ['Bebo para olvidar que tengo [vergüenza]… de beber.','Ich trinke, um zu vergessen, dass ich mich schäme … fürs Trinken.']]},
+   {f:'la botella',es:'Mira las botellas.',de:'Schau dir die Flaschen an.',say:'Unas están llenas…'},
+   {f:'vacío',es:'¿Y las otras?',de:'Und die anderen?',say:'…y otras están vacías.'},
+   {go:'negocios',at:'la bandada de pájaros',es:'Vuela al planeta siguiente.',de:'Flieg zum nächsten Planeten.'}],
+  diary:['El vanidoso solo quiere admiradores: cuando aplaudo, saluda con el sombrero. El bebedor tiene botellas llenas y botellas vacías. Bebe para olvidar su vergüenza. Las personas mayores son muy raras.','Der Eitle will nur Bewunderer: Wenn ich klatsche, grüßt er mit dem Hut. Der Trinker hat volle und leere Flaschen. Er trinkt, um seine Scham zu vergessen. Die Erwachsenen sind sehr seltsam.']},
+ {id:'negocios',num:'Episodio 19',t:'El hombre de negocios',de:'Der Geschäftsmann',zones:['negocios'],
+  insp:'Ein Planet voller Zahlen.',
+  intro:[['Un señor cuenta y cuenta sin levantar la cabeza.','Ein Herr zählt und zählt, ohne aufzusehen.']],
+  words:['el hombre de negocios','ocupado','serio','contar','el millón','poseer','rico','útil','el papel','el cajón'],
+  steps:[{talk:'negocios',es:'Habla con el hombre de negocios.',de:'Sprich mit dem Geschäftsmann.',lines:[
+    ['Tres y dos, cinco… ¡Estoy muy [ocupado]! Soy un [hombre de negocios].','Drei und zwei, fünf … Ich bin sehr beschäftigt! Ich bin ein Geschäftsmann.'],
+    ['Soy un hombre [serio]. [Cuento=contar] estrellas: quinientos [millones=el millón].','Ich bin ein ernsthafter Mann. Ich zähle Sterne: fünfhundert Millionen.'],
+    ['Las [poseo=poseer]. Así soy [rico]. ¿Que si soy [útil]? ¡Qué pregunta tan rara!','Ich besitze sie. So bin ich reich. Ob ich nützlich bin? Was für eine seltsame Frage!']]},
+   {f:'el papel',es:'Mira sus papeles.',de:'Schau dir seine Papiere an.',say:'Solo números…'},
+   {f:'el cajón',es:'Abre el cajón.',de:'Öffne die Schublade.',say:'Más papeles con más números.'},
+   {f:'la estrella',es:'Mira una estrella de cerca.',de:'Schau dir einen Stern von Nahem an.',say:'Una estrella no es de nadie.'},
+   {go:'farolero',at:'la bandada de pájaros',es:'Vuela al planeta siguiente.',de:'Flieg zum nächsten Planeten.'}],
+  diary:['El hombre de negocios está siempre ocupado. Es muy serio: cuenta estrellas, quinientos millones. Dice que las posee y que así es rico. Guarda los números en un papel dentro de un cajón. ¿Para qué sirve eso?','Der Geschäftsmann ist immer beschäftigt. Er ist sehr ernst: Er zählt Sterne, fünfhundert Millionen. Er sagt, er besitze sie und sei so reich. Die Zahlen bewahrt er auf einem Zettel in einer Schublade auf. Wozu soll das gut sein?']},
+ {id:'farolero',num:'Episodio 20',t:'El farolero',de:'Der Laternenanzünder',zones:['farolero'],
+  insp:'Der kleinste Planet: Hier dauert ein Tag eine Minute.',
+  intro:[['Luz. Oscuridad. Luz. Oscuridad.','Licht. Dunkelheit. Licht. Dunkelheit.'],['Aquí un día dura muy poco.','Hier dauert ein Tag sehr kurz.']],
+  words:['el farolero','el farol','encender','apagar','la consigna','el día','el minuto','cansado','dormir','fiel'],
+  steps:[{talk:'farolero',es:'Habla con el farolero.',de:'Sprich mit dem Laternenanzünder.',lines:[
+    ['¡Buenos días! … ¡Buenas noches! Perdona, soy el [farolero].','Guten Morgen! … Gute Nacht! Entschuldige, ich bin der Laternenanzünder.'],
+    ['Es la [consigna]: [enciendo=encender] el [farol] por la noche y lo [apago=apagar] por la mañana.','So lautet die Anweisung: Abends zünde ich die Laterne an, morgens lösche ich sie.'],
+    ['Aquí un [día] dura un [minuto]. Estoy [cansado]… quiero [dormir]. Pero soy [fiel] a la consigna.','Hier dauert ein Tag eine Minute. Ich bin müde … ich will schlafen. Aber ich bin der Anweisung treu.']]},
+   {f:'el farol',es:'Enciende el farol.',de:'Zünde die Laterne an.'},
+   {f:'el minuto',es:'Mira el reloj de arena.',de:'Schau auf die Sanduhr.',say:'Un minuto… y ya es de noche otra vez.'},
+   {go:'geografo',at:'la bandada de pájaros',es:'Vuela al último planeta.',de:'Flieg zum letzten Planeten.'}],
+  diary:['El farolero enciende y apaga su farol sin parar. Es la consigna. En su planeta, un día dura un minuto. Está muy cansado y quiere dormir, pero es fiel. Es el único que no piensa solo en sí mismo.','Der Laternenanzünder zündet seine Laterne an und löscht sie, ohne Pause. So lautet die Anweisung. Auf seinem Planeten dauert ein Tag eine Minute. Er ist sehr müde und will schlafen, aber er ist treu. Er ist der Einzige, der nicht nur an sich selbst denkt.']},
+ {id:'geografo',num:'Episodio 21',t:'El geógrafo',de:'Der Geograph',zones:['geografo'],
+  insp:'Ein Gelehrter, der die Welt nur aus Büchern kennt.',
+  intro:[['Un señor mayor escribe en un libro enorme.','Ein älterer Herr schreibt in ein riesiges Buch.']],
+  words:['el geógrafo','el explorador','el océano','el río','la montaña','la ciudad','efímero','el mapa','apuntar','la Tierra'],
+  steps:[{talk:'geografo',es:'Habla con el geógrafo.',de:'Sprich mit dem Geographen.',lines:[
+    ['¡Un [explorador]! Siéntate. Soy [geógrafo=el geógrafo].','Ein Entdecker! Setz dich. Ich bin Geograph.'],
+    ['Sé dónde están los [océanos=el océano], los [ríos=el río], las [montañas=la montaña] y las [ciudades=la ciudad]. Pero nunca salgo de aquí.','Ich weiß, wo die Ozeane, Flüsse, Berge und Städte sind. Aber ich gehe nie von hier weg.'],
+    ['Las flores no las apunto: son [efímeras=efímero]. Te aconsejo visitar la [Tierra].','Blumen schreibe ich nicht auf: Sie sind vergänglich. Ich rate dir, die Erde zu besuchen.']]},
+   {f:'el mapa',es:'Mira el mapa.',de:'Schau dir die Karte an.'},
+   {f:'apuntar',es:'Apunta algo en su libro.',de:'Schreib etwas in sein Buch.',say:'Apunto: «Una rosa. Efímera… y única».'},
+   {go:'desierto',at:'la bandada de pájaros',es:'Vuelve a la Tierra, al desierto.',de:'Kehr zur Erde zurück, in die Wüste.'}],
+  diary:['El geógrafo sabe dónde están los océanos, los ríos, las montañas y las ciudades, pero nunca sale de su planeta. No apunta las flores porque son efímeras. Pensé en la rosa. Me aconsejó visitar la Tierra… y volví.','Der Geograph weiß, wo die Ozeane, Flüsse, Berge und Städte sind, aber er verlässt nie seinen Planeten. Blumen schreibt er nicht auf, weil sie vergänglich sind. Ich musste an die Rose denken. Er hat mir geraten, die Erde zu besuchen … und ich bin zurückgekehrt.']},
+ {id:'epilogo',num:'Epílogo',t:'Las estrellas que ríen',de:'Die Sterne, die lachen',time:23,start:[-299,0.5,PI],zones:['avion'],
+  insp:'Zurück in der Wüste, unter dem Sternenhimmel von Almería.',
+  intro:[['Vuelves al desierto. Es de noche.','Du kehrst in die Wüste zurück. Es ist Nacht.'],['El aviador te está esperando junto al avión.','Der Flieger wartet beim Flugzeug auf dich.']],
+  words:['volver','el cascabel','la risa','reír','el regalo','el misterio','el amanecer','el principito'],
+  steps:[{talk:'aviador',es:'Habla con el aviador.',de:'Sprich mit dem Flieger.',draw:7,lines:[
+    ['¡Has [vuelto=volver]! Ya reparé el avión. Mira el cielo…','Du bist zurück! Ich habe das Flugzeug repariert. Schau in den Himmel …'],
+    ['¿Lo oyes? Las estrellas suenan como un [cascabel]. Es como una [risa].','Hörst du es? Die Sterne klingen wie ein Glöckchen. Wie ein Lachen.'],
+    ['Tu abuela decía que una estrella [ríe=reír] para quien sabe mirar. Este es su último [regalo]: el séptimo dibujo.','Deine Oma sagte, ein Stern lacht für den, der zu schauen weiß. Das ist ihr letztes Geschenk: die siebte Zeichnung.'],
+    ['Ahora entiendes el [misterio]. Al [amanecer] volveré a volar.','Jetzt verstehst du das Geheimnis. Bei Tagesanbruch fliege ich wieder los.'],
+    ['Y tú… ya puedes leer «El [principito=el principito]» en español.','Und du … kannst jetzt „Der kleine Prinz" auf Spanisch lesen.']]}],
+  diary:['He vuelto al desierto. Esta noche las estrellas suenan como un cascabel, como una risa. Una de ellas ríe para mí. El último regalo de la abuela era el séptimo dibujo. Ahora entiendo el misterio… y ya puedo leer «El principito».','Ich bin in die Wüste zurückgekehrt. Heute Nacht klingen die Sterne wie ein Glöckchen, wie ein Lachen. Einer von ihnen lacht für mich. Omas letztes Geschenk war die siebte Zeichnung. Jetzt verstehe ich das Geheimnis … und ich kann „Der kleine Prinz" lesen.']},
+];
+// Kurze Sätze, wenn eine Figur gerade nichts mit der Geschichte zu tun hat
+const IDLE={gomez:['¡Buenos días! Toby y yo paseamos por la plaza.','Guten Morgen! Toby und ich gehen über den Platz.'],rosa:['¡Fruta fresca del día!','Frisches Obst vom Tag!'],tomas:['¿Un café? Hoy hace un día precioso.','Einen Kaffee? Heute ist ein herrlicher Tag.'],
+ bruno:['¡El pan está recién hecho!','Das Brot ist frisch gebacken!'],flora:['Las rosas están preciosas hoy.','Die Rosen sind heute wunderschön.'],olga:['Chss… aquí se lee en silencio.','Psst … hier wird leise gelesen.'],pio:['Buenas. Hoy la farmacia está tranquila.','Guten Tag. Heute ist es ruhig in der Apotheke.'],
+ paco:['¡Agárrate bien!','Gut festhalten!'],zorro:['Vuelve a la misma hora…','Komm zur selben Stunde wieder …'],lupe:['¡Las gallinas han puesto muchos huevos hoy!','Die Hühner haben heute viele Eier gelegt!'],vias:['Otro tren. Siempre con prisa.','Noch ein Zug. Immer in Eile.'],
+ luna:['Mira hacia arriba. Siempre hay algo nuevo.','Schau nach oben. Es gibt immer etwas Neues.'],aviador:['Este motor… ¡siempre lo mismo!','Dieser Motor … immer dasselbe!'],serpiente:['Psss…','Psss …'],flor:['¿Me riegas un poco?','Gießt du mich ein bisschen?'],
+ rey:['¡Silencio! El rey piensa.','Ruhe! Der König denkt nach.'],vanidoso:['¿Me admiras?','Bewunderst du mich?'],bebedor:['…','…'],negocios:['¡Estoy ocupado!','Ich bin beschäftigt!'],farolero:['¡Buenas noches! … ¡Buenos días!','Gute Nacht! … Guten Morgen!'],geografo:['Cuéntame algo de tu viaje.','Erzähl mir etwas von deiner Reise.']};
+// Wann welche Region / Tür offen ist (Index der Episode)
+const UNLOCK={pueblo:1,panaderia:4,farmacia:5,biblioteca:6,campo:7,desierto:11,b612:14,rey:16,vanidoso:17,bebedor:18,negocios:18,farolero:19,geografo:20};
+
 // ===== Spiel-Engine =====
 let scene,camera,renderer,hemi,sun,stars,clock3;
 const OBJS=[],COLL=[],PADS=[],ANIM=[],REGOBJ={};
@@ -1683,8 +1960,8 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const now=()=>Date.now();
 // ---------- Speicher ----------
-const SKEY='pueblo-estrella-v1';
-let S={w:{},stamps:{},sound:true,look:null,name:'',pos:null,time:9*60,yaw:0,sunsets:0,talked:{},started:false};
+const SKEY='pueblo-estrella-v2';
+let S={w:{},sound:true,look:null,pos:null,time:9*60,yaw:0,sunsets:0,started:false,story:null,draws:[]};
 try{const raw=localStorage.getItem(SKEY);if(raw)Object.assign(S,JSON.parse(raw))}catch(e){}S.started=false;
 let saveT=0;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}},400)}
 // ---------- Geometrie-Hilfen ----------
@@ -1748,7 +2025,7 @@ function animate(t,dt){const night=isNight();
   if(a.o.sprout)g.visible=!(a.hideT>t);
   if(a.o.dog&&a.wag)a.wag.rotation.z=Math.sin(t*(a.happyT>t?26:8))*0.6}
  // Zug
- if(train){const c=(t%32);train.visible=c<10&&curReg.id==='campo';train.position.x=420-c*26;if(c<0.05&&curReg.id==='campo'&&Math.abs(player.position.z+48)<20)toast('¡Viene un <b>tren</b>!',null,'el tren')}
+ if(train){const c=(t%32);train.visible=c<10&&curReg.id==='campo';train.position.x=420-c*26;if(c<0.05&&curReg.id==='campo'&&Math.abs(player.position.z+48)<20&&AV.has('el tren'))toast('¡Viene un <b>tren</b>!','Ein Zug kommt!')}
  // Busszene
  if(curReg.id==='bus'&&busScenery)busScenery.children.forEach(o=>{o.position.z+=dt*(busRide?14:0);if(o.position.z>445)o.position.z-=50});
  if(farolPlanet&&curReg.id==='farolero'){const on=Math.floor(t/2.5)%2===0;bgTarget=on?0x1a1f4a:0x6a8fd0}
@@ -1767,7 +2044,7 @@ function init(){
  sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:2,sizeAttenuation:false,transparent:true,opacity:0,fog:false}));scene.add(stars);
  buildWorld();buildExtras();
  player=chibi(lookOf());scene.add(player);pRig=player.userData.rig;
- const p=S.pos&&S.pos.length===3?S.pos:[0,7,0];teleport(p[0],p[1],p[2],true);
+ const p=S.pos&&S.pos.length===3&&S.story?S.pos:STORY[0].start;teleport(p[0],p[1],p[2],true);
  clock3=new THREE.Clock();bindUI();loop();
  window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 }
@@ -1806,11 +2083,10 @@ function updateEnv(dt,t){const env=curReg.env;let bg,dark=0,fogN=45,fogF=120;con
 // ---------- Hauptschleife ----------
 let tAcc=0,hudT=0,lastClock='';
 function loop(){requestAnimationFrame(loop);const dt=Math.min(0.05,clock3.getDelta());const t=clock3.elapsedTime;
- if(S.started&&!uiBlock()){S.time+=dt*1.0}
- updatePlayer(dt,t);animate(t,dt);updateNPCs(t);updateCamera(dt,t);updateEnv(dt,t);updateGlow(t);
+ updatePlayer(dt,t);animate(t,dt);updateNPCs(t);updateCamera(dt,t);updateEnv(dt,t);updateGlow(t);updateMarker(t);
  hudT-=dt;if(hudT<0){hudT=0.3;updateHUD()}
  renderer.render(scene,camera);updateLabels()}
-function uiBlock(){return !!(dlg||modalOpen||!S.started||fading)}
+function uiBlock(){return !!(dlg||modalOpen||ovOpen||!S.started||fading)}
 // ---------- Spieler ----------
 function updatePlayer(dt,t){let ix=0,iz=0;if(!uiBlock()){if(keys.KeyW||keys.ArrowUp)iz-=1;if(keys.KeyS||keys.ArrowDown)iz+=1;if(keys.KeyA||keys.ArrowLeft)ix-=1;if(keys.KeyD||keys.ArrowRight)ix+=1;if(joy.on){ix+=joy.x;iz+=joy.y}}
  const len=Math.hypot(ix,iz);const run=keys.ShiftLeft||keys.ShiftRight||(joy.on&&Math.hypot(joy.x,joy.y)>0.92);let spd=0;
@@ -1835,7 +2111,7 @@ function collide(x,z){const pr=0.38;for(const c of COLL){if(Math.abs(c.x-x)>16||
  return [x,z]}
 function teleport(x,z,ry,snap){player.position.set(x,0,z);player.userData.head=ry||0;curReg=regionAt(x,z);onRegion();player.position.y=groundY(x,z,curReg);
  if(curReg.env==='in'||curReg.env==='bus')S.yaw=0;camSnap=true;S.pos=[x,z,ry||0];save()}
-function onRegion(){const z=$('#place');if(z)z.textContent=cap(curReg.es);const id=curReg.id,inn=curReg.env==='in';for(const c of scene.children){const r=c.userData.reg;if(!r)continue;c.visible=r==='__in'?inn:r===id}}
+function onRegion(){const z=$('#place');if(z)z.textContent=cap(curReg.es);if(typeof storyRegion==='function')storyRegion();const id=curReg.id,inn=curReg.env==='in';for(const c of scene.children){const r=c.userData.reg;if(!r)continue;c.visible=r==='__in'?inn:r===id}}
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 // ---------- Kamera ----------
 let camSnap=true,camDist=null;const camT=new THREE.Vector3();
@@ -1850,282 +2126,330 @@ function updateNPCs(t){for(const n of NPCS){if(n.reg!==curReg.id)continue;const 
  if(!curRegDisc()){let cur=n.g.rotation.y;let diff=((target-cur+PI*3)%(PI*2))-PI;n.g.rotation.y=cur+diff*0.08}
  if(rig)animChar(n.g,t+n.id,0,talking?'talk':(d<3&&!talking&&(t%6)<1?'wave':''));else if(n.g.userData.head)n.g.userData.head.rotation.z=Math.sin(t*2)*0.1}}
 const curRegDisc=()=>!!curReg.disc;
-// ---------- Leuchten & Labels ----------
-const GLOW_N=3;let near=[],focus=null;const rings=[];const tmpV=new THREE.Vector3();
+
+// ===== Story-Modus: Ziele, Freischalten, Lernen =====
+const CH=()=>STORY[Math.min(S.story.ch,STORY.length-1)];
+const STEP=()=>{if(!S.story||S.story.fin)return null;return CH().steps[S.story.step]||null};
+let AV=new Set(),targets=[];
+function computeAvail(){AV=new Set();if(!S.story)return;const c=S.story.ch;
+ if(S.story.fin){for(const ob of OBJS)if(ob.kind!=='npc')ob.words.forEach(k=>DICT[k]&&AV.add(k));STORY.forEach(s=>s.words.forEach(k=>AV.add(k)));return}
+ for(let i=0;i<=Math.min(c,STORY.length-1);i++)STORY[i].words.forEach(k=>AV.add(k));
+ for(let i=0;i<c;i++)STORY[i].zones.forEach(z=>{const Zn=ZONES[z];if(Zn)Zn.objs.forEach(ob=>{if(ob.kind!=='npc')ob.words.forEach(k=>DICT[k]&&AV.add(k))})})}
+function regionUnlocked(id){if(!S.story)return false;if(S.story.fin)return true;const u=UNLOCK[id];return u==null||S.story.ch>=u}
+function npcInStory(id){if(S.story.fin)return true;for(let i=0;i<=S.story.ch&&i<STORY.length;i++)if(STORY[i].steps.some(s=>s.talk===id))return true;return false}
+function eligible(ob){if(targets.includes(ob))return true;if(ob.kind==='npc')return npcInStory(ob.npc)||(ob.npc==='pio'&&regionUnlocked('farmacia'));if(ob.kind==='door')return true;return ob.words.some(k=>AV.has(k))}
+function refreshTargets(){const s=STEP();const list=REGOBJ[curReg.id]||[];targets=[];if(!s)return;
+ if(s.f)targets=list.filter(o=>o.words.includes(s.f));else if(s.talk)targets=list.filter(o=>o.npc===s.talk);
+ else if(s.at)targets=s.at[0]==='#'?list.filter(o=>o.o.tag===s.at.slice(1)):list.filter(o=>o.words.includes(s.at))}
+function storyRegion(){if(!S.story)return;const s=STEP();if(s&&s.go===curReg.id){completeStep();return}refreshTargets()}
+// ---------- Ziel-Marker ----------
+let marker=null;const tmpV=new THREE.Vector3();
+function nearestTarget(){let b=null,bd=1e9;for(const o of targets){const d=Math.hypot(o.x-player.position.x,o.z-player.position.z);if(d<bd){bd=d;b=o}}return b?[b,bd]:[null,0]}
+function updateMarker(t){if(!marker){marker=new THREE.Mesh(new THREE.OctahedronGeometry(0.28,0),new THREE.MeshBasicMaterial({color:0xffd54f}));marker.scale.set(1,1.3,0.45);scene.add(marker)}
+ const [ob,d]=nearestTarget();const ar=$('#arrow');
+ if(!ob||!S.started||uiBlock()){marker.visible=false;ar.style.display='none';return}
+ marker.visible=true;marker.position.copy(ob.anchor).addScaledVector(ob.n||up,0.75+Math.sin(t*3)*0.12);marker.rotation.y=t*2;
+ if(d<5.5){ar.style.display='none';return}
+ const yaw=S.yaw,dx=ob.x-player.position.x,dz=ob.z-player.position.z;const sx=dx*Math.cos(yaw)-dz*Math.sin(yaw),sf=-dx*Math.sin(yaw)-dz*Math.cos(yaw);
+ ar.style.display='flex';ar.querySelector('svg').style.transform=`rotate(${Math.atan2(sx,sf)}rad)`;ar.querySelector('span').textContent=Math.round(d)+' m'}
+// ---------- Leuchten & Label ----------
+let near=[],focus=null,ring=null;
 function edgeDist(ob,x,z){if(ob.rect){const co=Math.cos(ob.ry),si=Math.sin(ob.ry);const dx=x-ob.x,dz=z-ob.z;const lx=dx*co-dz*si,lz=dx*si+dz*co;return Math.hypot(Math.max(0,Math.abs(lx)-ob.rect[0]),Math.max(0,Math.abs(lz)-ob.rect[1]))}return Math.max(0,Math.hypot(x-ob.x,z-ob.z)-ob.r)}
-function updateGlow(t){if(!rings.length)for(let i=0;i<GLOW_N;i++){const m=new THREE.Mesh(new THREE.RingGeometry(0.85,1,40),new THREE.MeshBasicMaterial({color:0xffd75e,transparent:true,opacity:0.8,depthWrite:false,side:THREE.DoubleSide}));m.rotation.x=-PI/2;m.visible=false;scene.add(m);rings.push(m)}
- const list=REGOBJ[curReg.id]||[];const px=player.position.x,pz=player.position.z;const cand=[];
- if(S.started&&!fading)for(const ob of list){if(ob.hidden)continue;const d=edgeDist(ob,px,pz);const lim=ob.kind==='npc'?2.6:2.3;if(d<lim)cand.push([d,ob])}
- cand.sort((a,b)=>a[0]-b[0]);const nw=cand.slice(0,GLOW_N).map(c=>c[1]);
- for(const ob of near)if(!nw.includes(ob))setGlow(ob,0);
- for(const ob of nw){if(!near.includes(ob))onApproach(ob)}
- near=nw;focus=near[0]||null;const k=0.28+Math.sin(t*4)*0.14;
- near.forEach((ob,i)=>{setGlow(ob,ob===focus?k+0.1:k*0.7);const r=rings[i];r.visible=true;const rr=ob.rect?Math.max(ob.rect[0],ob.rect[1])*0.9+0.4:Math.max(0.55,ob.r+0.35);r.scale.setScalar(rr*(1+Math.sin(t*3)*0.04));r.position.copy(ob.base);
-  if(ob.n&&curReg.disc){r.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),ob.n)}else r.rotation.set(-PI/2,0,0);r.material.opacity=ob===focus?0.95:0.55});
- for(let i=near.length;i<GLOW_N;i++)rings[i].visible=false}
+function updateGlow(t){if(!ring){ring=new THREE.Mesh(new THREE.RingGeometry(0.85,1,40),new THREE.MeshBasicMaterial({color:0xffd75e,transparent:true,opacity:0.85,depthWrite:false,side:THREE.DoubleSide}));ring.rotation.x=-PI/2;scene.add(ring)}
+ const list=REGOBJ[curReg.id]||[];const px=player.position.x,pz=player.position.z;let best=null,bd=99;
+ if(S.started&&!fading)for(const ob of list){if(!eligible(ob))continue;const d=edgeDist(ob,px,pz);const lim=ob.kind==='npc'?2.6:2.3;if(d<lim&&d<bd){bd=d;best=ob}}
+ const nw=best?[best]:[];const k=0.3+Math.sin(t*4)*0.14;
+ for(const ob of near)if(!nw.includes(ob)&&!targets.includes(ob))setGlow(ob,0);
+ near=nw;focus=best;
+ for(const ob of targets)if(ob!==focus)setGlow(ob,0.12+Math.sin(t*3)*0.08);
+ if(focus){setGlow(focus,k);ring.visible=true;const rr=focus.rect?Math.max(focus.rect[0],focus.rect[1])*0.9+0.4:Math.max(0.55,focus.r+0.35);ring.scale.setScalar(rr*(1+Math.sin(t*3)*0.04));ring.position.copy(focus.base);
+  if(curReg.disc)ring.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),focus.n);else ring.rotation.set(-PI/2,0,0)}else ring.visible=false}
 function setGlow(ob,k){for(const m of ob.mats){const b=m.userData.base||new THREE.Color();m.emissive.setRGB(Math.min(1,b.r+1.0*k),Math.min(1,b.g+0.82*k),Math.min(1,b.b+0.4*k))}}
-function onApproach(ob){const k=mainKey(ob);if(k&&!S.w[k]){seen(k,true);if(S.sound&&ob.kind!=='npc')speak(DICT[k].es)}}
-function mainKey(ob){if(ob.kind==='npc')return DICT[ob.role]?ob.role:null;return ob.words.find(k=>DICT[k])}
-const lblEls=[];
-function updateLabels(){const box=$('#labels');while(lblEls.length<GLOW_N){const d=document.createElement('button');d.className='lbl';d.type='button';box.appendChild(d);d.addEventListener('click',()=>{const ob=d._ob;if(ob)interact(ob,true)});lblEls.push(d)}
- lblEls.forEach((el,i)=>{const ob=near[i];if(!ob||modalOpen){el.style.display='none';el._ob=null;return}
-  tmpV.copy(ob.anchor);tmpV.project(camera);if(tmpV.z>1){el.style.display='none';return}
-  const x=(tmpV.x*0.5+0.5)*innerWidth,y=(-tmpV.y*0.5+0.5)*innerHeight;el.style.display='block';el.style.left=x+'px';el.style.top=y+'px';el.classList.toggle('focus',ob===focus);
-  const sig=ob.id+(ob===focus?'f':'')+(dlg?'d':'');if(el._sig!==sig){el._sig=sig;el._ob=ob;el.innerHTML=labelHTML(ob,ob===focus)}})}
-function labelHTML(ob,f){if(ob.kind==='npc'){const r=DICT[ob.role];return `<span class="ln">${esc(ob.name)}</span>${r?`<span class="lw">${artHTML(r.es)}</span>`:''}${f?`<span class="lk">${isTouch?'Tippen':'E'} · hablar</span>`:''}`}
- const k=mainKey(ob);const d=DICT[k];const more=ob.words.length-1;
- const act=ob.o.act&&DICT[ob.o.act]?ob.o.act:null;const hint=ob.kind==='door'?'entrar':ob.o.travel?(ob.o.travel==='bus'?'esperar el autobús':'viajar'):act?act:'mirar';
- return `<span class="lw">${artHTML(d.es)}</span><span class="ld">${esc(d.de)}${more>0?` <i>+${more}</i>`:''}</span>${f?`<span class="lk">${isTouch?'Tippen':'E'} · ${esc(hint)}</span>`:''}`}
+function mainKey(ob){if(ob.kind==='npc')return DICT[ob.role]&&AV.has(ob.role)?ob.role:null;const s=STEP();if(s&&s.f&&ob.words.includes(s.f))return s.f;return ob.words.find(k=>AV.has(k))||null}
+let lbl=null;
+function updateLabels(){if(!lbl){lbl=document.createElement('button');lbl.className='lbl';lbl.type='button';$('#labels').appendChild(lbl);lbl.addEventListener('click',()=>{if(lbl._ob)interact(lbl._ob,true)})}
+ posBubble();const ob=focus;if(!ob||modalOpen||ovOpen||dlg){lbl.style.display='none';lbl._ob=null;return}
+ tmpV.copy(ob.anchor);tmpV.project(camera);if(tmpV.z>1){lbl.style.display='none';return}
+ lbl.style.display='block';lbl.style.left=((tmpV.x*0.5+0.5)*innerWidth)+'px';lbl.style.top=((-tmpV.y*0.5+0.5)*innerHeight)+'px';
+ const sig=ob.id+'|'+S.story.ch+'|'+S.story.step;if(lbl._sig!==sig){lbl._sig=sig;lbl._ob=ob;lbl.innerHTML=labelHTML(ob)}}
+function labelHTML(ob){const key=isTouch?'Tippen':'E';
+ if(ob.kind==='npc'){const r=DICT[ob.role];return `<span class="ln">${esc(ob.name)}</span>${r&&AV.has(ob.role)?`<span class="lw">${artHTML(r.es)}</span>`:''}<span class="lk">${key} · hablar</span>`}
+ const k=mainKey(ob);if(!k)return `<span class="lk">${key}</span>`;const d=DICT[k];
+ return `<span class="lw">${artHTML(k)}</span><span class="ld">${esc(d.de)}</span><span class="lk">${key} · ${ob.kind==='door'?'entrar':'mirar'}</span>`}
 function artHTML(es){const o=DICT[es];const {art,w}=nounSplit(es);const t=o?o.t:'n';if(art){const g=o&&o.fem?'f':(art==='la'||art==='las')?'f':'m';return `<b class="a ${g}">${art}</b> ${esc(w)}`}return `<b class="t-${t}">${esc(es)}</b>`}
 // ---------- Interaktion ----------
+function locked(msg){bubble(msg||'Todavía no…');toast('Das kommt später in der Geschichte.')}
 function interact(ob,fromClick){if(!ob)return;if(dlg){nextLine();return}
+ const s=STEP();const isStepObj=s&&s.f&&ob.words.includes(s.f);
  if(ob.kind==='npc'){startDialog(ob);return}
- if(ob.kind==='door'){ob.words.forEach(k=>seen(k));const [x,z,ry]=ob.o.door.to;doAct(ob,'entrar',true);fadeTo(()=>teleport(x,z,ry));return}
- if(ob.o.travel){ob.words.slice(0,3).forEach(k=>seen(k));if(ob.o.travel==='bus')waitBus(ob);else openTravel(ob.o.travel);return}
- const act=ob.o.act&&DICT[ob.o.act]?ob.o.act:null;if(act&&!fromClick)doAct(ob,act);openCard(ob,act&&!fromClick?act:mainKey(ob))}
-function doAct(ob,act,quiet){seen(act,quiet);const t=clock3.elapsedTime;actT=t+1.3;actKind='act';sitting=false;lying=false;
+ if(ob.kind==='door'){const [x,z,ry]=ob.o.door.to;const rg=regionAt(x,z).id;if(!regionUnlocked(rg)&&!(s&&s.go===rg)){locked('Está cerrado.');return}fadeTo(()=>teleport(x,z,ry));return}
+ const tr=ob.o.travel;
+ if(tr==='bus'){if(ob.reg==='pueblo'&&!regionUnlocked('campo')&&!isStepObj){locked('Todavía no tengo billete.');return}if(isStepObj)completeStep();waitBus(ob);return}
+ if(tr==='train'){if(!regionUnlocked('desierto')&&!isStepObj){locked();return}doAct(ob,null,true);if(isStepObj)completeStep();setTimeout(openTrain,isStepObj?700:0);return}
+ if(tr==='space'){if(!regionUnlocked('b612')&&!isStepObj){openCard(ob,mainKey(ob));return}if(isStepObj){openCard(ob,s.f);completeStep();setTimeout(openTravel,900);return}openTravel();return}
+ const act=ob.o.act&&DICT[ob.o.act]?ob.o.act:null;
+ if(act&&!fromClick)doAct(ob,act,isStepObj&&s.say);
+ const key=isStepObj?s.f:mainKey(ob);if(key)openCard(ob,key);
+ if(isStepObj){if(s.note){closeCard();showLetter(()=>completeStep())}else completeStep()}
+ if(ob.o.tag==='bell'&&curReg.id==='bus')setTimeout(openBusMenu,isStepObj?700:0)}
+function doAct(ob,act,quiet){const t=clock3.elapsedTime;actT=t+1.3;actKind='act';sitting=false;lying=false;
  if(['sentarse','descansar'].includes(act)){sitting=true;actT=0}
  if(['tumbarse','dormir'].includes(act)){lying=true;actT=0}
  if(['saludar','aplaudir','volar'].includes(act))actKind='wave';
- if(!quiet){const say=ob.o.say||actSentence(act,ob);bubble(say);if(S.sound)speak(say)}
+ if(!quiet&&act&&AV.has(act)){const d=DICT[act];const say=ob.o.say||(d&&d.ex);if(say){bubble(say);if(S.sound)speak(say)}}
  const a=ANIM.find(x=>x.g===ob.g);
- if(ob.o.lamp&&a){a.forceOn=t+12;a.bulb&&a.bulb.material.emissive.set(0xffc84a)}
+ if(ob.o.lamp&&a){a.forceOn=t+12}
  if(ob.o.pigeon)ANIM.filter(x=>x.o&&x.o.pigeon).forEach(x=>x.flyT=t+3);
  if(ob.o.dog&&a)a.happyT=t+3;
  if(act==='jugar'&&a)a.swingT=t+4;
  if(ob.o.sprout&&a)a.hideT=t+60;
  if(act==='reparar'){const pl=ANIM.find(x=>x.prop);if(pl)pl.spinT=t+3.5}
- if(ob.o.sunset){S.sunsets=(S.sunsets||0)+1;sunsetT=t+7;toast(`Puesta de sol n.º ${S.sunsets}${S.sunsets>=44?' · ¡cuarenta y cuatro!':''}`,'Sonnenuntergang','la puesta de sol');seen('la puesta de sol')}
- if(ob.o.echo){const w=['¡Hola!','¡hola…!','hola…','hola…'];w.forEach((s,i)=>setTimeout(()=>{bubble(s);if(S.sound)speak(s,1-i*0.25)},i*900))}
- if(act==='cruzar'&&semState!=='g'){bubble('Espero: el semáforo está en rojo.');if(S.sound)speak('Espero: el semáforo está en rojo.')}
+ if(ob.o.sunset){S.sunsets=(S.sunsets||0)+1;sunsetT=t+7}
+ if(ob.o.echo){['¡Hola!','¡hola…!','hola…'].forEach((w,i)=>setTimeout(()=>{bubble(w);if(S.sound)speak(w,1-i*0.3)},i*900))}
  save()}
-function actSentence(act,ob){const d=DICT[act];if(d&&d.ex)return d.ex;try{return '¡'+cap(conj(act).T.Presente[0])+'!'}catch(e){return act}}
+// ---------- Schritte & Episoden ----------
+function completeStep(){const s=STEP();if(!s)return;S.story.step++;save();refreshTargets();renderObjective(true);
+ const last=S.story.step>=CH().steps.length;let delay=0;
+ if(s.say){setTimeout(()=>{bubble(s.say);if(S.sound)speak(s.say)},350);delay=2200}
+ const after=()=>{if(last)setTimeout(chapterDone,500);else if(!s.draw&&STEP())toast('Neues Ziel: '+esc(STEP().es),STEP().de)};
+ if(s.draw){setTimeout(()=>showDrawing(s.draw,after),delay+300)}else setTimeout(after,delay)}
+function startChapter(){const c=CH();computeAvail();if(c.time!=null)S.time=c.time*60;
+ const go=()=>{refreshTargets();renderObjective();showIntro()};
+ if(c.start)fadeTo(()=>{teleport(c.start[0],c.start[1],c.start[2]);go()});else go()}
+function showIntro(){const c=CH();const due=dueList().length;
+ showOv(`<div class="tc"><div class="tc-num">${esc(c.num)}</div><h2>${esc(c.t)}</h2><div class="tc-de">${esc(c.de)}</div>
+  <div class="tc-lines">${c.intro.map(l=>`<p><button class="say" data-say="${esc(l[0])}">${esc(l[0])}</button><small>${esc(l[1])}</small></p>`).join('')}</div>
+  <div class="tc-insp">${esc(c.insp)}</div><div class="tc-n">${c.words.length} neue Wörter in dieser Episode</div>
+  <div class="row">${due>=5?'<button class="ghost" id="ov-rev">Erst 5 Wörter wiederholen</button>':''}<button class="go" id="ov-go">Empezar</button></div></div>`,'intro');
+ $('#ov-go').onclick=()=>{closeOv();const s=STEP();if(s)toast('Ziel: '+esc(s.es),s.de)};if($('#ov-rev'))$('#ov-rev').onclick=()=>{closeOv();startReview()};
+ if(S.sound)speak(c.t)}
+function chapterDone(){const c=CH();c.words.forEach(k=>seen(k,true));updateStats();
+ showOv(`<div class="tc done"><div class="tc-num">${esc(c.num)} · completado</div><h2>${esc(c.t)}</h2>
+  <p class="sub">Diese Wörter hast du in dieser Episode gelernt – tippe eins an, um es noch einmal zu hören.</p>
+  <div class="wgrid">${c.words.map(k=>`<button class="wcell" data-k="${esc(k)}"><span>${artHTML(k)}</span><small>${esc(DICT[k].de)}</small></button>`).join('')}</div>
+  <div class="diary-snip"><div class="dl">Mi diario</div><p>${diaryHTML(c)}</p><small>${esc(c.diary[1])}</small></div>
+  <div class="row"><button class="ghost" id="ov-rev">5 Wörter üben</button><button class="go" id="ov-next">${S.story.ch>=STORY.length-1?'Zum Ende':'Weiter'}</button></div></div>`,'done');
+ $('#ov-next').onclick=()=>{closeOv();nextChapter()};$('#ov-rev').onclick=()=>{closeOv();startQuiz(shuffle(c.words.slice()).slice(0,5),'Repaso · '+c.t,{after:nextChapter})}}
+function nextChapter(){S.story.ch++;S.story.step=0;if(S.story.ch>=STORY.length){S.story.fin=true;S.story.ch=STORY.length-1;S.story.step=CH().steps.length;save();computeAvail();refreshTargets();renderObjective();showEnding();return}save();startChapter()}
+function showEnding(){const n=Object.keys(S.w).filter(k=>DICT[k]).length;
+ showOv(`<div class="tc done"><div class="tc-num">Fin</div><h2>Has encontrado los siete dibujos</h2><div class="tc-de">Du hast alle sieben Zeichnungen gefunden</div>
+  <div class="draws">${[1,2,3,4,5,6,7].map(i=>`<canvas width="150" height="110" data-draw="${i}"></canvas>`).join('')}</div>
+  <p>Du kennst jetzt <b>${n}</b> Wörter. Ab jetzt ist alles frei: In jedem Ort gibt es noch mehr Dinge zu entdecken – in deinem eigenen Tempo.</p>
+  <p class="tc-big">Ya puedes leer «El principito».</p><div class="row"><button class="go" id="ov-go">Weiter erkunden</button></div></div>`,'end');
+ drawAll();$('#ov-go').onclick=closeOv}
+function diaryHTML(c){let t=esc(c.diary[0]);const ws=c.words.slice().sort((a,b)=>b.length-a.length);
+ for(const k of ws){const {w}=nounSplit(k);const word=w.replace(/\.\.\.$/,'');if(word.length<3)continue;const re=new RegExp('(^|[^\\wáéíóúñü])('+word.replace(/[.*+?^${}()|[\]\\¿?¡]/g,'\\$&')+')(?![\\wáéíóúñü])','i');t=t.replace(re,(m,a,b)=>`${a}<button class="kw" data-k="${esc(k)}">${b}</button>`)}return t}
+function renderObjective(flash){const el=$('#obj');if(!S.story||!S.started){el.style.display='none';return}el.style.display='block';
+ if(S.story.fin){$('#obj-ch').textContent='Libre';$('#obj-es').textContent='Explora y descubre más palabras.';$('#obj-de').textContent='Freies Erkunden: In allen Orten gibt es mehr zu entdecken.';$('#obj-dots').innerHTML='';$('#obj-n').textContent='';return}
+ const c=CH(),s=STEP();$('#obj-ch').textContent=c.num+' · '+c.t;$('#obj-es').textContent=s?s.es:'';$('#obj-de').textContent=s?s.de:'';
+ $('#obj-dots').innerHTML=c.steps.map((x,i)=>`<i class="${i<S.story.step?'d':i===S.story.step?'c':''}"></i>`).join('');
+ const sn=c.words.filter(k=>S.w[k]).length;$('#obj-n').textContent=sn+' / '+c.words.length+' Wörter';
+ if(flash){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}
 // ---------- Reisen ----------
 const STOPS={pueblo:{x:14,z:30.6,es:'El pueblo',de:'Das Dorf'},campo:{x:314,z:30.6,es:'El campo',de:'Das Land'},desierto:{x:-286,z:30.6,es:'El desierto',de:'Die Wüste'}};
-let busFrom='pueblo';
-function waitBus(ob){const t=clock3.elapsedTime;busFrom=ob.reg;doAct(ob,'esperar');const st=STOPS[ob.reg];busModel.visible=true;busModel.position.set(st.x-50,0,31.6);busModel.userData.reg=ob.reg;
+let busFrom='pueblo',busPending=false;
+function canGo(id){const s=STEP();return regionUnlocked(id)||(s&&s.go===id)}
+function waitBus(ob){busFrom=ob.reg;doAct(ob,'esperar',true);const st=STOPS[ob.reg];busModel.visible=true;busModel.position.set(st.x-50,0,31.6);
  toast('Esperas el autobús…','Du wartest auf den Bus');const t0=performance.now();
- (function drive(){const k=Math.min(1,(performance.now()-t0)/2600);const e=1-Math.pow(1-k,3);busModel.position.x=st.x-50+50*e;if(k<1)requestAnimationFrame(drive);else{seen('subir');fadeTo(()=>{busModel.visible=false;teleport(0,424,PI);busRide=false;
-  if(!S.talked.paco){const p=NPCS.find(n=>n.npc==='paco');startDialog(p,()=>openBusMenu())}else openBusMenu()})}})()}
-function openBusMenu(){const opts=Object.keys(STOPS).filter(k=>k!==busFrom).map(k=>({k,es:STOPS[k].es,de:STOPS[k].de}));
- showModal(`<h2>¿Adónde vas?</h2><p class="sub">Wohin fährst du? Wähle die <b>próxima parada</b>. Du kannst vorher im Bus herumlaufen.</p><div class="dest">${opts.map(o=>`<button data-k="${o.k}"><b>${esc(o.es)}</b><span>${esc(o.de)}</span></button>`).join('')}<button data-k="stay"><b>Todavía no</b><span>Noch im Bus bleiben</span></button></div>`,'travel');
- $('#modal').querySelectorAll('.dest button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;closeModal();if(k==='stay'){toast('Pulsa el timbre (la campana roja) cuando quieras bajar.','Drück die Klingel, wenn du aussteigen willst.');busPending=true;return}rideTo(k)})}
-let busPending=false;
-function rideTo(k){busRide=true;busPending=false;seen('la próxima parada');const st=STOPS[k];const msg='Próxima parada: '+st.es.toLowerCase().replace(/^el /,'el ');toast(esc(msg),st.de,'la próxima parada');if(S.sound)speak(msg);
- setTimeout(()=>{fadeTo(()=>{busRide=false;teleport(st.x,st.z,0);seen('bajar');seen('llegar');toast('Has llegado: '+esc(st.es),'Du bist angekommen')})},3800)}
-function openTravel(kind){const planets=REGIONS.filter(r=>r.disc);const opts=planets.filter(r=>r.id!==curReg.id).map(r=>({k:r.id,es:r.es,de:ZONES[r.id]?ZONES[r.id].de:''}));
- const earth=[{k:'E:desierto',es:'La Tierra · el desierto',de:'Zur Erde: Wüste'},{k:'E:campo',es:'La Tierra · el campo',de:'Zur Erde: Land'},{k:'E:pueblo',es:'La Tierra · el pueblo',de:'Zur Erde: Dorf'}];
- const all=curReg.env==='space'?opts.concat(earth):opts;
- showModal(`<h2>${curReg.env==='space'?'¿Adónde vuelas?':'¿Viajamos a las estrellas?'}</h2><p class="sub">${curReg.env==='space'?'Die Vögel tragen dich zum nächsten Planeten – wie den kleinen Prinzen.':'Durch das Teleskop (oder mit den Vögeln) zu den Planeten aus dem Buch.'}</p><div class="dest">${all.map(o=>`<button data-k="${o.k}"><b>${esc(cap(o.es))}</b><span>${esc(o.de)}</span></button>`).join('')}</div>`,'travel');
- $('#modal').querySelectorAll('.dest button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;closeModal();seen('viajar');
+ (function drive(){const k=Math.min(1,(performance.now()-t0)/2600);const e=1-Math.pow(1-k,3);busModel.position.x=st.x-50+50*e;if(k<1)requestAnimationFrame(drive);else fadeTo(()=>{busModel.visible=false;teleport(0,424,PI);busRide=true;busPending=true})})()}
+function openBusMenu(){const opts=Object.keys(STOPS).filter(k=>k!==busFrom&&canGo(k));
+ if(!opts.length){toast('Hier gibt es noch kein Ziel.');return}
+ showModal(`<h2>¿Adónde vas?</h2><p class="sub">Wähle die nächste Haltestelle.</p><div class="dest">${opts.map(k=>`<button data-go="${k}"><b>${esc(STOPS[k].es)}</b><span>${esc(STOPS[k].de)}</span></button>`).join('')}<button data-go="stay"><b>Todavía no</b><span>Noch im Bus bleiben</span></button></div>`,'travel');
+ $('#modal').querySelectorAll('.dest button').forEach(b=>b.onclick=()=>{const k=b.dataset.go;closeModal();if(k==='stay'){busPending=true;return}rideTo(k)})}
+function rideTo(k){busPending=false;const st=STOPS[k];toast('Próxima parada: '+esc(st.es),st.de);if(S.sound)speak('Próxima parada: '+st.es);
+ setTimeout(()=>fadeTo(()=>{busRide=false;teleport(st.x,st.z,0)}),3200)}
+function openTrain(){if(!canGo('desierto')){toast('Der Zug fährt noch nicht.');return}
+ showModal(`<h2>El tren</h2><p class="sub">Der Schnellzug fährt nach Süden.</p><div class="dest"><button data-go="desierto"><b>El desierto</b><span>Die Wüste von Tabernas</span></button><button data-go="stay"><b>Todavía no</b><span>Noch bleiben</span></button></div>`,'travel');
+ $('#modal').querySelectorAll('.dest button').forEach(b=>b.onclick=()=>{const k=b.dataset.go;closeModal();if(k==='stay')return;toast('El tren rápido sale del andén…','Der Schnellzug fährt ab …');
+  setTimeout(()=>fadeTo(()=>teleport(STOPS.desierto.x,STOPS.desierto.z,0)),1800)})}
+function openTravel(){const opts=REGIONS.filter(r=>r.disc&&r.id!==curReg.id&&canGo(r.id)).map(r=>({k:r.id,es:r.es,de:ZONES[r.id]?ZONES[r.id].de:''}));
+ if(curReg.env==='space'){[['desierto','La Tierra · el desierto','Zurück zur Erde: Wüste'],['campo','La Tierra · el campo','Zurück zur Erde: Land'],['pueblo','La Tierra · el pueblo','Zurück zur Erde: Dorf']].forEach(([k,es,de])=>{if(canGo(k))opts.push({k:'E:'+k,es,de})})}
+ if(!opts.length){toast('Noch kein Ziel.');return}
+ showModal(`<h2>${curReg.env==='space'?'¿Adónde vuelas?':'Hacia las estrellas'}</h2><p class="sub">${curReg.env==='space'?'Die Vögel tragen dich weiter – wie den kleinen Prinzen.':'Durch das Teleskop zu den Planeten aus dem Buch.'}</p><div class="dest">${opts.map(o=>`<button data-go="${o.k}"><b>${esc(cap(o.es))}</b><span>${esc(o.de)}</span></button>`).join('')}</div>`,'travel');
+ $('#modal').querySelectorAll('.dest button').forEach(b=>b.onclick=()=>{const k=b.dataset.go;closeModal();
   if(k.startsWith('E:')){const st=STOPS[k.slice(2)];fadeTo(()=>teleport(st.x,st.z-3,0));return}const r=REGIONS.find(x=>x.id===k);fadeTo(()=>teleport(r.disc[0],r.disc[1]+3.4,PI))})}
 // ---------- Lernstand ----------
 const INT=[0,10*60e3,24*3600e3,3*24*3600e3,7*24*3600e3,16*24*3600e3];
-function seen(k,quiet){const d=DICT[k];if(!d)return;if(S.w[k])return;S.w[k]={s:now(),b:0,d:now(),c:0,x:0};if(!quiet||true){toast(`Neues Wort: ${artHTML(k)}`,d.de,k);chime()}updateStats();save()}
-function grade(k,ok){const w=S.w[k]||(S.w[k]={s:now(),b:0,d:now(),c:0,x:0});if(ok){w.b=Math.min(5,w.b+1);w.c++;w.d=now()+INT[w.b]}else{w.b=Math.max(0,Math.min(1,w.b));w.x++;w.d=now()+INT[1]/2}save()}
+function seen(k,quiet){const d=DICT[k];if(!d||S.w[k])return false;S.w[k]={s:now(),b:0,d:now(),c:0,x:0};if(!quiet){toast(`Neues Wort: ${artHTML(k)}`,d.de,k);chime()}updateStats();save();return true}
+function grade(k,ok){const w=S.w[k]||(S.w[k]={s:now(),b:0,d:now(),c:0,x:0});if(ok){w.b=Math.min(5,w.b+1);w.c++;w.d=now()+INT[w.b]}else{w.b=Math.min(1,w.b);w.x++;w.d=now()+INT[1]/2}save()}
 const learned=k=>S.w[k]&&S.w[k].b>=2;
 function dueList(){return Object.keys(S.w).filter(k=>DICT[k]&&S.w[k].d<=now()).sort((a,b)=>S.w[a].d-S.w[b].d)}
 const PKEYS=DICT_ORDER.filter(k=>DICT[k].caps.length);
-function updateStats(){const seenN=Object.keys(S.w).filter(k=>DICT[k]).length;const lrn=Object.keys(S.w).filter(learned).length;const pS=PKEYS.filter(k=>S.w[k]).length,pL=PKEYS.filter(learned).length;
- $('#st-seen').textContent=seenN;$('#st-learn').textContent=lrn;$('#st-pp').textContent=pL+' / '+PKEYS.length;$('#st-ppbar').style.width=(pS/PKEYS.length*100).toFixed(1)+'%';$('#st-pplbar').style.width=(pL/PKEYS.length*100).toFixed(1)+'%';
- const due=dueList().length;const b=$('#due');b.textContent=due;b.style.display=due?'grid':'none'}
-// ---------- HUD-Sätze ----------
-const HW=['doce','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once'];
-const MW={5:'cinco',10:'diez',20:'veinte',25:'veinticinco'};
-function clockES(){let h=Math.floor(hour()),m=Math.round((S.time%60)/5)*5;if(m===60){m=0;h=(h+1)%24}let hh=h,part,key=null;
- if(m<=30){part=m===0?'en punto':m===15?'y cuarto':m===30?'y media':'y '+MW[m];key=m===0?'en punto':m===15?'y cuarto':m===30?'y media':null}else{hh=(h+1)%24;const r=60-m;part=r===15?'menos cuarto':'menos '+MW[r];key=r===15?'menos cuarto':null}
- const w=HW[hh%12];const pre=(hh%12===1)?'Es la':'Son las';const per=(hh>=1&&hh<6)?'de la madrugada':(hh>=6&&hh<13)?'de la mañana':(hh>=13&&hh<21)?'de la tarde':'de la noche';
- const pk=per.replace('de ','');return {txt:`${pre} ${w} ${part} ${per}.`,html:`${pre} ${w} ${key?`<a data-k="${key}">${part}</a>`:part} <a data-k="${pk}">${per}</a>.`,keys:[key,pk].filter(Boolean)}}
-function deArt(es){const {art,w}=nounSplit(es);if(art==='el')return 'del '+w;return 'de '+es}
-function locSentence(){const px=player.position.x,pz=player.position.z;const env=curReg.env;
- if(env==='bus')return {html:'Estoy <a data-k="dentro de">dentro</a> del autobús.',k:'dentro de'};
- let best=null,bd=99;for(const ob of (REGOBJ[curReg.id]||[])){if(ob.kind==='npc')continue;const k=mainKey(ob);if(!k||DICT[k].t!=='n')continue;const d=edgeDist(ob,px,pz);if(d<bd){bd=d;best=ob}}
- if(env==='in'){const r=curReg.es;let s=`Estoy <a data-k="dentro de">dentro</a> ${deArt(r)}`;if(best&&bd<1.6)s+=`, <a data-k="al lado de">al lado</a> ${deArt(mainKey(best))}`;return {html:s+'.',k:'dentro de'}}
- if(env==='space')return {html:`Estoy en ${esc(curReg.es)}.`};
- if(!best||bd>6)return curReg.id==='pueblo'?{html:'Estoy en el pueblo.'}:{html:`Estoy <a data-k="lejos de">lejos</a> del pueblo.`,k:'lejos de'};
- const k=mainKey(best);let prep='cerca de';
- if(best.o.tree&&bd<1.8)prep='debajo de';else if(best.o.front&&bd<5){const fx=Math.sin(best.ry),fz=Math.cos(best.ry);const dx=px-best.x,dz=pz-best.z,l=Math.hypot(dx,dz)||1;const dot=(dx*fx+dz*fz)/l;prep=dot>0.45?'delante de':dot<-0.45?'detrás de':'al lado de'}else if(bd<1.4)prep='al lado de';
- const word=prep.replace(/ de$/,'');return {html:`Estoy <a data-k="${prep}">${word}</a> ${esc(deArt(k))}.`,k:prep}}
-let idleT=0;
-function updateHUD(){if(!S.started)return;const L=locSentence();$('#loc').innerHTML=L.html;if(L.k)seenSoft(L.k);
- const t=clock3.elapsedTime;let a;if(dlg)a=['hablando','hablar'];else if(jumpY>0)a=['saltando','saltar'];else if(moveSpd>1.3)a=['corriendo','correr'];else if(moveSpd>0.15)a=['caminando','caminar'];else if(sitting)a=['sentado','sentarse'];else if(lying)a=['tumbado','tumbarse'];else if(t-lastMove>4)a=['esperando','esperar'];
- $('#act').innerHTML=a?`Estoy <a data-k="${a[1]}">${a[0]}</a>.`:'';if(a&&DICT[a[1]])seenSoft(a[1]);
- const env=curReg.env;if(env==='out'||env==='desert'||env==='in'){const c=clockES();if(c.txt!==lastClock){lastClock=c.txt;$('#clock').innerHTML=c.html;c.keys.forEach(seenSoft)}$('#clock').style.display=''}else $('#clock').style.display='none';
- const h=hour();if(env==='out'||env==='desert'){if(h>=19&&h<19.3&&!evT.sunset){evT.sunset=1;toast('Mira: ¡la puesta de sol!','Schau: der Sonnenuntergang!','la puesta de sol');seen('la puesta de sol')}
-  if(h>=6.3&&h<6.6&&!evT.dawn){evT.dawn=1;toast('Ya es el amanecer.','Es dämmert.','el amanecer');seen('el amanecer')}if(h>=21&&h<21.3&&!evT.night){evT.night=1;toast('Es de noche: mira las estrellas.','Es ist Nacht: schau dir die Sterne an.','la estrella');seen('la noche');seen('la estrella')}
-  if(h>12&&h<13){evT.sunset=evT.dawn=evT.night=0}}}
-const evT={};
-let softT={};function seenSoft(k){if(!DICT[k]||S.w[k])return;softT[k]=(softT[k]||0)+1;if(softT[k]>=3)seen(k)}
+function updateStats(){const n=Object.keys(S.w).filter(k=>DICT[k]).length;$('#st-seen').textContent=n;$('#st-learn').textContent=Object.keys(S.w).filter(learned).length;$('#st-draw').textContent=(S.draws||[]).length+' / 7';
+ const due=dueList().length;const b=$('#due');b.textContent=due;b.style.display=due?'grid':'none';if(S.story)renderObjective()}
+function updateHUD(){}
 // ---------- Sprache & Klang ----------
 let esVoice=null;function pickVoice(){try{const v=speechSynthesis.getVoices();esVoice=v.find(x=>/^es[-_]ES/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null}catch(e){}}
 try{speechSynthesis.onvoiceschanged=pickVoice;pickVoice()}catch(e){}
-function speak(text,vol){try{const s=String(text).replace(/<[^>]+>/g,'');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='es-ES';if(esVoice)u.voice=esVoice;u.rate=0.92;u.volume=vol==null?1:Math.max(0.15,vol);speechSynthesis.speak(u)}catch(e){}}
-let actx=null;function chime(){try{if(!actx)return;const t=actx.currentTime;[784,988,1319].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*0.07);g.gain.linearRampToValueAtTime(0.08,t+i*0.07+0.02);g.gain.exponentialRampToValueAtTime(0.001,t+i*0.07+0.35);o.connect(g).connect(actx.destination);o.start(t+i*0.07);o.stop(t+i*0.07+0.4)})}catch(e){}}
-function blip(ok){try{if(!actx)return;const t=actx.currentTime;const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.setValueAtTime(ok?660:220,t);o.frequency.linearRampToValueAtTime(ok?990:180,t+0.15);g.gain.setValueAtTime(0.08,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.3);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+0.32)}catch(e){}}
+function speak(text,vol){try{const s=String(text).replace(/<[^>]+>/g,'');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='es-ES';if(esVoice)u.voice=esVoice;u.rate=0.9;u.volume=vol==null?1:Math.max(0.15,vol);speechSynthesis.speak(u)}catch(e){}}
+let actx=null;function chime(){try{if(!actx)return;const t=actx.currentTime;[784,988,1319].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*0.07);g.gain.linearRampToValueAtTime(0.07,t+i*0.07+0.02);g.gain.exponentialRampToValueAtTime(0.001,t+i*0.07+0.35);o.connect(g).connect(actx.destination);o.start(t+i*0.07);o.stop(t+i*0.07+0.4)})}catch(e){}}
+function blip(ok){try{if(!actx)return;const t=actx.currentTime;const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.setValueAtTime(ok?660:220,t);o.frequency.linearRampToValueAtTime(ok?990:180,t+0.15);g.gain.setValueAtTime(0.07,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.3);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+0.32)}catch(e){}}
 // ---------- UI-Bausteine ----------
 const SPK='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 function toast(html,de,k){const box=$('#toasts');const d=document.createElement('div');d.className='toast';d.innerHTML=`<div>${html}</div>${de?`<small>${esc(de)}</small>`:''}`;if(k&&DICT[k]){d.classList.add('click');d.onclick=()=>openCard(null,k)}box.prepend(d);
- while(box.children.length>3)box.lastChild.remove();setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),400)},3600)}
-let bubT=0;function bubble(text){const b=$('#bubble');b.innerHTML=linkify(text);b.style.display='block';b._t=clock3.elapsedTime+3.2}
-function linkify(s){return esc(s)}
+ while(box.children.length>2)box.lastChild.remove();setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),400)},4200)}
+function bubble(text){const b=$('#bubble');b.textContent=text;b.style.display='block';b._t=clock3.elapsedTime+3.4}
 function posBubble(){const b=$('#bubble');if(b.style.display!=='block')return;if(clock3.elapsedTime>b._t){b.style.display='none';return}tmpV.copy(player.position);tmpV.y+=2.3;tmpV.project(camera);b.style.left=((tmpV.x*0.5+0.5)*innerWidth)+'px';b.style.top=((-tmpV.y*0.5+0.5)*innerHeight)+'px'}
 let fading=false;function fadeTo(fn){const f=$('#fade');fading=true;f.classList.add('on');setTimeout(()=>{fn();setTimeout(()=>{f.classList.remove('on');fading=false},250)},420)}
+let ovOpen=null;function showOv(html,kind){const o=$('#ov');o.querySelector('.ovb').innerHTML=html;o.classList.add('show');o.dataset.kind=kind;ovOpen=kind}
+function closeOv(){$('#ov').classList.remove('show');ovOpen=null}
+function showLetter(done){showOv(`<div class="paper"><div class="hand">${esc(LETTER.es).replace(/\n/g,'<br>')}</div><div class="hand-de" id="lde">${esc(LETTER.de).replace(/\n/g,'<br>')}</div><div class="row"><button class="ghost" id="ltog">DE</button><button class="ghost" id="lsay" aria-label="Vorlesen">${SPK}</button><button class="go" id="lok">Weiter</button></div></div>`,'letter');
+ $('#ltog').onclick=()=>$('#lde').classList.toggle('on');$('#lsay').onclick=()=>speak(LETTER.es);$('#lok').onclick=()=>{closeOv();done&&done()}}
+function showDrawing(n,done){S.draws=S.draws||[];if(!S.draws.includes(n))S.draws.push(n);save();updateStats();const d=DRAWINGS[n];chime();
+ showOv(`<div class="paper center"><div class="dl">Dibujo n.º ${n} de 7</div><canvas width="300" height="220" data-draw="${n}"></canvas><h3 class="hand">${esc(d.es)}</h3><small>${esc(d.de)}</small><div class="row"><button class="go" id="dok">Weiter</button></div></div>`,'draw');
+ drawAll();$('#dok').onclick=()=>{closeOv();done&&done()}}
+function drawAll(){document.querySelectorAll('canvas[data-draw]').forEach(c=>sketch(c.getContext('2d'),+c.dataset.draw,c.width,c.height,(S.draws||[]).includes(+c.dataset.draw)))}
+function sketch(x,n,W,H,have){x.fillStyle='#fffdf6';x.fillRect(0,0,W,H);x.lineWidth=Math.max(2,W/90);x.lineCap='round';x.lineJoin='round';x.strokeStyle='#4a3a2c';const s=Math.min(W,H)/100,cx=W/2,cy=H/2;
+ if(!have){x.fillStyle='#d8cfc0';x.font=`700 ${40*s}px "Caveat", cursive`;x.textAlign='center';x.textBaseline='middle';x.fillText('?',cx,cy);return}
+ x.beginPath();const P=(a,b)=>[cx+a*s,cy+b*s];const L=(pts)=>{x.beginPath();x.moveTo(...P(...pts[0]));for(const p of pts.slice(1))x.lineTo(...P(...p));x.stroke()};const A=(a,b,r,s0,s1)=>{x.beginPath();x.arc(...P(a,b),r*s,s0,s1);x.stroke()};
+ if(n===1){x.beginPath();x.moveTo(...P(-45,20));x.bezierCurveTo(...P(-25,18),...P(-20,-22),...P(0,-24));x.bezierCurveTo(...P(20,-22),...P(25,18),...P(45,20));x.closePath();x.fillStyle='#b98a5a';x.fill();x.stroke()}
+ if(n===2){x.strokeRect(...P(-35,-22),70*s,44*s);[-15,0,15].forEach(a=>{x.beginPath();x.arc(...P(a,0),3*s,0,7);x.fillStyle='#4a3a2c';x.fill()})}
+ if(n===3){L([[0,30],[0,-2]]);x.fillStyle='#e23b52';x.beginPath();x.arc(...P(0,-10),9*s,0,7);x.fill();x.stroke();x.strokeStyle='#7aa6c8';x.beginPath();x.ellipse(...P(0,-5),18*s,26*s,0,PI,0);x.stroke();L([[-18,-5],[-18,30],[18,30],[18,-5]])}
+ if(n===4){x.fillStyle='#d9c79e';x.beginPath();x.arc(...P(0,12),26*s,0,7);x.fill();x.stroke();L([[0,-14],[0,-30]]);A(0,-34,4,0,7);L([[-8,-24],[8,-24]]);x.fillStyle='#ffd23f';x.fillRect(...P(-6,-22),12*s,3*s)}
+ if(n===5){x.fillStyle='#f08a3a';x.beginPath();x.moveTo(...P(-22,-20));x.lineTo(...P(-10,-2));x.lineTo(...P(0,22));x.lineTo(...P(10,-2));x.lineTo(...P(22,-20));x.lineTo(...P(8,-8));x.lineTo(...P(-8,-8));x.closePath();x.fill();x.stroke();x.fillStyle='#4a3a2c';[[-6,2],[6,2]].forEach(p=>{x.beginPath();x.arc(...P(...p),2*s,0,7);x.fill()})}
+ if(n===6){x.strokeRect(...P(-20,0),40*s,24*s);L([[-22,0],[-22,-30]]);L([[22,0],[22,-30]]);L([[-26,-30],[26,-30]]);A(0,-30,4,0,7);L([[0,-26],[0,-6]]);x.strokeRect(...P(-4,-6),8*s,7*s)}
+ if(n===7){x.fillStyle='#ffd23f';for(const [a,b,r] of [[-28,-12,9],[10,-24,6],[26,6,8],[-6,16,5],[-34,22,4]]){x.beginPath();for(let i=0;i<10;i++){const ang=-PI/2+i*PI/5,rr=i%2?r*0.45:r;x.lineTo(...P(a+Math.cos(ang)*rr,b+Math.sin(ang)*rr))}x.closePath();x.fill();x.stroke()}}}
 // ---------- Wortkarte ----------
-let cardOb=null,cardKey=null,cardTense='Presente';
-const TL={n:'Nomen',v:'Verb',a:'Adjektiv',d:'Präposition / Adverb',f:'Ausdruck'};
+let cardOb=null,cardKey=null;
+const TL={n:'Nomen',v:'Verb',a:'Adjektiv',d:'Wendung',f:'Ausdruck'};
 function openCard(ob,k){if(!k||!DICT[k])return;cardOb=ob;cardKey=k;seen(k);renderCard();$('#card').classList.add('show');if(S.sound)speak(DICT[k].es)}
 function closeCard(){$('#card').classList.remove('show');cardOb=null}
-function renderCard(){const k=cardKey,d=DICT[k];const el=$('#card .in');let h='';
- if(cardOb&&cardOb.words.length>1)h+=`<div class="chips">${cardOb.words.filter(x=>DICT[x]).map(x=>`<button class="chip ${x===k?'on':''} ${stCls(x)}" data-k="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
+function chapterOf(k){for(let i=0;i<STORY.length;i++)if(STORY[i].words.includes(k))return i;return -1}
+function renderCard(){const k=cardKey,d=DICT[k];let h='';
+ const chips=cardOb?cardOb.words.filter(x=>DICT[x]&&AV.has(x)):[];
+ if(chips.length>1)h+=`<div class="chips">${chips.map(x=>`<button class="chip ${x===k?'on':''} ${stCls(x)}" data-k="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
  h+=`<div class="wh"><span class="ww">${artHTML(k)}</span><button class="spk" data-say="${esc(d.es)}" aria-label="Anhören">${SPK}</button></div><div class="wde">${esc(d.de)}</div>`;
- let meta=[TL[d.t]];if(d.t==='n'){const g=gender(d);meta.push(g==='f'?'feminin':'maskulin');if(d.fem)meta.push('Artikel „el" wegen betontem a-');const pl=plural(d);if(pl)meta.push('Plural: <b>'+esc(pl)+'</b>')}
- if(d.t==='a'&&!/\s/.test(d.es)){const f=adjForms(d.es);meta.push('<b>'+f.map(esc).join(' · ')+'</b>')}
- h+=`<div class="meta">${meta.join(' · ')}</div>`;
- if(d.caps.length)h+=`<div class="pp">El principito · Kap. ${d.caps.map(c=>ROMAN[c-1]).join(', ')} <span>${d.caps.map(c=>esc(CHAPTERS[c-1])).slice(0,2).join(' · ')}</span></div>`;
- if(d.t==='v'){const r=conj(d.es);const tenses=Object.keys(r.T);h+=`<div class="tabs">${tenses.map(t=>`<button class="tab ${t===cardTense?'on':''}" data-t="${t}">${t}</button>`).join('')}</div>`;
-  h+=`<table class="cj">${r.T[cardTense].map((f,i)=>`<tr><td>${PERS[i]}</td><td><button class="say" data-say="${esc(f)}">${esc(f)}</button></td></tr>`).join('')}</table>`;
-  h+=`<div class="meta">Gerundio <b>${esc(r.g)}</b> · Participio <b>${esc(r.pp)}</b> · Imperativo (tú) <b>${esc(r.im)}</b></div><div class="tip">${TIP[cardTense]}</div>`}
+ const g=d.t==='n'?(gender(d)==='f'?' · weiblich':' · männlich'):'';h+=`<div class="meta">${TL[d.t]}${g}${d.fem?' (mit „el" wegen betontem a-)':''}</div>`;
  if(d.ex)h+=`<div class="ex"><button class="say" data-say="${esc(d.ex)}">${SPK}<span>${esc(d.ex)}</span></button><small>${esc(d.exde)}</small></div>`;
- const z=[...d.zones].map(id=>ZONES[id]&&ZONES[id].es).filter(Boolean);if(z.length)h+=`<div class="meta">Zu finden: ${z.map(esc).join(', ')}</div>`;
- const w=S.w[k];h+=`<div class="srs"><span class="dot ${stCls(k)}"></span>${!w?'Neu':learned(k)?'Gelernt (Stufe '+w.b+'/5)':'Gesehen · Stufe '+w.b+'/5'}<button class="mini" data-know="1">Kann ich schon</button><button class="mini" data-q1="1">Kurz üben</button></div>`;
- el.innerHTML=h}
-const TIP={Presente:'Gegenwart: was jetzt oder regelmäßig passiert.',Indefinido:'Abgeschlossene Handlung in der Vergangenheit – im Buch die häufigste Erzählzeit.',Imperfecto:'Hintergrund, Gewohnheit, Beschreibung in der Vergangenheit.',Perfecto:'Vergangenheit mit Bezug zur Gegenwart (heute, schon, noch nie).',Futuro:'Zukunft oder Vermutung.',Condicional:'Würde-Form: Wünsche, Höflichkeit, Hypothesen.',Subjuntivo:'B2-Schlüssel: nach Wunsch, Gefühl, Zweifel (quiero que…, ojalá…).'};
+ const ci=chapterOf(k);const tags=[];if(ci>=0)tags.push(`<span class="tag ep">${esc(STORY[ci].num)} · ${esc(STORY[ci].t)}</span>`);else tags.push('<span class="tag ep">Extra-Wort</span>');
+ if(d.caps.length)tags.push(`<span class="tag pp">El principito · Kap. ${d.caps.map(c=>ROMAN[c-1]).join(', ')}</span>`);h+=`<div class="tags">${tags.join('')}</div>`;
+ const w=S.w[k];h+=`<div class="srs"><span class="dot ${stCls(k)}"></span>${!w?'Neu':learned(k)?'Gelernt':'Gesehen'}<button class="mini" data-know="1">Kann ich schon</button></div>`;
+ $('#card .in').innerHTML=h}
 function stCls(k){return !S.w[k]?'s0':learned(k)?'s2':'s1'}
 // ---------- Dialog ----------
 let dlg=null;
-function startDialog(n,after){dlg={npc:n,i:0,after,de:false};closeCard();$('#dialog').classList.add('show');renderLine();if(n.role&&DICT[n.role])seen(n.role,true)}
-function renderLine(){const n=dlg.npc,l=n.lines[dlg.i];l.p.forEach(s=>{if(s.k)seen(s.k)});
- $('#dlg-name').textContent=n.name;$('#dlg-text').innerHTML=l.p.map(s=>s.k&&DICT[s.k]?`<button class="kw ${DICT[s.k].t}" data-k="${esc(s.k)}">${esc(s.t)}</button>`:esc(s.t)).join('');
- $('#dlg-de').textContent=l.de;$('#dlg-de').style.display=dlg.de?'block':'none';const last=dlg.i>=n.lines.length-1;
- $('#dlg-next').textContent=last?'Tschüss':'Weiter';$('#dlg-quiz').style.display=last?'inline-flex':'none';$('#dlg-prog').textContent=(dlg.i+1)+' / '+n.lines.length;
+function startDialog(n){const s=STEP();let lines,isStep=false;if(s&&s.talk===n.npc){lines=s.lines;isStep=true}else lines=[IDLE[n.npc]||['¡Hola!','Hallo!']];
+ dlg={npc:n,i:0,lines:lines.map(l=>({p:parseLine(l[0]),de:l[1]})),de:false,step:isStep};closeCard();$('#dialog').classList.add('show');renderLine()}
+function renderLine(){const n=dlg.npc,l=dlg.lines[dlg.i];let fresh=false;l.p.forEach(s=>{if(s.k&&AV.has(s.k)&&seen(s.k,true))fresh=true});if(fresh)chime();
+ $('#dlg-name').textContent=n.name;$('#dlg-text').innerHTML=l.p.map(s=>s.k&&DICT[s.k]&&AV.has(s.k)?`<button class="kw ${DICT[s.k].t}" data-k="${esc(s.k)}">${esc(s.t)}</button>`:esc(s.t)).join('');
+ $('#dlg-de').textContent=l.de;$('#dlg-de').style.display=dlg.de?'block':'none';const last=dlg.i>=dlg.lines.length-1;
+ $('#dlg-next').textContent=last?'Fertig':'Weiter';$('#dlg-prog').textContent=dlg.lines.length>1?(dlg.i+1)+' / '+dlg.lines.length:'';
  if(S.sound)speak(l.p.map(s=>s.t).join(''))}
-function nextLine(){if(!dlg)return;if(dlg.i<dlg.npc.lines.length-1){dlg.i++;renderLine()}else endDialog()}
-function endDialog(){if(!dlg)return;const d=dlg;S.talked[d.npc.npc]=1;save();dlg=null;$('#dialog').classList.remove('show');try{speechSynthesis.cancel()}catch(e){}if(d.after)d.after()}
+function nextLine(){if(!dlg)return;if(dlg.i<dlg.lines.length-1){dlg.i++;renderLine()}else endDialog()}
+function endDialog(){if(!dlg)return;const d=dlg;dlg=null;$('#dialog').classList.remove('show');try{speechSynthesis.cancel()}catch(e){}if(d.step&&STEP()&&STEP().talk===d.npc.npc)completeStep()}
 // ---------- Modal ----------
 let modalOpen=null;
 function showModal(html,kind){const m=$('#modal');m.querySelector('.box').innerHTML=`<button class="x" aria-label="Schließen">×</button>`+html;m.classList.add('show');modalOpen=kind||'1';m.querySelector('.x').onclick=closeModal}
-function closeModal(){$('#modal').classList.remove('show');modalOpen=null;if(quiz)quiz=null}
-// ---------- Quiz ----------
+function closeModal(){$('#modal').classList.remove('show');modalOpen=null;const q=quiz;quiz=null;if(q&&q.opt.after&&q.finished)q.opt.after()}
+// ---------- Quiz (immer klein: höchstens 5) ----------
 let quiz=null;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const norm=s=>s.toLowerCase().replace(/[¿?¡!.,;:«»"…]/g,'').replace(/\s+/g,' ').trim();
-function startQuiz(list,title,opt){list=list.filter(k=>DICT[k]);if(!list.length){toast('Noch keine Wörter zum Üben.');return}
- const qs=shuffle(list.slice()).slice(0,opt&&opt.n||10).map(makeQ);quiz={qs,i:0,ok:0,title,opt:opt||{},wrong:[]};if(dlg)endDialog();closeCard();showModal('<div id="qz"></div>','quiz');renderQ()}
-function makeQ(k){const d=DICT[k];let types=['de2es','es2de'];if(d.es.split(' ').length<=4&&d.t!=='f')types.push('type');if(d.t==='n'&&nounSplit(d.es).art)types.push('gender');if(d.t==='v')types.push('conj','conj','type');
+function startQuiz(list,title,opt){list=list.filter(k=>DICT[k]);if(!list.length){toast('Noch keine Wörter zum Üben.');if(opt&&opt.after)opt.after();return}
+ const qs=list.slice(0,5).map(makeQ);quiz={qs,i:0,ok:0,title,opt:opt||{},wrong:[]};if(dlg)endDialog();closeCard();showModal('<div id="qz"></div>','quiz');renderQ()}
+function makeQ(k){const d=DICT[k];const types=['de2es','es2de'];if(S.w[k]&&S.w[k].b>=2&&d.t!=='f'&&d.es.split(' ').length<=3)types.push('type');
  const ty=types[Math.random()*types.length|0];const q={k,ty};
- if(ty==='de2es'||ty==='es2de'){const pool=DICT_ORDER.filter(x=>x!==k&&DICT[x].t===d.t&&DICT[x].de!==d.de);const pref=shuffle(pool.filter(x=>S.w[x])).concat(shuffle(pool));const opts=[k];for(const x of pref){if(opts.length>=4)break;if(!opts.includes(x))opts.push(x)}q.opts=shuffle(opts)}
- if(ty==='conj'){const T=['Presente','Presente','Indefinido','Indefinido','Imperfecto','Futuro','Subjuntivo','Perfecto','Condicional'];q.tense=T[Math.random()*T.length|0];q.p=Math.random()*6|0;q.ans=conj(d.es).T[q.tense][q.p]}
- return q}
-function renderQ(){const Q=quiz.qs[quiz.i],d=DICT[Q.k];const el=$('#qz');let h=`<div class="qh"><span>${esc(quiz.title)}</span><span>${quiz.i+1} / ${quiz.qs.length}</span></div><div class="qbar"><i style="width:${quiz.i/quiz.qs.length*100}%"></i></div>`;
+ if(ty!=='type'){const pool=DICT_ORDER.filter(x=>x!==k&&DICT[x].t===d.t&&DICT[x].de!==d.de);const pref=shuffle(pool.filter(x=>AV.has(x))).concat(shuffle(pool));const o=[k];for(const x of pref){if(o.length>=4)break;if(!o.includes(x))o.push(x)}q.opts=shuffle(o)}return q}
+function renderQ(){const Q=quiz.qs[quiz.i],d=DICT[Q.k];let h=`<div class="qh"><span>${esc(quiz.title)}</span><span>${quiz.i+1} / ${quiz.qs.length}</span></div><div class="qbar"><i style="width:${quiz.i/quiz.qs.length*100}%"></i></div>`;
  if(Q.ty==='de2es')h+=`<p class="qp">Wie heißt das auf Spanisch?</p><div class="qw">${esc(d.de)}</div><div class="opts">${Q.opts.map(x=>`<button class="opt" data-a="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
  if(Q.ty==='es2de')h+=`<p class="qp">Was bedeutet …</p><div class="qw"><button class="say big" data-say="${esc(d.es)}">${SPK}<span>${esc(d.es)}</span></button></div><div class="opts">${Q.opts.map(x=>`<button class="opt" data-a="${esc(x)}">${esc(DICT[x].de)}</button>`).join('')}</div>`;
- if(Q.ty==='type')h+=`<p class="qp">Schreib es auf Spanisch${d.t==='n'?' (mit Artikel)':''}:</p><div class="qw">${esc(d.de)}</div><form class="tin"><input id="qin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="…"><button class="go">Prüfen</button></form><div class="acc">${['á','é','í','ó','ú','ñ','ü','¿','¡'].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('')}</div>`;
- if(Q.ty==='gender'){const {w}=nounSplit(d.es);h+=`<p class="qp">Welcher Artikel?</p><div class="qw">___ ${esc(w)} <small>(${esc(d.de)})</small></div><div class="opts two"><button class="opt" data-a="el">el</button><button class="opt" data-a="la">la</button></div>`}
- if(Q.ty==='conj')h+=`<p class="qp">Konjugiere: <b>${esc(d.es)}</b> <small>(${esc(d.de)})</small></p><div class="qw">${PERS[Q.p]} · <span class="tns">${Q.tense}</span></div><form class="tin"><input id="qin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${conj(d.es).refl?'z. B. me …':'…'}"><button class="go">Prüfen</button></form><div class="acc">${['á','é','í','ó','ú','ñ','ü'].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('')}</div>`;
- h+=`<div id="fb"></div>`;el.innerHTML=h;const inp=$('#qin');if(inp&&!isTouch)setTimeout(()=>inp.focus(),50);
- el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(b.dataset.a,b));const f=el.querySelector('form');if(f)f.onsubmit=e=>{e.preventDefault();answer($('#qin').value)};
- el.querySelectorAll('.acc button').forEach(b=>b.onclick=()=>{const i=$('#qin');const p=i.selectionStart||i.value.length;i.value=i.value.slice(0,p)+b.dataset.c+i.value.slice(p);i.focus();i.setSelectionRange(p+1,p+1)});
+ if(Q.ty==='type')h+=`<p class="qp">Schreib es auf Spanisch${d.t==='n'?' (mit Artikel)':''}:</p><div class="qw">${esc(d.de)}</div><form class="tin"><input id="qin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="…"><button class="go">Prüfen</button></form><div class="acc">${['á','é','í','ó','ú','ñ','¿','¡'].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('')}</div>`;
+ h+='<div id="fb"></div>';$('#qz').innerHTML=h;const inp=$('#qin');if(inp&&!isTouch)setTimeout(()=>inp.focus(),50);
+ $('#qz').querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(b.dataset.a,b));const f=$('#qz form');if(f)f.onsubmit=e=>{e.preventDefault();answer($('#qin').value)};
+ $('#qz').querySelectorAll('.acc button').forEach(b=>b.onclick=()=>{const i=$('#qin');const p=i.selectionStart||i.value.length;i.value=i.value.slice(0,p)+b.dataset.c+i.value.slice(p);i.focus();i.setSelectionRange(p+1,p+1)});
  if(Q.ty==='es2de'&&S.sound)speak(d.es)}
-function answer(a,btn){const Q=quiz.qs[quiz.i];if(Q.done)return;Q.done=true;const d=DICT[Q.k];let ok=false,note='',right='';
- if(Q.ty==='de2es'||Q.ty==='es2de'){ok=a===Q.k;right=Q.ty==='de2es'?d.es:d.de;$('#qz').querySelectorAll('.opt').forEach(b=>{if(b.dataset.a===Q.k)b.classList.add('good');else if(b===btn)b.classList.add('bad');b.disabled=true})}
- if(Q.ty==='gender'){const g=d.fem?'el':nounSplit(d.es).art;ok=a===g;right=d.es;if(d.fem)note='Feminin, aber „el" vor betontem a-.';$('#qz').querySelectorAll('.opt').forEach(b=>{if(b.dataset.a===g)b.classList.add('good');else if(b===btn)b.classList.add('bad');b.disabled=true})}
- if(Q.ty==='type'||Q.ty==='conj'){const target=Q.ty==='conj'?Q.ans:d.es;const A=norm(a),T=norm(target);right=target;
-  if(A===T)ok=true;else if(deAcc(A)===deAcc(T)){ok=true;note='Fast perfekt – achte auf die Akzente: '+target}
-  else if(Q.ty==='type'&&d.t==='n'&&A===norm(nounSplit(d.es).w)){ok=true;note='Richtig! Lern den Artikel mit: '+target}
-  else if(Q.ty==='type'&&deAcc(A)===deAcc(norm(nounSplit(d.es).w))){ok=true;note='Richtig, mit Artikel und Akzent: '+target}
-  const i=$('#qin');if(i){i.disabled=true;i.classList.add(ok?'good':'bad')}}
- grade(Q.k,ok);if(ok)quiz.ok++;else quiz.wrong.push(Q.k);blip(ok);if(S.sound)speak(Q.ty==='conj'?Q.ans:d.es);
- $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'¡Muy bien!':'Casi…'}</b> ${!ok||note?esc(note||('Richtig: '+right)):''}${d.ex?`<div class="fbx">${esc(d.ex)}<small>${esc(d.exde)}</small></div>`:''}<button class="next">${quiz.i<quiz.qs.length-1?'Weiter':'Ergebnis'}</button></div>`;
+function answer(a,btn){const Q=quiz.qs[quiz.i];if(Q.done)return;Q.done=true;const d=DICT[Q.k];let ok=false,note='';
+ if(Q.ty!=='type'){ok=a===Q.k;$('#qz').querySelectorAll('.opt').forEach(b=>{if(b.dataset.a===Q.k)b.classList.add('good');else if(b===btn)b.classList.add('bad');b.disabled=true})}
+ else{const A=norm(a),T=norm(d.es),W=norm(nounSplit(d.es).w);if(A===T)ok=true;else if(deAcc(A)===deAcc(T)){ok=true;note='Achte auf die Akzente: '+d.es}else if(A===W||deAcc(A)===deAcc(W)){ok=true;note='Richtig! Mit Artikel: '+d.es}const i=$('#qin');if(i){i.disabled=true;i.classList.add(ok?'good':'bad')}}
+ grade(Q.k,ok);if(ok)quiz.ok++;else quiz.wrong.push(Q.k);blip(ok);if(S.sound)speak(d.es);
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'¡Muy bien!':'Casi…'}</b> ${!ok?esc('Richtig: '+d.es+' – '+d.de):note?esc(note):''}${d.ex?`<div class="fbx">${esc(d.ex)}<small>${esc(d.exde)}</small></div>`:''}<button class="next">${quiz.i<quiz.qs.length-1?'Weiter':'Fertig'}</button></div>`;
  $('#fb .next').onclick=nextQ;setTimeout(()=>{const n=$('#fb .next');if(n)n.focus()},30)}
-function nextQ(){if(!quiz)return;quiz.i++;if(quiz.i<quiz.qs.length){renderQ();return}const pct=Math.round(quiz.ok/quiz.qs.length*100);const zo=quiz.opt.zone;
- if(zo&&pct>=80&&!S.stamps[zo]){S.stamps[zo]=1;save();toast('Stempel erhalten: '+esc(ZONES[zo].es))}
- $('#qz').innerHTML=`<div class="res"><div class="big">${pct}%</div><p>${quiz.ok} von ${quiz.qs.length} richtig${zo?(pct>=80?' · Stempel für <b>'+esc(ZONES[zo].es)+'</b>!':' · Ab 80 % gibt es den Stempel.'):''}</p>${quiz.wrong.length?`<p class="sub">Nochmal anschauen:</p><div class="chips">${quiz.wrong.map(k=>`<button class="chip s1" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div>`:''}<div class="row"><button class="go" id="qagain">Nochmal</button><button class="ghost" id="qclose">Schließen</button></div></div>`;
- const keysQ=quiz.qs.map(q=>q.k),title=quiz.title,opt=quiz.opt;$('#qagain').onclick=()=>startQuiz(keysQ,title,opt);$('#qclose').onclick=closeModal;updateStats()}
-// ---------- Notizbuch ----------
-let bookTab='orte',bookFilter='all',bookSearch='';
+function nextQ(){if(!quiz)return;quiz.i++;if(quiz.i<quiz.qs.length){renderQ();return}quiz.finished=true;
+ $('#qz').innerHTML=`<div class="res"><div class="big">${quiz.ok} / ${quiz.qs.length}</div><p>${quiz.ok===quiz.qs.length?'¡Perfecto!':'Gut gemacht – die schwierigen kommen bald wieder.'}</p><div class="row"><button class="go" id="qclose">Weiter</button></div></div>`;
+ $('#qclose').onclick=closeModal;updateStats()}
+function startReview(){const due=dueList();if(!due.length){showModal(`<h2>Alles wiederholt</h2><p class="sub">Gerade ist nichts fällig. Spiel einfach weiter – die Wörter melden sich, wenn es Zeit ist.</p>`,'info');return}
+ startQuiz(due.slice(0,5),'Repaso')}
+// ---------- Cuaderno ----------
+let bookTab='historia',bookSearch='';
 function openBook(tab){bookTab=tab||bookTab;closeCard();showModal('<div id="bk"></div>','book');renderBook()}
-function renderBook(){const tabs=[['orte','Orte'],['pp','El principito'],['verb','Verben'],['all','Alle Wörter'],['help','Hilfe']];
+function renderBook(){const tabs=[['historia','Historia'],['diario','Diario'],['palabras','Palabras'],['pp','El principito'],['help','Hilfe']];const cur=S.story?S.story.ch:0;const fin=S.story&&S.story.fin;
  let h=`<h2>Mi cuaderno</h2><div class="btabs">${tabs.map(([k,l])=>`<button class="${k===bookTab?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div><div class="bbody">`;
- if(bookTab==='orte'){const regs={};for(const id in ZONES){const z=ZONES[id];(regs[z.region]=regs[z.region]||[]).push(z)}
-  const RN={pueblo:'El pueblo',casa:'Innenräume',panaderia:'Innenräume',farmacia:'Innenräume',biblioteca:'Innenräume',bus:'Unterwegs',campo:'El campo',desierto:'El desierto',b612:'Die Planeten',rey:'Die Planeten',vanidoso:'Die Planeten',bebedor:'Die Planeten',negocios:'Die Planeten',farolero:'Die Planeten',geografo:'Die Planeten'};
-  const groups={};for(const id in ZONES){const z=ZONES[id];const g=RN[z.region]||z.region;(groups[g]=groups[g]||[]).push(z)}
-  for(const g in groups){h+=`<h3>${esc(g)}</h3><div class="zl">`;for(const z of groups[g]){const ws=[...z.words].filter(k=>DICT[k]);const sN=ws.filter(k=>S.w[k]).length,lN=ws.filter(learned).length;
-   h+=`<div class="zc"><div class="zt"><b>${esc(z.es)}</b><span>${esc(z.de)}</span>${S.stamps[z.id]?'<em class="stamp">Sello</em>':''}</div><div class="bar"><i class="s1" style="width:${sN/ws.length*100}%"></i><i class="s2" style="width:${lN/ws.length*100}%"></i></div><div class="zn">${sN}/${ws.length} entdeckt · ${lN} gelernt</div><button class="mini" data-zq="${z.id}" ${sN<4?'disabled':''}>Prüfung</button></div>`}h+='</div>'}}
- if(bookTab==='pp'){const pS=PKEYS.filter(k=>S.w[k]).length,pL=PKEYS.filter(learned).length;
-  h+=`<p class="sub">Dein Ziel: das Buch nochmal lesen und verstehen. Jedes Kapitel zeigt die Wörter, die dir beim Lesen begegnen. Grau = noch nicht gefunden, gelb = gesehen, grün = gelernt. „Üben" trainiert ein Kapitel direkt – auch Wörter, die du noch nicht gefunden hast.</p><div class="ppsum"><b>${pL}</b> von ${PKEYS.length} gelernt · ${pS} gesehen</div>`;
-  CHAPTERS.forEach((c,i)=>{const ws=PKEYS.filter(k=>DICT[k].caps.includes(i+1));if(!ws.length)return;const lN=ws.filter(learned).length;const ready=lN/ws.length>=0.8;
-   h+=`<details class="ch"><summary><span class="rn">${ROMAN[i]}</span><b>${esc(c)}</b><span class="cnt">${lN}/${ws.length}</span>${ready?'<em class="stamp">lesebereit</em>':''}<span class="bar sm"><i class="s2" style="width:${lN/ws.length*100}%"></i></span></summary><div class="chips">${ws.map(k=>`<button class="chip ${stCls(k)}" data-k="${esc(k)}" title="${esc(DICT[k].de)}">${esc(k)}</button>`).join('')}</div><button class="mini" data-cq="${i+1}">Kapitel ${ROMAN[i]} üben</button></details>`})}
- if(bookTab==='verb'){const vs=DICT_ORDER.filter(k=>DICT[k].t==='v');const sv=vs.filter(k=>S.w[k]);h+=`<p class="sub">${sv.length} von ${vs.length} Verben entdeckt. Tippe ein Verb für alle Zeiten – vom Presente bis zum Subjuntivo.</p><div class="chips">${vs.sort((a,b)=>(S.w[b]?1:0)-(S.w[a]?1:0)).map(k=>`<button class="chip ${stCls(k)}" data-k="${esc(k)}" title="${esc(DICT[k].de)}">${esc(k)}</button>`).join('')}</div><button class="mini" data-vq="1" ${sv.length<3?'disabled':''}>Konjugation üben</button>`}
- if(bookTab==='all'){const F=[['all','Alle'],['n','Nomen'],['v','Verben'],['a','Adjektive'],['d','Präp./Adverb'],['f','Ausdrücke']];
-  h+=`<div class="frow"><input id="bsearch" placeholder="Suchen (Spanisch oder Deutsch)…" value="${esc(bookSearch)}"><div class="fchips">${F.map(([k,l])=>`<button class="${k===bookFilter?'on':''}" data-f="${k}">${l}</button>`).join('')}</div></div><div class="wl">`;
-  const q=norm(bookSearch);const ks=DICT_ORDER.filter(k=>(bookFilter==='all'||DICT[k].t===bookFilter)&&(!q||deAcc(norm(k)).includes(deAcc(q))||norm(DICT[k].de).includes(q)));
-  h+=ks.slice(0,400).map(k=>`<button class="wr" data-k="${esc(k)}"><span class="dot ${stCls(k)}"></span><span class="es">${artHTML(k)}</span><span class="de">${esc(DICT[k].de)}</span>${DICT[k].caps.length?'<em>P</em>':''}</button>`).join('')+`</div>`}
- if(bookTab==='help'){h+=`<div class="help"><h3>Steuerung</h3><p><b>WASD / Pfeiltasten</b> laufen · <b>Shift</b> rennen · <b>Leertaste</b> springen · <b>E / Enter</b> ansehen, handeln, sprechen · <b>Z / X</b> Kamera drehen (oder mit der Maus ziehen) · <b>Mausrad</b> zoomen · <b>B</b> Cuaderno · <b>R</b> Wiederholen · <b>M</b> Ton an/aus. Auf dem Handy: linker Joystick, rechts die Knöpfe; zum Drehen über den Bildschirm wischen.</p>
-  <h3>So lernst du</h3><p><b>Entdecken:</b> Geh nah an Dinge heran – sie leuchten und zeigen das Wort. Mit E öffnest du die Karte; hat das Ding ein Verb, macht deine Figur die Handlung und sagt einen Satz dazu. <b>Reden:</b> Jede Figur benutzt Wörter im Zusammenhang – farbige Wörter sind antippbar, „DE" zeigt die Übersetzung. <b>Verben:</b> Jede Verbkarte hat alle wichtigen Zeiten bis zum Subjuntivo. <b>Grammatik nebenbei:</b> Oben links steht immer, wo du bist („Estoy delante de la panadería"), was du tust („Estoy corriendo") und wie spät es ist – auf Spanisch.</p>
-  <h3>Wiederholen</h3><p>Jedes Wort läuft durch 5 Stufen (10 Min, 1, 3, 7, 16 Tage). „Gelernt" heißt: ab Stufe 2. Der rote Zähler zeigt fällige Wörter. Prüfungen pro Ort geben ab 80 % einen Stempel.</p>
-  <h3>A2 → B2 und El principito</h3><p>Die Orte decken die Alltagsthemen ab, die auf B1/B2 vorausgesetzt werden (Wohnen, Einkaufen, Café, Verkehr, Gesundheit, Natur, Reisen). Die Wüste, das Land und die Planeten bringen den Wortschatz des Buchs, Kapitel für Kapitel. Wenn ein Kapitel „lesebereit" ist, lies es im Buch – du wirst die Wörter wiedererkennen.</p>
-  <h3>Spielstand</h3><p>Dein Fortschritt wird in diesem Browser gespeichert.</p><button class="mini danger" id="reset">Spielstand löschen</button></div>`}
- h+='</div>';$('#bk').innerHTML=h;
- $('#bk').querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{bookTab=b.dataset.tab;renderBook()});$('#bk').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{bookFilter=b.dataset.f;renderBook()});
- const si=$('#bsearch');if(si){si.oninput=()=>{bookSearch=si.value;const p=si.selectionStart;renderBook();const n=$('#bsearch');n.focus();n.setSelectionRange(p,p)}}
- $('#bk').querySelectorAll('[data-zq]').forEach(b=>b.onclick=()=>{const z=ZONES[b.dataset.zq];startQuiz([...z.words].filter(k=>S.w[k]),'Prüfung · '+z.es,{zone:z.id,n:10})});
- $('#bk').querySelectorAll('[data-cq]').forEach(b=>b.onclick=()=>{const c=+b.dataset.cq;const ws=PKEYS.filter(k=>DICT[k].caps.includes(c));ws.forEach(k=>seen(k,true));const pri=ws.filter(k=>!learned(k));startQuiz(pri.length>=4?pri:ws,'Kapitel '+ROMAN[c-1]+' · '+CHAPTERS[c-1],{n:10})});
- $('#bk').querySelectorAll('[data-vq]').forEach(b=>b.onclick=()=>{const vs=DICT_ORDER.filter(k=>DICT[k].t==='v'&&S.w[k]);quiz=null;const qs=shuffle(vs).slice(0,10).map(k=>{const q=makeQ(k);if(q.ty!=='conj'){const T=['Presente','Indefinido','Imperfecto','Futuro','Subjuntivo','Perfecto','Condicional'];q.ty='conj';q.tense=T[Math.random()*T.length|0];q.p=Math.random()*6|0;q.ans=conj(k).T[q.tense][q.p]}return q});quiz={qs,i:0,ok:0,title:'Konjugation',opt:{},wrong:[]};showModal('<div id="qz"></div>','quiz');renderQ()});
- const rs=$('#reset');if(rs)rs.onclick=()=>{if(rs.dataset.sure){try{localStorage.removeItem(SKEY)}catch(e){}S.w={};S.stamps={};S.talked={};updateStats();renderBook();toast('Spielstand gelöscht.')}else{rs.dataset.sure=1;rs.textContent='Wirklich löschen? Nochmal tippen.'}}}
-function startReview(){const due=dueList();if(!due.length){const all=Object.keys(S.w).filter(k=>DICT[k]);if(!all.length){toast('Entdecke zuerst ein paar Wörter – geh nah an die Dinge heran.');return}
-  showModal(`<h2>Alles wiederholt</h2><p class="sub">Gerade ist nichts fällig. Du kannst trotzdem üben.</p><div class="row"><button class="go" id="anyq">10 zufällige Wörter</button></div>`,'info');$('#anyq').onclick=()=>startQuiz(shuffle(all),'Freies Üben',{n:10});return}
- startQuiz(due.slice(0,12),'Wiederholung',{n:12})}
+ if(bookTab==='historia'){h+=`<p class="sub">Die Geschichte der sieben Zeichnungen – Episode für Episode.</p><div class="eps">`;
+  STORY.forEach((c,i)=>{const done=fin||i<cur,now_=!fin&&i===cur,vis=i<=cur+1||fin;
+   h+=`<div class="ep ${done?'done':now_?'now':'lock'}"><span class="epn">${esc(c.num)}</span><div class="ept"><b>${vis?esc(c.t):'· · ·'}</b><small>${vis?esc(c.de):'noch verborgen'}</small></div>${done?`<button class="mini" data-epq="${i}">5 Wörter</button>`:now_?'<em class="stamp blue">jetzt</em>':''}</div>`});h+='</div>'}
+ if(bookTab==='diario'){h+=`<div class="draws">${[1,2,3,4,5,6,7].map(i=>`<figure><canvas width="150" height="110" data-draw="${i}"></canvas><figcaption>${(S.draws||[]).includes(i)?esc(DRAWINGS[i].es):'?'}</figcaption></figure>`).join('')}</div>`;
+  const done=STORY.filter((c,i)=>fin||i<cur);if(!done.length)h+=`<p class="sub">Dein Tagebuch füllt sich am Ende jeder Episode.</p>`;
+  done.forEach((c,i)=>{h+=`<div class="page"><div class="dl">${esc(c.num)} · ${esc(c.t)}</div><p class="hand">${diaryHTML(c)}</p><details><summary>Deutsch</summary><p>${esc(c.diary[1])}</p></details></div>`})}
+ if(bookTab==='palabras'){h+=`<div class="frow"><input id="bsearch" placeholder="Suchen (Spanisch oder Deutsch) …" value="${esc(bookSearch)}"></div>`;const q=norm(bookSearch);
+  const match=k=>!q||deAcc(norm(k)).includes(deAcc(q))||norm(DICT[k].de).includes(q);
+  STORY.forEach((c,i)=>{if(!(fin||i<=cur))return;const ws=c.words.filter(match);if(!ws.length)return;h+=`<h3>${esc(c.num)} · ${esc(c.t)}</h3><div class="wl">${ws.map(rowW).join('')}</div>`});
+  const extra=Object.keys(S.w).filter(k=>DICT[k]&&chapterOf(k)<0&&match(k));if(extra.length)h+=`<h3>Extra-Wörter</h3><div class="wl">${extra.map(rowW).join('')}</div>`}
+ if(bookTab==='pp'){const pS=PKEYS.filter(k=>S.w[k]).length;h+=`<p class="sub">Wörter aus dem Buch, die du schon kennst – Kapitel für Kapitel. So siehst du, welche Kapitel du jetzt gut lesen kannst.</p><div class="ppsum"><b>${pS}</b> von ${PKEYS.length} Buchwörtern gefunden</div>`;
+  CHAPTERS.forEach((c,i)=>{const ws=PKEYS.filter(k=>DICT[k].caps.includes(i+1));if(!ws.length)return;const got=ws.filter(k=>S.w[k]);const pct=got.length/ws.length;
+   h+=`<details class="ch"><summary><span class="rn">${ROMAN[i]}</span><b>${esc(c)}</b><span class="cnt">${got.length}/${ws.length}</span>${pct>=0.8?'<em class="stamp">lesebereit</em>':''}<span class="bar sm"><i class="s2" style="width:${pct*100}%"></i></span></summary><div class="chips">${got.map(k=>`<button class="chip ${stCls(k)}" data-k="${esc(k)}">${esc(k)}</button>`).join('')}${ws.length>got.length?`<span class="more">+${ws.length-got.length} noch zu entdecken</span>`:''}</div></details>`})}
+ if(bookTab==='help'){h+=`<div class="help"><h3>Steuerung</h3><p><b>WASD / Pfeiltasten</b> laufen · <b>Shift</b> rennen · <b>Leertaste</b> springen · <b>E / Enter</b> ansehen, sprechen · Maus ziehen oder <b>Z / X</b>: Kamera drehen · <b>B</b> Cuaderno · <b>R</b> Wiederholen · <b>M</b> Ton. Am Handy: Joystick links, Knopf rechts.</p>
+  <h3>So funktioniert's</h3><p>Oben links steht immer dein nächstes Ziel; der gelbe Stern zeigt, wohin. Nur Dinge, die zur Geschichte gehören, leuchten – so kommen die Wörter einzeln, in Ruhe. Nach jeder Episode schreibst du Tagebuch und kannst 5 Wörter üben. Wenn eine Episode fertig ist, gibt es dort Extra-Wörter zu entdecken, wenn du magst.</p>
+  <h3>Wiederholen</h3><p>Der rote Zähler zeigt fällige Wörter. Eine Wiederholung hat höchstens 5 Wörter. Abstände: 10 Minuten, 1, 3, 7 und 16 Tage.</p>
+  <h3>Spielstand</h3><p>Wird in diesem Browser gespeichert.</p><button class="mini danger" id="reset">Spielstand löschen</button></div>`}
+ h+='</div>';$('#bk').innerHTML=h;drawAll();
+ $('#bk').querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{bookTab=b.dataset.tab;renderBook()});
+ const si=$('#bsearch');if(si)si.oninput=()=>{bookSearch=si.value;const p=si.selectionStart;renderBook();const n=$('#bsearch');n.focus();n.setSelectionRange(p,p)};
+ $('#bk').querySelectorAll('[data-epq]').forEach(b=>b.onclick=()=>{const c=STORY[+b.dataset.epq];startQuiz(shuffle(c.words.slice()),'Repaso · '+c.t)});
+ const rs=$('#reset');if(rs)rs.onclick=()=>{if(rs.dataset.sure){try{localStorage.removeItem(SKEY)}catch(e){}location.reload()}else{rs.dataset.sure=1;rs.textContent='Wirklich löschen? Nochmal tippen.'}}}
+function rowW(k){return `<button class="wr" data-k="${esc(k)}"><span class="dot ${stCls(k)}"></span><span class="es">${S.w[k]?artHTML(k):'· · ·'}</span><span class="de">${esc(DICT[k].de)}</span>${DICT[k].caps.length?'<em>P</em>':''}</button>`}
 // ---------- Start / Figur ----------
 const SW={skin:[0xffe0c8,0xffd9b8,0xe8b88f,0xc48a5a,0x8d5a3b,0xf6f0ea,0xf08a3a,0xb8bcc6],hair:[0x2a2230,0x6b4a32,0xc8803a,0xf0c75a,0xe8584a,0x8a5ad6,0xffffff,0x5ab0ea],shirt:[0x7cc6f0,0xff9fc9,0x8fd36a,0xffd54f,0xffffff,0xa97fdb,0xec5b5b,0x3d3d4c],pants:[0x4f6fa8,0x3d3d4c,0x8a6a44,0x5fb062,0xff9fc9,0xffffff]};
 const EARS=[['none','Mensch'],['cat','Katze'],['rabbit','Hase'],['bear','Bär'],['dog','Hund'],['mouse','Maus'],['fox','Fuchs']];
 function renderStart(){const L=lookOf();const sw=(k,lab)=>`<div class="sw"><span>${lab}</span><div>${SW[k].map(c=>`<button class="c ${L[k]===c?'on':''}" data-sw="${k}" data-c="${c}" style="background:#${c.toString(16).padStart(6,'0')}" aria-label="${lab}"></button>`).join('')}</div></div>`;
- const has=Object.keys(S.w).length>0;
  $('#start .cr').innerHTML=`${sw('skin','Haut / Fell')}${sw('hair','Haare')}${sw('shirt','Oberteil')}${sw('pants','Hose')}<div class="sw"><span>Ohren</span><div class="ears">${EARS.map(([k,l])=>`<button class="e ${L.ears===k?'on':''}" data-ear="${k}">${l}</button>`).join('')}</div></div><label class="tg"><input type="checkbox" id="scarf" ${L.scarf?'checked':''}> Gelber Schal, wie der kleine Prinz</label>`;
- $('#go').textContent=has?'Weiterspielen':'¡Vamos!';
+ const has=!!S.story;$('#go').textContent=has?'Weiterspielen':'¡Empezar!';$('#newgame').style.display=has?'block':'none';
+ if(has)$('#go-sub').textContent=`${CH().num} · ${CH().t}`;else $('#go-sub').textContent='';
  $('#start').querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{const L=lookOf();L[b.dataset.sw]=+b.dataset.c;S.look=L;rebuildPlayer();renderStart();save()});
  $('#start').querySelectorAll('[data-ear]').forEach(b=>b.onclick=()=>{const L=lookOf();L.ears=b.dataset.ear;L.tail=b.dataset.ear==='fox'?'fox':b.dataset.ear==='cat'?'cat':null;S.look=L;rebuildPlayer();renderStart();save()});
  $('#scarf').onchange=e=>{const L=lookOf();L.scarf=e.target.checked?0xffd23f:null;S.look=L;rebuildPlayer();save()}}
 const isTouch=matchMedia('(pointer: coarse)').matches;
-function bindUI(){renderStart();updateStats();$('#pts').innerHTML=`<li>${Object.keys(ZONES).length} Orte</li><li>${NPCS.length} Figuren</li><li>${DICT_ORDER.length} Wörter</li><li>${PKEYS.length} aus El principito</li><li>alle Zeiten bis Subjuntivo</li>`;
- $('#go').onclick=()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}pickVoice();const first=!Object.keys(S.w).length;S.started=true;$('#start').classList.add('hide');document.body.classList.add('playing');camSnap=true;save();
-  if(first){setTimeout(()=>toast('Geh nah an Dinge heran: Sie leuchten und zeigen ihr spanisches Wort.','Mit E (oder Tippen auf das Schild) siehst du mehr.'),600);setTimeout(()=>toast('Tipp: Sprich mit dem Nachbarn, Señor Gómez, gleich neben dem Brunnen.'),5200)}};
+function beginPlay(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}pickVoice();S.started=true;$('#start').classList.add('hide');document.body.classList.add('playing');camSnap=true;
+ if(!S.story){S.story={ch:0,step:0};S.draws=[];save();startChapter()}else{computeAvail();refreshTargets();renderObjective();if(CH().time!=null&&!S.story.fin)S.time=CH().time*60;toast('Ziel: '+esc(STEP()?STEP().es:'Explora'),STEP()?STEP().de:'')}updateStats()}
+function bindUI(){if(S.story)computeAvail();renderStart();updateStats();
+ $('#pts').innerHTML=`<li>${STORY.length} Episoden</li><li>~10 Wörter pro Episode</li><li>7 Zeichnungen</li><li>echte Orte als Vorbild</li>`;
+ $('#go').onclick=beginPlay;$('#newgame').onclick=()=>{if($('#newgame').dataset.sure){S.story=null;S.w={};S.draws=[];S.pos=null;save();const p=STORY[0].start;teleport(p[0],p[1],p[2]);beginPlay()}else{$('#newgame').dataset.sure=1;$('#newgame').textContent='Sicher? Fortschritt wird gelöscht – nochmal tippen'}};
  addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys[e.code]=true;if(!S.started)return;
   if(e.code==='Escape'){if(modalOpen)closeModal();else if(dlg)endDialog();else closeCard();return}
+  if(ovOpen){if(e.code==='Enter'||e.code==='KeyE'){const b=$('#ov .go');if(b){b.click();e.preventDefault()}}return}
   if(modalOpen){if(e.code==='Enter'){const n=$('#fb .next');if(n){n.click();e.preventDefault()}}return}
   if(e.code==='KeyE'||e.code==='Enter'){e.preventDefault();if(dlg)nextLine();else if(cardOb&&cardOb===focus&&$('#card').classList.contains('show'))closeCard();else if(focus)interact(focus);else if(curReg.id==='bus'&&busPending)openBusMenu();return}
   if(e.code==='Space'){e.preventDefault();if(dlg){nextLine();return}if(jumpY===0){vy=6.2;jumpY=0.001;lying=sitting=false}}
   if(e.code==='KeyB')openBook();if(e.code==='KeyR')startReview();if(e.code==='KeyM')toggleSound()});
- addEventListener('keyup',e=>{keys[e.code]=false});
- addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
+ addEventListener('keyup',e=>{keys[e.code]=false});addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
  setInterval(()=>{if(!S.started||uiBlock())return;if(keys.KeyZ)S.yaw+=0.05;if(keys.KeyX)S.yaw-=0.05},16);
+ setInterval(()=>{if(S.started&&player){S.pos=[player.position.x,player.position.z,player.userData.head||0];save()}},5000);
  const cv=renderer.domElement;let drag=null;
- cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y0:S.yaw,id:e.pointerId};});addEventListener('pointermove',e=>{if(drag&&drag.id===e.pointerId){S.yaw=drag.y0-(e.clientX-drag.x)*0.006}});addEventListener('pointerup',e=>{if(drag&&drag.id===e.pointerId)drag=null});
+ cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y0:S.yaw,id:e.pointerId}});addEventListener('pointermove',e=>{if(drag&&drag.id===e.pointerId)S.yaw=drag.y0-(e.clientX-drag.x)*0.006});addEventListener('pointerup',e=>{if(drag&&drag.id===e.pointerId)drag=null});
  cv.addEventListener('wheel',e=>{camDist=Math.max(5,Math.min(20,(camDist||12)+e.deltaY*0.01));e.preventDefault()},{passive:false});
- // Joystick
  const jb=$('#joy'),jk=$('#joy i');let jid=null,jc=null;
  jb.addEventListener('pointerdown',e=>{jid=e.pointerId;const r=jb.getBoundingClientRect();jc={x:r.left+r.width/2,y:r.top+r.height/2,R:r.width/2};jb.setPointerCapture(e.pointerId);mv(e)});
  const mv=e=>{if(e.pointerId!==jid)return;let dx=(e.clientX-jc.x)/jc.R,dy=(e.clientY-jc.y)/jc.R;const l=Math.hypot(dx,dy);if(l>1){dx/=l;dy/=l}joy={x:dx,y:dy,on:true};jk.style.transform=`translate(${dx*36}px,${dy*36}px)`};
  jb.addEventListener('pointermove',mv);const ju=e=>{if(e.pointerId!==jid)return;jid=null;joy={x:0,y:0,on:false};jk.style.transform=''};jb.addEventListener('pointerup',ju);jb.addEventListener('pointercancel',ju);
- $('#btnA').onclick=()=>{if(dlg)nextLine();else if(focus)interact(focus);else if(curReg.id==='bus'&&busPending)openBusMenu()};$('#btnJ').onclick=()=>{if(jumpY===0){vy=6.2;jumpY=0.001;lying=sitting=false}};
- $('#b-book').onclick=()=>openBook();$('#b-rev').onclick=startReview;$('#b-snd').onclick=toggleSound;$('#b-help').onclick=()=>openBook('help');
- $('#dlg-next').onclick=nextLine;$('#dlg-detog').onclick=()=>{dlg.de=!dlg.de;$('#dlg-de').style.display=dlg.de?'block':'none'};$('#dlg-say').onclick=()=>{const l=dlg.npc.lines[dlg.i];speak(l.p.map(s=>s.t).join(''))};
- $('#dlg-quiz').onclick=()=>{const n=dlg.npc;const ks=n.words.filter(k=>DICT[k]);endDialog();startQuiz(ks,'Mini-Quiz · '+n.name,{n:5})};
- document.body.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t&&!t.closest('.dest')){if(t.classList.contains('chip')&&t.closest('#card')){cardKey=t.dataset.k;seen(cardKey);renderCard();if(S.sound)speak(DICT[cardKey].es);return}
-   if(DICT[t.dataset.k]){if(modalOpen==='book'||modalOpen==='quiz'){openCard(null,t.dataset.k);return}openCard(null,t.dataset.k)}return}
+ $('#btnA').onclick=()=>{if(ovOpen){const b=$('#ov .go');if(b)b.click();return}if(dlg)nextLine();else if(focus)interact(focus);else if(curReg.id==='bus'&&busPending)openBusMenu()};$('#btnJ').onclick=()=>{if(jumpY===0){vy=6.2;jumpY=0.001;lying=sitting=false}};
+ $('#b-book').onclick=()=>openBook();$('#b-rev').onclick=startReview;$('#b-snd').onclick=toggleSound;$('#b-help').onclick=()=>openBook('help');$('#obj').onclick=()=>openBook('historia');
+ $('#dlg-next').onclick=nextLine;$('#dlg-detog').onclick=()=>{dlg.de=!dlg.de;$('#dlg-de').style.display=dlg.de?'block':'none'};$('#dlg-say').onclick=()=>{const l=dlg.lines[dlg.i];speak(l.p.map(s=>s.t).join(''))};
+ document.body.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t){const k=t.dataset.k;if(!DICT[k])return;if(t.classList.contains('chip')&&t.closest('#card')){cardKey=k;seen(k);renderCard();if(S.sound)speak(DICT[k].es);return}
+   if(t.classList.contains('wr')&&!S.w[k])return;openCard(null,k);return}
   const s=e.target.closest('[data-say]');if(s){speak(s.dataset.say);return}
-  const tb=e.target.closest('.tab');if(tb&&tb.closest('#card')){cardTense=tb.dataset.t;renderCard();return}
-  if(e.target.closest('[data-know]')){const k=cardKey;const w=S.w[k]||(S.w[k]={s:now(),b:0,d:now(),c:0,x:0});w.b=Math.max(w.b,3);w.d=now()+INT[3];save();updateStats();renderCard();return}
-  if(e.target.closest('[data-q1]')){startQuiz([cardKey],'Kurz üben',{n:1});return}});
- $('#card .x').onclick=closeCard;
- setInterval(posBubble,16);
- if(isTouch)document.body.classList.add('touch');
- renderSoundBtn()}
+  if(e.target.closest('[data-know]')){const k=cardKey;const w=S.w[k]||(S.w[k]={s:now(),b:0,d:now(),c:0,x:0});w.b=Math.max(w.b,3);w.d=now()+INT[3];save();updateStats();renderCard()}});
+ $('#card .x').onclick=closeCard;if(isTouch)document.body.classList.add('touch');renderSoundBtn()}
 function toggleSound(){S.sound=!S.sound;save();renderSoundBtn();if(!S.sound)try{speechSynthesis.cancel()}catch(e){}}
 function renderSoundBtn(){$('#b-snd').classList.toggle('off',!S.sound);$('#b-snd').setAttribute('aria-label',S.sound?'Ton aus':'Ton an')}
-// ---------- Prüfung der Daten ----------
-function validate(){const miss=new Set();for(const ob of OBJS)ob.words.forEach(k=>{if(!DICT[k])miss.add(k)});for(const n of NPCS)n.lines.forEach(l=>l.p.forEach(s=>{if(s.k&&!DICT[s.k])miss.add(s.k)}));
- const HUDK=['cerca de','al lado de','delante de','detrás de','debajo de','dentro de','lejos de','en punto','y cuarto','y media','menos cuarto','la mañana','la tarde','la noche','la madrugada','caminar','correr','saltar','esperar','la puesta de sol','el amanecer','la estrella','subir','bajar','llegar','la próxima parada','viajar'];
- const used=new Set(HUDK);for(const ob of OBJS)ob.words.forEach(k=>used.add(k));const unused=DICT_ORDER.filter(k=>!used.has(k));return {missing:[...miss],unused,objs:OBJS.length,npcs:NPCS.length,words:DICT_ORDER.length,pkeys:PKEYS.length}}
+// ---------- Datenprüfung ----------
+function validate(){const miss=[];const kOK=k=>DICT[k];
+ STORY.forEach((c,i)=>{c.words.forEach(k=>{if(!kOK(k))miss.push(c.id+' word '+k)});c.steps.forEach((s,j)=>{
+  if(s.f){if(!OBJS.some(o=>o.words.includes(s.f)))miss.push(c.id+' step'+j+' no obj '+s.f);if(!kOK(s.f))miss.push(c.id+' f '+s.f)}
+  if(s.talk&&!NPCS.some(n=>n.npc===s.talk))miss.push(c.id+' npc '+s.talk);
+  if(s.lines)s.lines.forEach(l=>parseLine(l[0]).forEach(p=>{if(p.k&&!kOK(p.k))miss.push(c.id+' line '+p.k)}));
+  if(s.go&&!REGIONS.some(r=>r.id===s.go))miss.push(c.id+' go '+s.go);
+  if(s.at){if(s.at[0]==='#'?!OBJS.some(o=>o.o.tag===s.at.slice(1)):!OBJS.some(o=>o.words.includes(s.at)))miss.push(c.id+' at '+s.at)}})});
+ const core=new Set();STORY.forEach(c=>c.words.forEach(k=>core.add(k)));
+ return {missing:miss,core:core.size,chapters:STORY.length,objs:OBJS.length}}
 window.addEventListener('load',()=>{try{init();window.__ok=validate();$('#loading').remove()}catch(e){console.error(e);$('#loading').textContent='Fehler beim Laden: '+e.message}});
 
 </script>

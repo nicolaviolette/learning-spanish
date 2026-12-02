@@ -6,11 +6,14 @@ Ein kleines 3D-Dorf im Browser, in dem jedes Ding sein spanisches Wort trägt. Z
 
 ## Was drin ist
 
-- **Leuchtende Vokabeln:** Geh nah an etwas heran – es leuchtet und zeigt das Wort (el = blau, la = rosa), mit Aussprache.
-- **Verben in allen Zeiten:** Presente, Indefinido, Imperfecto, Perfecto, Futuro, Condicional, Subjuntivo, dazu Gerundio, Participio, Imperativo.
-- **Orte:** Plaza, Café, Markt, Straße und Bus, Park mit Rosengarten, Haus, Bäckerei, Apotheke, Bibliothek, Bauernhof, Bahnhof, Sternwarte, Wüste und die sieben Planeten aus dem Buch.
-- **21 Figuren** mit Dialogen, in denen die Wörter im Zusammenhang vorkommen.
-- **Wiederholung** in 5 Stufen (10 Min, 1, 3, 7, 16 Tage), Prüfungen pro Ort, Fortschritt pro Buchkapitel.
+Eine Geschichte in 23 Episoden – im Stil von *Life is Strange*: Deine Oma Carmen hat dir ein Haus in einem weißen Dorf in Andalusien hinterlassen und ein Exemplar von *El principito*, dem sieben Zeichnungen fehlen. Du suchst sie Ort für Ort – im Dorf, auf dem Land, in der Wüste und auf den Planeten aus dem Buch.
+
+- **Ruhiges Tempo:** Jede Episode bringt etwa 10 neue Wörter. Nur Dinge, die gerade zur Geschichte gehören, leuchten.
+- **Reine Vokabeln:** Wort, Artikel, Übersetzung, Aussprache und ein Beispielsatz – keine Konjugationstabellen.
+- **Ziele mit Wegweiser:** Oben links steht immer das nächste Ziel (auf Spanisch), ein gelber Stern zeigt die Richtung.
+- **Tagebuch:** Nach jeder Episode ein kurzer Eintrag auf Spanisch mit den neuen Wörtern – Lesetraining fürs Buch.
+- **Kleine Wiederholungen:** höchstens 5 Wörter auf einmal, in wachsenden Abständen.
+- **Echte Orte als Vorbild:** Frigiliana (weißes Dorf), Mercado Central de Valencia, Rosaleda del Retiro, die Windmühlen von Consuegra, die Wüste von Tabernas, das Observatorium Calar Alto und die Vulkane von Timanfaya.
 
 ## Aufbau
 
@@ -18,11 +21,12 @@ Die Website ist eine einzige Datei: `index.html`. Sie wird aus den Quellen in `s
 
 | Datei | Inhalt |
 |---|---|
-| `src/data.js` | Wörterbuch (572 Einträge, mit Principito-Kapiteln und Beispielsätzen) |
-| `src/conj.js` | Konjugations-Engine |
+| `src/story.js` | Die Geschichte: Episoden, Ziele, Dialoge, Tagebuch |
+| `src/data.js` | Wörterbuch (mit Principito-Kapiteln und Beispielsätzen) |
 | `src/models.js` | 3D-Modelle und Spielfigur |
-| `src/world.js` | Orte, Platzierungen, Figuren und Dialoge |
-| `src/game.js` | Engine, Steuerung, Lernsystem, Oberfläche |
+| `src/world.js` | Orte, Platzierungen und Figuren |
+| `src/engine.js` | 3D-Engine: Szene, Bewegung, Kamera |
+| `src/ui.js` | Story-Ablauf, Lernsystem, Oberfläche |
 | `src/template.html` | HTML und CSS |
 
 Nach Änderungen in `src/`:
