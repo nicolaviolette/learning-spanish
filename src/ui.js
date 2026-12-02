@@ -1,5 +1,5 @@
 // ===== Story-Modus: Ziele, Freischalten, Lernen =====
-if(S.story)migrateStory(S.story);
+if(S.story){migrateStory(S.story);const n=STORY.length,st=S.story;st.ch=Math.max(0,Math.min(n-1,st.ch|0));st.step=Math.max(0,st.step|0);st.max=Math.max(st.ch,Math.min(n-1,st.max|0))}
 const CH=()=>STORY[Math.min(S.story.ch,STORY.length-1)];
 const STEP=()=>{if(!S.story||S.story.fin)return null;return CH().steps[S.story.step]||null};
 let AV=new Set(),targets=[];
@@ -93,7 +93,7 @@ function startChapter(jump){const c=CH();S.story.max=Math.max(S.story.max||0,S.s
  if(p)fadeTo(()=>{teleport(p[0],p[1],p[2]);go()});else go()}
 // Startpunkte für jede Episode (Checkpoints)
 const CP={colegio:[33.5,-12,PI/2],bar:[-33.5,-6,-PI/2],feria:[50,20,PI/2],playa:[614,30.6,PI],puerto:[628,-4,PI/2],faro:[562,-4,-PI/2],tren:[0,523.6,PI],montana:[900,34,PI],cima:[900,-32,PI],plaza:[-18.4,17,PI/2],mercado:[-6,-9,PI],cafe:[12,-8,PI],panaderia:[-14,-4,-PI/2],parque:[-26,-22,PI*0.75],biblioteca:[15.5,17,PI/2],bus:[10,25,PI*0.5],campo:[314,30.6,PI],granja:[290,8,-PI/2],estacion:[300,-34,PI],desierto:[-286,30.6,PI],pozo:[-286,-14,PI],observatorio:[-322,-24,PI],b612:[0,-396.6,PI],rosa:[0,-396.6,PI],rey:[60,-396.6,PI],vanidoso:[120,-396.6,PI],negocios:[240,-396.6,PI],farolero:[300,-396.8,PI],geografo:[360,-396.6,PI]};
-function playFrom(i){S.story=Object.assign(S.story||{},{max:REACH(),ch:i,step:0,fin:false});save();closeModal();if(!S.started){S.started=true;$('#start').classList.add('hide');document.body.classList.add('playing');try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}pickVoice()}startChapter(true);updateStats()}
+function playFrom(i){if(!(i>=0&&i<STORY.length))return;S.story=Object.assign(S.story||{},{max:REACH(),ch:i,step:0,fin:false});save();closeModal();if(!S.started){S.started=true;$('#start').classList.add('hide');document.body.classList.add('playing');try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}pickVoice()}startChapter(true);updateStats()}
 function openCheckpoints(){const mx=REACH(),cur=S.story?S.story.ch:-1;
  showModal(`<h2>Episode wählen</h2><p class="sub">Jede Episode ist ein Checkpoint. Du kannst jede erreichte Episode von vorn spielen – deine gelernten Wörter und Zeichnungen bleiben erhalten.</p><div class="eps">${STORY.map((c,i)=>i>mx?'':`<button class="ep cp ${i===cur?'now':''}" data-cp="${i}"><span class="epn">${esc(c.num)}</span><span class="ept"><b>${esc(c.t)}</b><small>${esc(c.de)}${i===cur&&S.story&&!S.story.fin&&S.story.step>0?' · du bist gerade hier (Ziel '+(S.story.step+1)+' von '+c.steps.length+')':''}</small></span><span class="go-s">Von hier</span></button>`).join('')}</div>`,'cp');
  $('#modal').querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>playFrom(+b.dataset.cp))}
