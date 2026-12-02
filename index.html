@@ -2839,7 +2839,8 @@ function updateHUD(){}
 // ---------- Sprache & Klang ----------
 let esVoice=null,voiceBad=false;function pickVoice(){try{const v=speechSynthesis.getVoices();const es=v.filter(x=>/^es/i.test(x.lang));
  // lokale Stimmen zuerst: Online-Stimmen (z. B. "Google español") verstummen in Chrome manchmal ohne Fehlermeldung
- esVoice=es.find(x=>/^es[-_]ES/i.test(x.lang)&&x.localService)||es.find(x=>x.localService)||es.find(x=>/^es[-_]ES/i.test(x.lang))||es[0]||null}catch(e){}}
+ const fun=/Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Bubbles|Bells|Albert|Zarvox|Whisper/i;const nice=es.filter(x=>!fun.test(x.name));
+ esVoice=nice.find(x=>/M[oó]nica|Jorge|Marisol|Luc[ií]a|Helena|Laura|[ÁA]lvaro|Elvira/i.test(x.name)&&/^es[-_]ES/i.test(x.lang))||nice.find(x=>/^es[-_]ES/i.test(x.lang)&&x.localService)||es.find(x=>/^es[-_]ES/i.test(x.lang)&&x.localService)||es.find(x=>x.localService)||es.find(x=>/^es[-_]ES/i.test(x.lang))||es[0]||null}catch(e){}}
 try{speechSynthesis.onvoiceschanged=pickVoice;pickVoice()}catch(e){}
 let spkU=null,spkT=0;
 function speak(text,vol){try{const ss=speechSynthesis;const s=String(text).replace(/<[^>]+>/g,'');if(!s.trim())return;clearTimeout(spkT);
