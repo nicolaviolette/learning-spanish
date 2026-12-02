@@ -162,8 +162,8 @@ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 // ---------- Kamera ----------
 let camSnap=true,camDist=null;const camT=new THREE.Vector3();
 function updateCamera(dt,t){const env=curReg.env;let d=camDist||(env==='in'?9.5:env==='bus'?5.6:env==='space'?11:12.5),pitch=env==='bus'?1.05:env==='in'?0.78:0.62;
- if(!S.started){S.yaw+=dt*0.15;d=6.2;pitch=0.32}
  if(env==='in'||env==='bus')S.yaw=Math.max(-0.55,Math.min(0.55,S.yaw));
+ if(!S.started){if(env==='in'){S.yaw=Math.sin(t*0.25)*0.35;d=7.5;pitch=0.62}else{S.yaw+=dt*0.15;d=6.2;pitch=0.32}}
  const p=player.position;camT.set(p.x,p.y+(S.started?1.1:0.9),p.z);const cx=camT.x+Math.sin(S.yaw)*d*Math.cos(pitch),cy=camT.y+d*Math.sin(pitch),cz=camT.z+Math.cos(S.yaw)*d*Math.cos(pitch);
  if(camSnap){camera.position.set(cx,cy,cz);camSnap=false}else camera.position.lerp(new THREE.Vector3(cx,cy,cz),Math.min(1,dt*6));camera.lookAt(camT)}
 // ---------- NPCs ----------
