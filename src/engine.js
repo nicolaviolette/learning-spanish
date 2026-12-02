@@ -90,7 +90,7 @@ function init(){
  sun=new THREE.DirectionalLight(0xfff6e0,0.62);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);const sc=sun.shadow.camera;sc.left=-26;sc.right=26;sc.top=26;sc.bottom=-26;sc.near=1;sc.far=140;sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.04;scene.add(sun);scene.add(sun.target);
  const sg=new THREE.BufferGeometry();const sp=[];for(let i=0;i<1400;i++){const v=new THREE.Vector3().randomDirection?new THREE.Vector3().randomDirection():new THREE.Vector3(Math.random()-0.5,Math.random()-0.5,Math.random()-0.5).normalize();if(v.y<-0.1)v.y=-v.y;v.multiplyScalar(300);sp.push(v.x,v.y,v.z)}
  sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:2,sizeAttenuation:false,transparent:true,opacity:0,fog:false}));scene.add(stars);
- buildWorld();buildWorld2();buildExtras();
+ buildWorld();buildWorld2();buildWorld3();buildExtras();
  player=chibi(lookOf());scene.add(player);pRig=player.userData.rig;
  const p=S.pos&&S.pos.length===3&&S.story?S.pos:STORY[0].start;teleport(p[0],p[1],p[2],true);
  clock3=new THREE.Clock();bindUI();loop();

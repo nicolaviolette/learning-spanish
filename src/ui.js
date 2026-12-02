@@ -12,7 +12,7 @@ function regionUnlocked(id){if(!S.story)return false;if(S.story.fin)return true;
 function npcInStory(id){if(S.story.fin)return true;for(let i=0;i<=REACH()&&i<STORY.length;i++)if(STORY[i].steps.some(s=>s.talk===id))return true;return false}
 function eligible(ob){if(targets.includes(ob))return true;if(ob.kind==='npc')return npcInStory(ob.npc)||(ob.npc==='pio'&&regionUnlocked('farmacia'));if(ob.kind==='door')return true;return ob.words.some(k=>AV.has(k))}
 function refreshTargets(){const s=STEP();const list=REGOBJ[curReg.id]||[];targets=[];if(!s)return;
- if(s.f)targets=list.filter(o=>o.words.includes(s.f));else if(s.talk)targets=list.filter(o=>o.npc===s.talk);
+ if(s.f){targets=list.filter(o=>o.kind!=='npc'&&o.words.includes(s.f));if(!targets.length)targets=list.filter(o=>o.words.includes(s.f))}else if(s.talk)targets=list.filter(o=>o.npc===s.talk);
  else if(s.at)targets=s.at[0]==='#'?list.filter(o=>o.o.tag===s.at.slice(1)):list.filter(o=>o.words.includes(s.at));
  if(!targets.length&&(s.go||s.f||s.talk)){if(curReg.id==='bus'&&s.go)targets=list.filter(o=>o.o.tag==='bell');else if(curReg.id==='tren'&&s.go)targets=list.filter(o=>o.o.tag==='door-tren');else if(curReg.env==='in'||curReg.id==='feria')targets=list.filter(o=>o.kind==='door')}}
 function storyRegion(){if(!S.story)return;const s=STEP();if(s&&s.go===curReg.id){completeStep();return}refreshTargets()}
@@ -126,13 +126,14 @@ function chapterDone(){const c=CH();c.words.forEach(k=>seen(k,true));updateStats
   <div class="diary-snip"><div class="dl">Mi diario</div><p>${diaryHTML(c)}</p><small>${esc(c.diary[1])}</small></div>
   <div class="row"><button class="ghost" id="ov-rev">5 Wörter üben</button><button class="go" id="ov-next">${S.story.ch>=STORY.length-1?'Zum Ende':'Weiter'}</button></div></div>`,'done');
  $('#ov-next').onclick=()=>{closeOv();nextChapter()};$('#ov-rev').onclick=()=>{closeOv();startQuiz(shuffle(c.words.slice()).slice(0,5),'Repaso · '+c.t,{after:nextChapter})}}
-function nextChapter(){S.story.ch++;S.story.step=0;if(S.story.ch>=STORY.length){S.story.fin=true;S.story.ch=STORY.length-1;S.story.step=CH().steps.length;save();computeAvail();refreshTargets();renderObjective();showEnding();return}save();startChapter()}
-function showEnding(){const n=Object.keys(S.w).filter(k=>DICT[k]).length;
+function nextChapter(){const wasEp=CH().id==='epilogo';S.story.ch++;S.story.step=0;if(wasEp&&S.story.ch<STORY.length){save();showEnding(true);return}if(S.story.ch>=STORY.length){S.story.fin=true;S.story.ch=STORY.length-1;S.story.step=CH().steps.length;save();computeAvail();refreshTargets();renderObjective();showEnding();return}save();startChapter()}
+function showEnding(s1){const n=Object.keys(S.w).filter(k=>DICT[k]).length;
+ if(!s1){showOv(`<div class="tc done"><div class="tc-num">Fin de la temporada 2</div><h2>Mi barrio</h2><div class="tc-de">Ende der zweiten Staffel</div><p>Du kennst jetzt <b>${n}</b> Wörter, davon <b>${Object.keys(S.w).filter(k=>DICT[k]&&DICT[k].lvl).length}</b> aus B1/B2. Schau im Cuaderno unter „Niveau“, wo du stehst.</p><p class="tc-big">¡Lo has conseguido!</p><div class="row"><button class="ghost" id="ov-lv">Niveau ansehen</button><button class="go" id="ov-go">Weiter erkunden</button></div></div>`,'end');$('#ov-go').onclick=closeOv;$('#ov-lv').onclick=()=>{closeOv();openBook('nivel')};return}
  showOv(`<div class="tc done"><div class="tc-num">Fin</div><h2>Has encontrado los siete dibujos</h2><div class="tc-de">Du hast alle sieben Zeichnungen gefunden</div>
   <div class="draws">${[1,2,3,4,5,6,7].map(i=>`<canvas width="150" height="110" data-draw="${i}"></canvas>`).join('')}</div>
   <p>Du kennst jetzt <b>${n}</b> Wörter. Ab jetzt ist alles frei: In jedem Ort gibt es noch mehr Dinge zu entdecken – in deinem eigenen Tempo.</p>
-  <p class="tc-big">Ya puedes leer «El principito».</p><div class="row"><button class="go" id="ov-go">Weiter erkunden</button></div></div>`,'end');
- drawAll();$('#ov-go').onclick=closeOv}
+  <p class="tc-big">Ya puedes leer «El principito».</p><p>Und jetzt: <b>Staffel 2</b> – ein neues Leben in der Großstadt, mit über 230 Alltagswörtern auf B1/B2-Niveau.</p><div class="row"><button class="go" id="ov-go">Temporada 2 empezar</button></div></div>`,'end');
+ drawAll();$('#ov-go').onclick=()=>{closeOv();startChapter()}}
 function diaryHTML(c){let t=esc(c.diary[0]);const ws=c.words.slice().sort((a,b)=>b.length-a.length);
  for(const k of ws){const {w}=nounSplit(k);const word=w.replace(/\.\.\.$/,'');if(word.length<3)continue;const re=new RegExp('(^|[^\\wáéíóúñü])('+word.replace(/[.*+?^${}()|[\]\\¿?¡]/g,'\\$&')+')(?![\\wáéíóúñü])','i');t=t.replace(re,(m,a,b)=>`${a}<button class="kw" data-k="${esc(k)}">${b}</button>`)}return t}
 function renderObjective(flash){const el=$('#obj');if(!S.story||!S.started){el.style.display='none';return}el.style.display='flex';
@@ -155,7 +156,7 @@ function openBusMenu(){const opts=Object.keys(STOPS).filter(k=>k!==busFrom&&canG
  $('#modal').querySelectorAll('.dest button').forEach(b=>b.onclick=()=>{const k=b.dataset.go;closeModal();if(k==='stay'){busPending=true;return}rideTo(k)})}
 function rideTo(k){busPending=false;const st=STOPS[k];toast('Próxima parada: '+esc(st.es),st.de);if(S.sound)speak('Próxima parada: '+st.es);
  setTimeout(()=>fadeTo(()=>{busRide=false;teleport(st.x,st.z,0)}),3200)}
-const TSTOPS={campo:{x:296,z:-46,r:0,es:'El campo',de:'Bahnhof auf dem Land'},montana:{x:900,z:35.5,r:PI,es:'Sierra Nevada',de:'Das Gebirge'},desierto:{x:-258,z:38,r:PI,es:'Tabernas',de:'Die Wüste'}};
+const TSTOPS={ciudad:{x:1200,z:35.5,r:PI,es:'La ciudad',de:'Hauptbahnhof der Stadt'},campo:{x:296,z:-46,r:0,es:'El campo',de:'Bahnhof auf dem Land'},montana:{x:900,z:35.5,r:PI,es:'Sierra Nevada',de:'Das Gebirge'},desierto:{x:-258,z:38,r:PI,es:'Tabernas',de:'Die Wüste'}};
 let trainFrom='campo';
 function boardTrain(from,delay){if(trainBoarding)return;trainBoarding=true;trainFrom=TSTOPS[from]?from:'campo';setTimeout(()=>{toast('Subes al tren…','Du steigst in den Zug.');fadeTo(()=>{trainBoarding=false;teleport(0,523.6,PI)})},delay||0)}
 function openTrain(){const opts=Object.keys(TSTOPS).filter(k=>k!==trainFrom&&canGo(k));
@@ -244,12 +245,21 @@ let dlg=null;
 function startDialog(n){const s=STEP();let lines,isStep=false;if(s&&s.talk===n.npc){lines=s.lines;isStep=true}else lines=[IDLE[n.npc]||['¡Hola!','Hallo!']];
  dlg={npc:n,i:0,lines:lines.map(l=>({p:parseLine(l[0]),de:l[1]})),de:false,step:isStep};closeCard();$('#dialog').classList.add('show');renderLine()}
 function renderLine(){const n=dlg.npc,l=dlg.lines[dlg.i];let fresh=false;l.p.forEach(s=>{if(s.k&&AV.has(s.k)&&seen(s.k,true))fresh=true});if(fresh)chime();
- $('#dlg-name').textContent=n.name;$('#dlg-text').innerHTML=l.p.map(s=>s.k&&DICT[s.k]&&AV.has(s.k)?`<button class="kw ${DICT[s.k].t}" data-k="${esc(s.k)}">${esc(s.t)}</button>`:esc(s.t)).join('');
+ $('#dlg-name').textContent=l.n||n.name;$('#dlg-text').innerHTML=l.p.map(s=>s.k&&DICT[s.k]&&AV.has(s.k)?`<button class="kw ${DICT[s.k].t}" data-k="${esc(s.k)}">${esc(s.t)}</button>`:esc(s.t)).join('');
  $('#dlg-de').textContent=l.de;$('#dlg-de').style.display=dlg.de?'block':'none';const last=dlg.i>=dlg.lines.length-1;
  $('#dlg-next').textContent=last?'Fertig':'Weiter';$('#dlg-prog').textContent=dlg.lines.length>1?(dlg.i+1)+' / '+dlg.lines.length:'';
  if(S.sound)speak(l.p.map(s=>s.t).join(''))}
 function nextLine(){if(!dlg)return;if(dlg.i<dlg.lines.length-1){dlg.i++;renderLine()}else endDialog()}
-function endDialog(){if(!dlg)return;const d=dlg;dlg=null;$('#dialog').classList.remove('show');try{speechSynthesis.cancel()}catch(e){}if(d.step&&STEP()&&STEP().talk===d.npc.npc)completeStep()}
+function endDialog(){if(!dlg)return;const d=dlg;dlg=null;$('#dialog').classList.remove('show');try{speechSynthesis.cancel()}catch(e){}
+ if(d.after){d.after();return}
+ if(d.step&&STEP()&&STEP().talk===d.npc.npc){const s=STEP();if(s.ask)openAsk(s,d.npc);else completeStep()}}
+// Meinungsfrage: Antwort wählen – so kommen auch abstrakte Wörter in Ruhe dran
+function openAsk(s,npc){const a=s.ask;const kws=t=>parseLine(t).map(p=>p.k&&DICT[p.k]&&AV.has(p.k)?`<b class="kw ${DICT[p.k].t}">${esc(p.t)}</b>`:esc(p.t)).join('');
+ showModal(`<h2>${esc(npc.name)}</h2><p class="ask-q">${kws(a.q[0])}</p><p class="sub">${esc(a.q[1])}</p><div class="dest ask">${a.opts.map((o,i)=>`<button data-go="ans${i}"><b>${kws(o[0])}</b><span>${esc(o[1])}</span></button>`).join('')}</div><p class="sub">Jede Antwort passt – wähle, was du sagen würdest.</p>`,'ask');
+ if(S.sound)speak(parseLine(a.q[0]).map(p=>p.t).join(''));
+ $('#modal').querySelectorAll('.dest button').forEach(b=>b.onclick=()=>{const o=a.opts[+b.dataset.go.slice(3)];closeModal();
+  let fresh=false;a.opts.forEach(x=>parseLine(x[0]).forEach(p=>{if(p.k&&AV.has(p.k)&&seen(p.k,true))fresh=true}));if(fresh)chime();updateStats();
+  dlg={npc,i:0,lines:[{p:parseLine(o[0]),de:o[1],n:'Tú'},{p:parseLine(a.re[0]),de:a.re[1]}],de:false,step:false,after:()=>completeStep()};$('#dialog').classList.add('show');renderLine()})}
 // ---------- Modal ----------
 let modalOpen=null;
 function showModal(html,kind){const m=$('#modal');m.querySelector('.box').innerHTML=`<button class="x" aria-label="Schließen">×</button>`+html;m.classList.add('show');modalOpen=kind||'1';m.querySelector('.x').onclick=closeModal}
@@ -285,11 +295,18 @@ function startReview(){const due=dueList();if(!due.length){showModal(`<h2>Alles 
 // ---------- Cuaderno ----------
 let bookTab='historia',bookSearch='';
 function openBook(tab){bookTab=tab||bookTab;closeCard();showModal('<div id="bk"></div>','book');renderBook()}
-function renderBook(){const tabs=[['historia','Historia'],['diario','Diario'],['palabras','Palabras'],['pp','El principito'],['help','Hilfe']];const cur=S.story?S.story.ch:0;const fin=S.story&&S.story.fin;
+function renderBook(){const tabs=[['historia','Historia'],['nivel','Niveau'],['diario','Diario'],['palabras','Palabras'],['pp','El principito'],['help','Hilfe']];const cur=S.story?S.story.ch:0;const fin=S.story&&S.story.fin;
  let h=`<h2>Mi cuaderno</h2><div class="btabs">${tabs.map(([k,l])=>`<button class="${k===bookTab?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div><div class="bbody">`;
  if(bookTab==='historia'){h+=`<p class="sub">Die Geschichte der sieben Zeichnungen – Episode für Episode.</p><div class="row left"><button class="mini" id="bk-cp">Episode wählen</button><button class="mini" id="bk-save">Spielstand mitnehmen / laden</button></div><div class="eps">`;
   STORY.forEach((c,i)=>{const done=fin||i<cur,now_=!fin&&i===cur,vis=i<=cur+1||fin;
    h+=`<div class="ep ${done?'done':now_?'now':'lock'}"><span class="epn">${esc(c.num)}</span><div class="ept"><b>${vis?esc(c.t):'· · ·'}</b><small>${vis?esc(c.de):'noch verborgen'}</small></div>${done?`<button class="mini" data-epq="${i}">5 Wörter</button>`:now_?'<em class="stamp blue">jetzt</em>':''}</div>`});h+='</div>'}
+ if(bookTab==='nivel'){const G={base:[],B1:[],B2:[]};DICT_ORDER.forEach(k=>G[DICT[k].lvl||'base'].push(k));
+  const row=(lab,ks,sub)=>{const s=ks.filter(k=>S.w[k]).length,l=ks.filter(learned).length;return `<div class="lv"><div class="lvh"><b>${lab}</b><span>${s} gesehen · ${l} gelernt · ${ks.length} im Spiel</span></div><div class="bar"><i class="s1" style="width:${s/ks.length*100}%"></i><i class="s2" style="width:${l/ks.length*100}%"></i></div><small>${sub}</small></div>`};
+  const lb=G.B1.concat(G.B2).filter(k=>S.w[k]).length,lB=G.B1.concat(G.B2).filter(learned).length,la=G.base.filter(learned).length;const est=Math.round((1500+la*0.4+lB)/10)*10;
+  h+=`<p class="sub">Dein Wortschatz-Meter. Gelb = gesehen, grün = gelernt (mindestens zweimal richtig wiederholt). Gelernte Wörter zählen fürs Niveau.</p>
+  ${row('Grundwortschatz &amp; El principito',G.base,'Staffel 1: Alltag (A1–A2) und die Wörter aus dem Buch')}${row('B1',G.B1,'Staffel 2: Wohnen, Arbeit, Behörden, Einkaufen, Gesundheit')}${row('B2',G.B2,'Staffel 2: abstrakte Wörter, Verbindungswörter, feste Wendungen')}
+  <div class="est"><div class="lvh"><b>Geschätzter Wortschatz</b><span>Ziel B2: ca. 4.000–4.500</span></div><div class="big">≈ ${est.toLocaleString('de-DE')}</div><div class="bar"><i class="s2" style="width:${Math.min(100,est/4500*100)}%"></i></div>
+  <small>Grob geschätzt: Ich nehme an, dass du mit A2 schon etwa 1.500 Wörter kennst. Dazu kommen deine hier gelernten B1/B2-Wörter (${lB}) und ein Teil der Grundwörter, die für dich neu waren. Bis B2 fehlen dir noch etwa ${Math.max(0,4000-est).toLocaleString('de-DE')} Wörter.</small></div>`}
  if(bookTab==='diario'){h+=`<div class="draws">${[1,2,3,4,5,6,7].map(i=>`<figure><canvas width="150" height="110" data-draw="${i}"></canvas><figcaption>${(S.draws||[]).includes(i)?esc(DRAWINGS[i].es):'?'}</figcaption></figure>`).join('')}</div>`;
   const done=STORY.filter((c,i)=>fin||i<cur);if(!done.length)h+=`<p class="sub">Dein Tagebuch füllt sich am Ende jeder Episode.</p>`;
   done.forEach((c,i)=>{h+=`<div class="page"><div class="dl">${esc(c.num)} · ${esc(c.t)}</div><p class="hand">${diaryHTML(c)}</p><details><summary>Deutsch</summary><p>${esc(c.diary[1])}</p></details></div>`})}
@@ -321,10 +338,10 @@ function renderStart(){const L=lookOf();const sw=(k,lab)=>`<div class="sw"><span
  $('#start').querySelectorAll('[data-ear]').forEach(b=>b.onclick=()=>{const L=lookOf();L.ears=b.dataset.ear;L.tail=b.dataset.ear==='fox'?'fox':b.dataset.ear==='cat'?'cat':null;S.look=L;rebuildPlayer();renderStart();save()});
  $('#scarf').onchange=e=>{const L=lookOf();L.scarf=e.target.checked?0xffd23f:null;S.look=L;rebuildPlayer();save()}}
 const isTouch=matchMedia('(pointer: coarse)').matches;
-function beginPlay(){if(S.story&&S.story.max==null)S.story.max=S.story.ch;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}pickVoice();S.started=true;$('#start').classList.add('hide');document.body.classList.add('playing');camSnap=true;
+function beginPlay(){if(S.story&&S.story.max==null)S.story.max=S.story.ch;if(S.story&&S.story.needStart){delete S.story.needStart;save();try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}pickVoice();S.started=true;$('#start').classList.add('hide');document.body.classList.add('playing');camSnap=true;startChapter();updateStats();return}try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}pickVoice();S.started=true;$('#start').classList.add('hide');document.body.classList.add('playing');camSnap=true;
  if(!S.story){S.story={ch:0,step:0};S.draws=[];save();startChapter()}else{computeAvail();refreshTargets();renderObjective();if(CH().time!=null&&!S.story.fin)S.time=CH().time*60;toast('Ziel: '+esc(STEP()?STEP().es:'Explora'),STEP()?STEP().de:'')}updateStats()}
 function bindUI(){if(S.story)computeAvail();renderStart();updateStats();
- $('#pts').innerHTML=`<li>${STORY.length} Episoden</li><li>~10 Wörter pro Episode</li><li>7 Zeichnungen</li><li>echte Orte als Vorbild</li>`;
+ $('#pts').innerHTML=`<li>2 Staffeln · ${STORY.length} Episoden</li><li>~10 Wörter pro Episode</li><li>Staffel 2: B1/B2-Alltag</li><li>echte Orte als Vorbild</li>`;
  $('#go').onclick=beginPlay;$('#b-cp').onclick=openCheckpoints;$('#b-save').onclick=openSaveModal;$('#newgame').onclick=()=>{if($('#newgame').dataset.sure){S.story=null;S.w={};S.draws=[];S.pos=null;save();const p=STORY[0].start;teleport(p[0],p[1],p[2]);beginPlay()}else{$('#newgame').dataset.sure=1;$('#newgame').textContent='Sicher? Fortschritt wird gelöscht – nochmal tippen'}};
  addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys[e.code]=true;if(!S.started)return;
   if(e.code==='Escape'){if(modalOpen)closeModal();else if(dlg)endDialog();else closeCard();return}
@@ -360,6 +377,7 @@ function validate(){const miss=[];const kOK=k=>DICT[k];
   if(s.talk&&!NPCS.some(n=>n.npc===s.talk))miss.push(c.id+' npc '+s.talk);
   if(s.lines)s.lines.forEach(l=>parseLine(l[0]).forEach(p=>{if(p.k&&!kOK(p.k))miss.push(c.id+' line '+p.k)}));
   if(s.go&&!REGIONS.some(r=>r.id===s.go))miss.push(c.id+' go '+s.go);
+  if(s.ask)[s.ask.q].concat(s.ask.opts,[s.ask.re]).forEach(l=>parseLine(l[0]).forEach(p=>{if(p.k&&!kOK(p.k))miss.push(c.id+' ask '+p.k)}));
   if(s.at){if(s.at[0]==='#'?!OBJS.some(o=>o.o.tag===s.at.slice(1)):!OBJS.some(o=>o.words.includes(s.at)))miss.push(c.id+' at '+s.at)}})});
  const core=new Set();STORY.forEach(c=>c.words.forEach(k=>core.add(k)));
  return {missing:miss,core:core.size,chapters:STORY.length,objs:OBJS.length}}

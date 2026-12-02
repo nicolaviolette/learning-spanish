@@ -487,7 +487,8 @@ const STORY=[
     ['Ahora entiendes el [misterio]. Al [amanecer] volveré a volar.','Jetzt verstehst du das Geheimnis. Bei Tagesanbruch fliege ich wieder los.'],
     ['Y tú… ya puedes leer «El [principito=el principito]» en español.','Und du … kannst jetzt „Der kleine Prinz" auf Spanisch lesen.']]}],
   diary:['He vuelto al desierto. Esta noche las estrellas suenan como un cascabel, como una risa. Una de ellas ríe para mí. El último regalo de la abuela era el séptimo dibujo. Ahora entiendo el misterio… y ya puedo leer «El principito».','Ich bin in die Wüste zurückgekehrt. Heute Nacht klingen die Sterne wie ein Glöckchen, wie ein Lachen. Einer von ihnen lacht für mich. Omas letztes Geschenk war die siebte Zeichnung. Jetzt verstehe ich das Geheimnis … und ich kann „Der kleine Prinz" lesen.']},
-];
+].concat(STORY2);
+// Kurze Sätze
 // Kurze Sätze, wenn eine Figur gerade nichts mit der Geschichte zu tun hat
 const IDLE={gomez:['¡Buenos días! Toby y yo paseamos por la plaza.','Guten Morgen! Toby und ich gehen über den Platz.'],rosa:['¡Fruta fresca del día!','Frisches Obst vom Tag!'],tomas:['¿Un café? Hoy hace un día precioso.','Einen Kaffee? Heute ist ein herrlicher Tag.'],
  bruno:['¡El pan está recién hecho!','Das Brot ist frisch gebacken!'],flora:['Las rosas están preciosas hoy.','Die Rosen sind heute wunderschön.'],olga:['Chss… aquí se lee en silencio.','Psst … hier wird leise gelesen.'],pio:['Buenas. Hoy la farmacia está tranquila.','Guten Tag. Heute ist es ruhig in der Apotheke.'],
@@ -498,11 +499,14 @@ const IDLE={gomez:['¡Buenos días! Toby y yo paseamos por la plaza.','Guten Mor
  pablo:['Hoy la bandera está verde.','Heute ist die Flagge grün.'],ramon:['El mar da y el mar quita.','Das Meer gibt, und das Meer nimmt.'],faustino:['La luz del faro nunca duerme.','Das Licht des Leuchtturms schläft nie.'],
  ernesto:['Próxima estación… ¡ya lo verá!','Nächster Halt … Sie werden schon sehen!'],nuria:['El sendero empieza aquí. ¡Buen camino!','Der Wanderweg beginnt hier. Gute Wanderung!'],andres:['Aquí arriba se respira mejor.','Hier oben atmet man besser.']};
 // Episoden automatisch nummerieren
-{let n=1;STORY.forEach(c=>{if(c.id!=='prologo'&&c.id!=='epilogo')c.num='Episodio '+(n++)})}
+{let n=1,m=1;STORY.forEach(c=>{if(c.season===2)c.num='Temporada 2 · Episodio '+(m++);else if(c.id!=='prologo'&&c.id!=='epilogo')c.num='Episodio '+(n++)})}
+Object.assign(IDLE,IDLE2);
 const IX=id=>STORY.findIndex(c=>c.id===id);
 // Wann welche Region / Tür offen ist (Index der Episode, in der man zum ersten Mal hinkommt)
-const UNLOCK={pueblo:IX('plaza'),panaderia:IX('panaderia'),farmacia:IX('panaderia')+1,biblioteca:IX('biblioteca'),colegio:IX('colegio'),bar:IX('bar'),feria:IX('feria'),costa:IX('bus'),campo:IX('campo'),tren:IX('estacion'),montana:IX('tren'),desierto:IX('cima'),b612:IX('observatorio'),rey:IX('rosa'),vanidoso:IX('rey'),bebedor:IX('vanidoso'),negocios:IX('vanidoso'),farolero:IX('negocios'),geografo:IX('farolero')};
+const UNLOCK={pueblo:IX('plaza'),panaderia:IX('panaderia'),farmacia:IX('panaderia')+1,biblioteca:IX('biblioteca'),colegio:IX('colegio'),bar:IX('bar'),feria:IX('feria'),costa:IX('bus'),campo:IX('campo'),tren:IX('estacion'),montana:IX('tren'),desierto:IX('cima'),b612:IX('observatorio'),rey:IX('rosa'),vanidoso:IX('rey'),bebedor:IX('vanidoso'),negocios:IX('vanidoso'),farolero:IX('negocios'),geografo:IX('farolero'),
+ ciudad:IX('s2llegada'),piso:IX('s2piso'),super:IX('s2super'),ayto:IX('s2ayto'),banco:IX('s2banco'),libreria:IX('s2entrevista'),metro:IX('s2metro'),salud:IX('s2salud'),ropa:IX('s2ropa'),gym:IX('s2gym'),radio:IX('s2radio'),comisaria:IX('s2comisaria'),civico:IX('s2reunion')};
 // Alte Spielstände (vor der Erweiterung) auf die neuen Episoden umrechnen
 const OLD_IDS=['prologo','plaza','mercado','cafe','panaderia','parque','biblioteca','bus','campo','granja','zorro','estacion','desierto','pozo','observatorio','b612','rosa','rey','vanidoso','negocios','farolero','geografo','epilogo'];
-function migrateStory(st){if(!st||st.v===3)return st;const id=OLD_IDS[Math.min(st.ch||0,OLD_IDS.length-1)];const mid=OLD_IDS[Math.min(st.max==null?st.ch||0:st.max,OLD_IDS.length-1)];
- st.ch=IX(id);st.max=IX(mid);if(id==='campo'&&st.step>0)st.step++;st.v=3;return st}
+function migrateStory(st){if(!st)return st;if(st.v!==3&&st.v!==4){const id=OLD_IDS[Math.min(st.ch||0,OLD_IDS.length-1)];const mid=OLD_IDS[Math.min(st.max==null?st.ch||0:st.max,OLD_IDS.length-1)];
+ st.ch=IX(id);st.max=IX(mid);if(id==='campo'&&st.step>0)st.step++;st.v=3}
+ if(st.v===3){if(st.fin){st.fin=false;st.ch=IX('s2llegada');st.step=0;st.max=st.ch;st.needStart=true}st.v=4}return st}

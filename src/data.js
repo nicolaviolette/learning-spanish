@@ -691,12 +691,268 @@ menos cuarto|Viertel vor|f||Son las nueve menos cuarto.|Es ist Viertel vor neun.
 la mañana|der Morgen, Vormittag|n||Por la mañana desayuno.|Morgens frühstücke ich.
 la tarde|der Nachmittag, frühe Abend|n||Por la tarde paseo.|Nachmittags gehe ich spazieren.
 la madrugada|die frühen Morgenstunden|n||Son las tres de la madrugada.|Es ist drei Uhr früh.
+# ===== Staffel 2: La ciudad (B1/B2) =====
+# --- Ankunft ---
+el barrio|das (Stadt-)Viertel|n:B1||Vivo en un barrio tranquilo.|Ich wohne in einem ruhigen Viertel.
+la avenida|die Allee, breite Straße|n:B1||La avenida tiene muchos árboles.|Die Allee hat viele Bäume.
+el edificio|das Gebäude|n:B1||Mi piso está en un edificio antiguo.|Meine Wohnung ist in einem alten Gebäude.
+la acera|der Bürgersteig|n:B1||Camina por la acera, no por la calle.|Geh auf dem Bürgersteig, nicht auf der Straße.
+el tráfico|der Verkehr|n:-:B1||A las ocho hay mucho tráfico.|Um acht ist viel Verkehr.
+el atasco|der Stau|n:B1||Llego tarde por un atasco.|Ich komme wegen eines Staus zu spät.
+el cruce|die Kreuzung|n:B1||Gira a la derecha en el próximo cruce.|Bieg an der nächsten Kreuzung rechts ab.
+el peatón|der Fußgänger|n:pl=los peatones:B1||Esta calle es solo para peatones.|Diese Straße ist nur für Fußgänger.
+el plano|der Stadtplan|n:B1||Mira el plano para no perderte.|Schau auf den Stadtplan, damit du dich nicht verläufst.
+acostumbrarse|sich gewöhnen|v:B1||Poco a poco me acostumbro a la ciudad.|Nach und nach gewöhne ich mich an die Stadt.
+# --- Wohnung ---
+el piso|die Wohnung; das Stockwerk|n:B1||Busco un piso de dos habitaciones.|Ich suche eine Zweizimmerwohnung.
+la casera|die Vermieterin|n:B1||La casera vive en el primer piso.|Die Vermieterin wohnt im ersten Stock.
+el alquiler|die Miete|n:B1||El alquiler se paga a principio de mes.|Die Miete wird am Monatsanfang bezahlt.
+la fianza|die Kaution|n:B2||La fianza es de dos meses.|Die Kaution beträgt zwei Monatsmieten.
+el contrato|der Vertrag|n:B1||Lee bien el contrato antes de firmar.|Lies den Vertrag gut, bevor du unterschreibst.
+firmar|unterschreiben; signieren|v:B1||Firma aquí, por favor.|Unterschreib bitte hier.
+amueblado|möbliert|a:B1||El piso está amueblado.|Die Wohnung ist möbliert.
+luminoso|hell, lichtdurchflutet|a:B1||El salón es muy luminoso.|Das Wohnzimmer ist sehr hell.
+el ascensor|der Aufzug|n:pl=los ascensores:B1||El ascensor no funciona: sube por la escalera.|Der Aufzug geht nicht: Nimm die Treppe.
+la calefacción|die Heizung|n:-:B1||En invierno pongo la calefacción.|Im Winter mache ich die Heizung an.
+el compañero de piso|der Mitbewohner|n:pl=los compañeros de piso:B1||Mi compañero de piso cocina muy bien.|Mein Mitbewohner kocht sehr gut.
+# --- Umzug ---
+la mudanza|der Umzug|n:B1||La mudanza es el sábado.|Der Umzug ist am Samstag.
+la caja de cartón|der Karton|n:pl=las cajas de cartón:B1||Tengo veinte cajas de cartón.|Ich habe zwanzig Kartons.
+el mueble|das Möbelstück|n:B1||Necesito un mueble para los libros.|Ich brauche ein Möbelstück für die Bücher.
+montar|aufbauen, zusammenbauen|v:B1||Montamos la cama en una hora.|Wir haben das Bett in einer Stunde aufgebaut.
+las instrucciones|die (Bau-)Anleitung|n:pl=las instrucciones:B1||Sin instrucciones no sé montarlo.|Ohne Anleitung kann ich es nicht aufbauen.
+el destornillador|der Schraubenzieher|n:B2||Pásame el destornillador.|Gib mir den Schraubenzieher.
+colgar|aufhängen|v:B1||Cuelgo el cuadro en la pared.|Ich hänge das Bild an die Wand.
+el enchufe|die Steckdose|n:B1||No hay ningún enchufe cerca de la cama.|Neben dem Bett gibt es keine Steckdose.
+la bombilla|die Glühbirne|n:B1||Hay que cambiar la bombilla.|Die Glühbirne muss gewechselt werden.
+instalarse|sich einrichten, einziehen|v:B1||Ya me he instalado en mi piso nuevo.|Ich habe mich schon in meiner neuen Wohnung eingerichtet.
+# --- Supermarkt ---
+el supermercado|der Supermarkt|n:B1||El supermercado abre a las nueve.|Der Supermarkt öffnet um neun.
+el carro|der Einkaufswagen|n:B1||Coge un carro, que compramos mucho.|Nimm einen Einkaufswagen, wir kaufen viel.
+la sección|die Abteilung|n:pl=las secciones:B1||La leche está en la sección de lácteos.|Die Milch ist in der Milchabteilung.
+la oferta|das Angebot|n:B1||Hoy el aceite está de oferta.|Heute ist das Öl im Angebot.
+la marca|die Marke|n:B1||Esta marca es más barata.|Diese Marke ist billiger.
+la fecha de caducidad|das Haltbarkeitsdatum|n:pl=las fechas de caducidad:B2||Mira siempre la fecha de caducidad.|Schau immer aufs Haltbarkeitsdatum.
+congelado|tiefgekühlt|a:B1||Compro verdura congelada.|Ich kaufe Tiefkühlgemüse.
+el producto|das Produkt|n:B1||Es un producto de la región.|Das ist ein Produkt aus der Region.
+la cola|die (Warte-)Schlange|n:B1||Hay mucha cola en la caja.|An der Kasse ist eine lange Schlange.
+la cajera|die Kassiererin|n:B1||La cajera me da el tique.|Die Kassiererin gibt mir den Kassenbon.
+el tique|der Kassenbon|n:B1||Guarda el tique por si quieres devolverlo.|Heb den Bon auf, falls du es zurückgeben willst.
+# --- Rathaus ---
+la cita previa|der (Behörden-)Termin|n:pl=las citas previas:B2||Sin cita previa no te atienden.|Ohne Termin wirst du nicht bedient.
+el trámite|der Behördengang|n:B2||Es un trámite muy sencillo.|Das ist ein ganz einfacher Behördengang.
+el formulario|das Formular|n:B1||Rellena este formulario.|Füll dieses Formular aus.
+rellenar|ausfüllen|v:B1||Hay que rellenar todos los datos.|Man muss alle Angaben ausfüllen.
+el documento|das Dokument|n:B1||Trae un documento de identidad.|Bring einen Ausweis mit.
+el pasaporte|der Reisepass|n:B1||Mi pasaporte caduca este año.|Mein Pass läuft dieses Jahr ab.
+el funcionario|der Beamte|n:B1||El funcionario revisa mis papeles.|Der Beamte prüft meine Papiere.
+la firma|die Unterschrift|n:B1||Falta tu firma aquí abajo.|Hier unten fehlt deine Unterschrift.
+empadronarse|sich (beim Einwohneramt) anmelden|v:B2||Al llegar, tienes que empadronarte.|Nach der Ankunft musst du dich anmelden.
+el certificado|die Bescheinigung|n:B2||Aquí tiene su certificado.|Hier ist Ihre Bescheinigung.
+el plazo|die Frist|n:B2||El plazo termina el viernes.|Die Frist endet am Freitag.
+la burocracia|die Bürokratie|n:-:B2||¡Cuánta burocracia!|Wie viel Bürokratie!
+# --- Bank ---
+la cuenta bancaria|das Bankkonto|n:pl=las cuentas bancarias:B1||Quiero abrir una cuenta bancaria.|Ich möchte ein Bankkonto eröffnen.
+la tarjeta|die (Bank-)Karte|n:B1||¿Puedo pagar con tarjeta?|Kann ich mit Karte zahlen?
+el cajero automático|der Geldautomat|n:pl=los cajeros automáticos:B1||Saco dinero del cajero automático.|Ich hebe Geld am Automaten ab.
+sacar dinero|Geld abheben|f:B1||Tengo que sacar dinero.|Ich muss Geld abheben.
+ingresar|einzahlen|v:B2||Ingreso el sueldo en la cuenta.|Ich zahle das Gehalt aufs Konto ein.
+la transferencia|die Überweisung|n:B1||Te hago una transferencia.|Ich mache dir eine Überweisung.
+la comisión|die Gebühr|n:pl=las comisiones:B2||Este banco no cobra comisiones.|Diese Bank erhebt keine Gebühren.
+gastar|ausgeben|v:B1||Gasto demasiado en ropa.|Ich gebe zu viel für Kleidung aus.
+el sueldo|das Gehalt|n:B1||Cobro el sueldo a final de mes.|Ich bekomme mein Gehalt am Monatsende.
+la contraseña|das Passwort, die PIN|n:B1||No le digas a nadie tu contraseña.|Sag niemandem dein Passwort.
+el préstamo|der Kredit, das Darlehen|n:B2||Pidieron un préstamo para el piso.|Sie haben einen Kredit für die Wohnung aufgenommen.
+la empleada|die Angestellte|n:B1||La empleada del banco es muy amable.|Die Bankangestellte ist sehr freundlich.
+# --- Vorstellungsgespräch ---
+la librería|die Buchhandlung|n:B1||Trabajo en una librería pequeña.|Ich arbeite in einer kleinen Buchhandlung.
+la librera|die Buchhändlerin|n:B1||La librera conoce todos los libros.|Die Buchhändlerin kennt alle Bücher.
+la entrevista|das Vorstellungsgespräch; das Interview|n:B1||Mañana tengo una entrevista de trabajo.|Morgen habe ich ein Vorstellungsgespräch.
+el currículum|der Lebenslauf|n:pl=los currículums:B1||Envía tu currículum por correo.|Schick deinen Lebenslauf per Mail.
+la experiencia|die Erfahrung|n:B1||¿Tienes experiencia en ventas?|Hast du Erfahrung im Verkauf?
+el puesto de trabajo|die Arbeitsstelle|n:pl=los puestos de trabajo:B1||Hay un puesto de trabajo libre.|Es gibt eine freie Stelle.
+la jornada|der Arbeitstag|n:B2||Mi jornada empieza a las diez.|Mein Arbeitstag beginnt um zehn.
+a tiempo parcial|in Teilzeit|f:B2||Trabajo a tiempo parcial.|Ich arbeite in Teilzeit.
+contratar|einstellen, anstellen|v:B1||Te contratamos desde el lunes.|Wir stellen dich ab Montag ein.
+la jefa|die Chefin|n:B1||Mi jefa es muy justa.|Meine Chefin ist sehr gerecht.
+ponerse nervioso|nervös werden|f:B1||Antes de una entrevista me pongo nervioso.|Vor einem Vorstellungsgespräch werde ich nervös.
+el escaparate|das Schaufenster|n:B1||Me gusta mirar escaparates.|Ich schaue gern Schaufenster an.
+# --- Erster Arbeitstag ---
+el compañero de trabajo|der Kollege|n:pl=los compañeros de trabajo:B1||Mis compañeros de trabajo son simpáticos.|Meine Kollegen sind nett.
+la tarea|die Aufgabe|n:B1||Tu primera tarea es ordenar los libros.|Deine erste Aufgabe ist, die Bücher zu sortieren.
+encargarse de|sich kümmern um, zuständig sein für|v:B2||Yo me encargo de los pedidos.|Ich kümmere mich um die Bestellungen.
+el pedido|die Bestellung|n:B1||El pedido llega mañana.|Die Bestellung kommt morgen.
+el cliente|der Kunde|n:B1||El cliente siempre tiene razón… casi siempre.|Der Kunde hat immer recht … fast immer.
+atender|bedienen, sich kümmern um|v:B1||¿Te están atendiendo?|Wirst du schon bedient?
+recomendar|empfehlen|v:B1||¿Me recomiendas un libro?|Empfiehlst du mir ein Buch?
+la novedad|die Neuerscheinung, Neuheit|n:B1||Las novedades están en la mesa.|Die Neuerscheinungen liegen auf dem Tisch.
+el descanso|die Pause|n:B1||Tengo media hora de descanso.|Ich habe eine halbe Stunde Pause.
+equivocarse|sich irren, einen Fehler machen|v:B1||Perdona, me he equivocado.|Entschuldige, ich habe mich geirrt.
+darse cuenta de|merken, bemerken|v:B2||No me di cuenta de la hora.|Ich habe die Uhrzeit nicht bemerkt.
+# --- Metro ---
+el metro|die U-Bahn|n:B1||Voy al trabajo en metro.|Ich fahre mit der U-Bahn zur Arbeit.
+la línea|die Linie|n:B1||Coge la línea tres.|Nimm die Linie drei.
+la dirección|die Richtung; die Adresse|n:pl=las direcciones:B1||Ve en dirección centro.|Fahr Richtung Zentrum.
+el transbordo|das Umsteigen|n:B2||En la próxima estación hago transbordo.|An der nächsten Station steige ich um.
+el abono|die Monatskarte, das Abo|n:B2||Con el abono viajo todo el mes.|Mit der Monatskarte fahre ich den ganzen Monat.
+recargar|aufladen|v:B2||Tengo que recargar la tarjeta del metro.|Ich muss die U-Bahn-Karte aufladen.
+la máquina|der Automat, die Maschine|n:B1||La máquina no acepta billetes.|Der Automat nimmt keine Scheine.
+el torno|das Drehkreuz|n:B2||Pasa la tarjeta por el torno.|Halt die Karte ans Drehkreuz.
+la escalera mecánica|die Rolltreppe|n:pl=las escaleras mecánicas:B1||La escalera mecánica está rota.|Die Rolltreppe ist kaputt.
+la hora punta|die Stoßzeit|n:pl=las horas punta:B1||En hora punta el metro va lleno.|Zur Stoßzeit ist die U-Bahn voll.
+empujar|drücken, schubsen|v:B1||¡No empujes!|Schubs nicht!
+# --- Gesundheitszentrum ---
+el centro de salud|das Gesundheitszentrum (Hausarzt)|n:pl=los centros de salud:B1||Pido cita en el centro de salud.|Ich mache einen Termin im Gesundheitszentrum.
+la médica|die Ärztin|n:B1||La médica me escucha con atención.|Die Ärztin hört mir aufmerksam zu.
+la cita|der Termin; die Verabredung|n:B1||Tengo cita a las diez.|Ich habe um zehn einen Termin.
+la sala de espera|das Wartezimmer|n:pl=las salas de espera:B1||Espera en la sala de espera.|Warte im Wartezimmer.
+el síntoma|das Symptom|n:B2||¿Qué síntomas tienes?|Welche Symptome hast du?
+la fiebre|das Fieber|n:-:B1||Tengo fiebre desde ayer.|Ich habe seit gestern Fieber.
+el resfriado|die Erkältung|n:B1||Solo es un resfriado.|Es ist nur eine Erkältung.
+el dolor de cabeza|die Kopfschmerzen|n:pl=los dolores de cabeza:B1||Tengo un dolor de cabeza horrible.|Ich habe schreckliche Kopfschmerzen.
+recetar|verschreiben|v:B2||La médica me receta un jarabe.|Die Ärztin verschreibt mir einen Saft.
+la tarjeta sanitaria|die Versichertenkarte|n:pl=las tarjetas sanitarias:B2||Trae tu tarjeta sanitaria.|Bring deine Versichertenkarte mit.
+¡Que te mejores!|Gute Besserung!|f:B1||
+# --- Kleidung ---
+la tienda de ropa|das Bekleidungsgeschäft|n:pl=las tiendas de ropa:B1||Abren una tienda de ropa nueva.|Ein neues Bekleidungsgeschäft eröffnet.
+el dependiente|der Verkäufer (im Laden)|n:B1||El dependiente me ayuda a buscar mi talla.|Der Verkäufer hilft mir, meine Größe zu finden.
+la talla|die (Kleider-)Größe|n:B1||¿Qué talla usas?|Welche Größe trägst du?
+el probador|die Umkleidekabine|n:pl=los probadores:B1||Los probadores están al fondo.|Die Umkleiden sind hinten.
+probarse|anprobieren|v:B1||¿Me puedo probar este abrigo?|Kann ich diesen Mantel anprobieren?
+quedar bien|gut stehen, passen|f:B1||Esa chaqueta te queda muy bien.|Die Jacke steht dir sehr gut.
+el abrigo|der Mantel|n:B1||En invierno llevo abrigo.|Im Winter trage ich einen Mantel.
+la chaqueta|die Jacke|n:B1||Llévate una chaqueta, que refresca.|Nimm eine Jacke mit, es wird kühl.
+los vaqueros|die Jeans|n:pl=los vaqueros:B1||Me compro unos vaqueros.|Ich kaufe mir eine Jeans.
+el jersey|der Pullover|n:pl=los jerséis:B1||Este jersey es de lana.|Dieser Pullover ist aus Wolle.
+las rebajas|der Schlussverkauf|n:pl=las rebajas:B1||En enero empiezan las rebajas.|Im Januar beginnt der Schlussverkauf.
+devolver|zurückgeben, umtauschen|v:B1||Quiero devolver estos zapatos.|Ich möchte diese Schuhe zurückgeben.
+el descuento|der Rabatt|n:B1||Tiene un veinte por ciento de descuento.|Es gibt zwanzig Prozent Rabatt.
+# --- Fitnessstudio ---
+el gimnasio|das Fitnessstudio|n:B1||Voy al gimnasio tres veces por semana.|Ich gehe dreimal pro Woche ins Fitnessstudio.
+la entrenadora|die Trainerin|n:B1||La entrenadora me corrige la postura.|Die Trainerin korrigiert meine Haltung.
+entrenar|trainieren|v:B1||Entreno por las mañanas.|Ich trainiere morgens.
+la espalda|der Rücken|n:B1||Me duele la espalda.|Mir tut der Rücken weh.
+la rodilla|das Knie|n:B1||Me he hecho daño en la rodilla.|Ich habe mir das Knie verletzt.
+el hombro|die Schulter|n:B1||Sube los brazos por encima de los hombros.|Heb die Arme über die Schultern.
+la pierna|das Bein|n:B1||Estira bien las piernas.|Streck die Beine gut.
+estirar|dehnen|v:B1||Antes de correr, estira.|Dehn dich vor dem Laufen.
+sudar|schwitzen|v:B1||¡Cómo sudo!|Wie ich schwitze!
+el esfuerzo|die Anstrengung|n:B2||Con esfuerzo, todo se consigue.|Mit Anstrengung schafft man alles.
+estar en forma|fit sein|f:B1||Quiero estar en forma para el verano.|Ich will für den Sommer fit sein.
+la salud|die Gesundheit|n:-:B1||La salud es lo primero.|Gesundheit geht vor.
+# --- Abendessen mit Freunden ---
+la cena|das Abendessen|n:B1||La cena está lista.|Das Abendessen ist fertig.
+invitar|einladen|v:B1||Te invito a cenar.|Ich lade dich zum Abendessen ein.
+el invitado|der Gast|n:B1||Los invitados llegan a las nueve.|Die Gäste kommen um neun.
+echar de menos|vermissen|f:B1||Echo de menos a mi familia.|Ich vermisse meine Familie.
+llevarse bien|sich gut verstehen|f:B1||Me llevo muy bien con Leo.|Ich verstehe mich sehr gut mit Leo.
+la confianza|das Vertrauen|n:-:B2||Te lo cuento porque tengo confianza en ti.|Ich erzähle es dir, weil ich dir vertraue.
+tener ganas de|Lust haben auf, sich freuen auf|f:B1||Tengo ganas de verte.|Ich freue mich darauf, dich zu sehen.
+el recuerdo|die Erinnerung|n:B1||Esta foto es un recuerdo bonito.|Dieses Foto ist eine schöne Erinnerung.
+agradecer|danken, dankbar sein für|v:B2||Te agradezco mucho la ayuda.|Ich danke dir sehr für die Hilfe.
+el brindis|der Trinkspruch|n:pl=los brindis:B2||Hagamos un brindis por los amigos.|Lasst uns auf die Freunde anstoßen.
+¡Salud!|Prost!; Gesundheit!|f:B1||
+sincero|ehrlich, aufrichtig|a:B1||Te voy a ser sincero.|Ich will ehrlich zu dir sein.
+# --- Schlechte Nachrichten ---
+el aumento|die Erhöhung|n:B2||Hay un aumento del alquiler.|Es gibt eine Mieterhöhung.
+el cierre|die Schließung|n:B2||Anuncian el cierre de la tienda.|Sie kündigen die Schließung des Ladens an.
+la deuda|die Schuld (Geld)|n:B2||Tiene deudas con el banco.|Sie hat Schulden bei der Bank.
+los gastos|die Ausgaben, Kosten|n:pl=los gastos:B1||Los gastos son más altos que los ingresos.|Die Ausgaben sind höher als die Einnahmen.
+los ingresos|die Einnahmen|n:pl=los ingresos:B2||Este mes los ingresos han bajado.|Diesen Monat sind die Einnahmen gesunken.
+el beneficio|der Gewinn; der Nutzen|n:B2||La librería casi no tiene beneficios.|Die Buchhandlung macht kaum Gewinn.
+el presupuesto|das Budget; der Kostenvoranschlag|n:B2||Hacemos un presupuesto para el año.|Wir machen ein Budget für das Jahr.
+preocupado|besorgt|a:B1||Marta está muy preocupada.|Marta ist sehr besorgt.
+la solución|die Lösung|n:pl=las soluciones:B1||Seguro que hay una solución.|Bestimmt gibt es eine Lösung.
+proponer|vorschlagen|v:B1||Propongo hablar con los vecinos.|Ich schlage vor, mit den Nachbarn zu reden.
+rendirse|aufgeben|v:B2||¡No nos vamos a rendir!|Wir geben nicht auf!
+la crisis|die Krise|n:pl=las crisis:B1||Muchas tiendas pequeñas están en crisis.|Viele kleine Läden stecken in der Krise.
+# --- Radio ---
+la noticia|die Nachricht|n:B1||¿Has oído la noticia?|Hast du die Nachricht gehört?
+la periodista|die Journalistin|n:B1||La periodista hace preguntas difíciles.|Die Journalistin stellt schwierige Fragen.
+la emisora|der (Radio-)Sender|n:B2||Es una emisora de radio local.|Das ist ein lokaler Radiosender.
+el micrófono|das Mikrofon|n:B1||Habla cerca del micrófono.|Sprich nah ans Mikrofon.
+el titular|die Schlagzeile|n:B2||El titular de hoy es sobre el barrio.|Die heutige Schlagzeile handelt vom Viertel.
+el artículo|der Artikel|n:B1||Escribe un artículo para el periódico.|Sie schreibt einen Artikel für die Zeitung.
+publicar|veröffentlichen|v:B1||Mañana publican la entrevista.|Morgen veröffentlichen sie das Interview.
+informar|informieren, berichten|v:B1||La radio informa sobre el tiempo.|Das Radio berichtet übers Wetter.
+las redes sociales|die sozialen Netzwerke|n:pl=las redes sociales:B1||Lo comparto en las redes sociales.|Ich teile es in den sozialen Netzwerken.
+la campaña|die Kampagne|n:B2||Empezamos una campaña para salvar la librería.|Wir starten eine Kampagne, um die Buchhandlung zu retten.
+el oyente|der Hörer|n:B2||Muchos oyentes llaman a la radio.|Viele Hörer rufen beim Radio an.
+el anuncio|die Anzeige, Werbung|n:B1||Ponemos un anuncio en la radio.|Wir schalten eine Anzeige im Radio.
+# --- Fluss & Umwelt ---
+el medio ambiente|die Umwelt|n:-:B1||Hay que cuidar el medio ambiente.|Man muss die Umwelt schützen.
+la contaminación|die Verschmutzung|n:-:B1||La contaminación del río ha bajado.|Die Verschmutzung des Flusses ist gesunken.
+reciclar|recyceln|v:B1||Reciclo el papel y el vidrio.|Ich recycle Papier und Glas.
+el contenedor|der (Müll-)Container|n:pl=los contenedores:B1||El contenedor amarillo es para el plástico.|Der gelbe Container ist für Plastik.
+la basura|der Müll|n:-:B1||Saca la basura, por favor.|Bring bitte den Müll raus.
+el plástico|das Plastik|n:B1||Usa menos plástico.|Benutz weniger Plastik.
+el vidrio|das Glas (Material)|n:-:B1||Las botellas van al contenedor de vidrio.|Flaschen kommen in den Glascontainer.
+el cartón|die Pappe|n:-:B1||El cartón va con el papel.|Pappe kommt zum Papier.
+la energía|die Energie|n:B1||Ahorrar energía es fácil.|Energie sparen ist einfach.
+sostenible|nachhaltig|a:B2||Queremos un barrio más sostenible.|Wir wollen ein nachhaltigeres Viertel.
+el voluntario|der Freiwillige|n:B1||Los voluntarios limpian el río.|Die Freiwilligen säubern den Fluss.
+el carril bici|der Radweg|n:pl=los carriles bici:B1||Voy al trabajo por el carril bici.|Ich fahre über den Radweg zur Arbeit.
+el cambio climático|der Klimawandel|n:-:B1||El cambio climático nos afecta a todos.|Der Klimawandel betrifft uns alle.
+# --- Polizeiwache ---
+la comisaría|die Polizeiwache|n:B1||Voy a la comisaría a poner una denuncia.|Ich gehe zur Wache, um Anzeige zu erstatten.
+la agente|die Polizistin|n:B1||La agente me toma los datos.|Die Polizistin nimmt meine Daten auf.
+la denuncia|die Anzeige (bei der Polizei)|n:B2||Quiero poner una denuncia.|Ich möchte Anzeige erstatten.
+el robo|der Diebstahl|n:B1||Ha habido un robo en el metro.|In der U-Bahn gab es einen Diebstahl.
+robar|stehlen|v:B1||Me han robado la cartera.|Man hat mir den Geldbeutel gestohlen.
+el ladrón|der Dieb|n:pl=los ladrones:B1||El ladrón huyó corriendo.|Der Dieb rannte weg.
+la cartera|der Geldbeutel|n:B1||En la cartera tenía el carné.|Im Geldbeutel hatte ich den Ausweis.
+el testigo|der Zeuge|n:B2||Un testigo lo vio todo.|Ein Zeuge hat alles gesehen.
+sospechar|vermuten, verdächtigen|v:B2||Sospecho que fue en el metro.|Ich vermute, es war in der U-Bahn.
+describir|beschreiben|v:B1||¿Puede describir al ladrón?|Können Sie den Dieb beschreiben?
+la policía|die Polizei|n:B1||Llama a la policía.|Ruf die Polizei.
+la pista|die Spur, der Hinweis|n:B1||La policía busca una pista.|Die Polizei sucht eine Spur.
+# --- Nachbarschaftsversammlung ---
+la reunión|die Versammlung, Besprechung|n:pl=las reuniones:B1||La reunión es a las siete.|Die Versammlung ist um sieben.
+el centro cívico|das Bürgerzentrum|n:pl=los centros cívicos:B2||La reunión es en el centro cívico.|Die Versammlung ist im Bürgerzentrum.
+la propuesta|der Vorschlag|n:B1||Tengo una propuesta.|Ich habe einen Vorschlag.
+votar|abstimmen, wählen|v:B1||Vamos a votar.|Lasst uns abstimmen.
+la mayoría|die Mehrheit|n:B1||La mayoría está a favor.|Die Mehrheit ist dafür.
+la opinión|die Meinung|n:pl=las opiniones:B1||¿Cuál es tu opinión?|Was ist deine Meinung?
+estar de acuerdo|einverstanden sein, gleicher Meinung sein|f:B1||Estoy de acuerdo contigo.|Ich bin deiner Meinung.
+discutir|diskutieren; streiten|v:B1||Discutimos durante una hora.|Wir haben eine Stunde lang diskutiert.
+la ventaja|der Vorteil|n:B1||La ventaja es que está cerca.|Der Vorteil ist, dass es nah ist.
+el inconveniente|der Nachteil|n:B2||El único inconveniente es el precio.|Der einzige Nachteil ist der Preis.
+convencer|überzeugen|v:B1||Me has convencido.|Du hast mich überzeugt.
+sin embargo|jedoch, trotzdem|f:B1||Es caro; sin embargo, vale la pena.|Es ist teuer; trotzdem lohnt es sich.
+por lo tanto|deshalb, folglich|f:B2||Somos muchos; por lo tanto, podemos ganar.|Wir sind viele; folglich können wir gewinnen.
+# --- Bücherfest ---
+organizar|organisieren|v:B1||Organizamos una fiesta del libro.|Wir organisieren ein Bücherfest.
+el evento|die Veranstaltung|n:B1||El evento empieza a las seis.|Die Veranstaltung beginnt um sechs.
+el escenario|die Bühne|n:B1||Sube al escenario.|Geh auf die Bühne.
+el público|das Publikum|n:-:B1||El público aplaude.|Das Publikum klatscht.
+la autora|die Autorin|n:B1||La autora firma sus libros.|Die Autorin signiert ihre Bücher.
+el éxito|der Erfolg|n:B1||¡La fiesta es un éxito!|Das Fest ist ein Erfolg!
+emocionarse|gerührt sein|v:B2||Al final, Marta se emociona.|Am Ende ist Marta gerührt.
+lograr|erreichen, schaffen|v:B2||¡Lo hemos logrado!|Wir haben es geschafft!
+el ambiente|die Stimmung, Atmosphäre|n:B1||Hay muy buen ambiente.|Es herrscht eine tolle Stimmung.
+celebrar|feiern|v:B1||Vamos a celebrarlo.|Lass uns das feiern.
+a pesar de|trotz|f:B2||A pesar de la lluvia, vino mucha gente.|Trotz des Regens kamen viele Leute.
+la entrada|die Eintrittskarte; der Eingang|n:B1||La entrada es gratis.|Der Eintritt ist frei.
+# --- Abschluss ---
+el futuro|die Zukunft|n:-:B1||¿Qué planes tienes para el futuro?|Welche Pläne hast du für die Zukunft?
+la meta|das Ziel|n:B1||Mi meta es hablar español con fluidez.|Mein Ziel ist es, fließend Spanisch zu sprechen.
+conseguir|erreichen, bekommen|v:B1||Lo vas a conseguir.|Du wirst es schaffen.
+valer la pena|sich lohnen|f:B1||Vale la pena intentarlo.|Es lohnt sich, es zu versuchen.
+aunque|obwohl|f:B1||Aunque estoy cansado, estoy feliz.|Obwohl ich müde bin, bin ich glücklich.
+además|außerdem|f:B1||Es bonito y, además, barato.|Es ist schön und außerdem billig.
+en cambio|dagegen, hingegen|f:B2||Yo soy tranquilo; Leo, en cambio, es muy nervioso.|Ich bin ruhig; Leo dagegen ist sehr nervös.
+sobre todo|vor allem|f:B1||Me gusta el barrio, sobre todo el río.|Ich mag das Viertel, vor allem den Fluss.
+de hecho|tatsächlich, in der Tat|f:B2||De hecho, ya hablo bastante bien.|Tatsächlich spreche ich schon ganz gut.
+al fin y al cabo|letztendlich|f:B2||Al fin y al cabo, todo salió bien.|Letztendlich ist alles gut gegangen.
+el hogar|das Zuhause|n:B2||Este barrio ya es mi hogar.|Dieses Viertel ist schon mein Zuhause.
+seguir adelante|weitermachen|f:B2||Hay que seguir adelante.|Man muss weitermachen.
+
 `;
 const DICT={};const DICT_ORDER=[];
 (function(){for(const raw of DICT_TXT.split('\n')){const l=raw.trim();if(!l||l[0]==='#')continue;const f=l.split('|');if(f.length<3)continue;
  const [es,de,tp,cap,ex,exde]=f;const tt=tp.split(':');if(tt.includes('skip'))continue;const t=tt[0];
  const o={es,de,t,caps:cap?cap.split(',').map(Number):[],ex:ex||'',exde:exde||'',zones:new Set()};
- for(const x of tt.slice(1)){if(x.startsWith('pl='))o.pl=x.slice(3);if(x==='-')o.pl='-';if(x==='fem')o.fem=true}
+ for(const x of tt.slice(1)){if(x.startsWith('pl='))o.pl=x.slice(3);if(x==='-')o.pl='-';if(x==='fem')o.fem=true;if(x==='B1'||x==='B2')o.lvl=x}
  if(DICT[es])console.warn('dup',es);DICT[es]=o;DICT_ORDER.push(es)}})();
 const CHAPTERS=['La boa y el elefante','La avería y el cordero','El avión','El asteroide B 612','Los baobabs','Las puestas de sol','Las espinas','La rosa','La partida','El rey','El vanidoso','El bebedor','El hombre de negocios','El farolero','El geógrafo','La Tierra','La serpiente','La flor del desierto','El eco','El jardín de rosas','El zorro','El guardagujas','El comerciante','El pozo en el desierto','El agua del pozo','La serpiente y el muro','Seis años después'];
 const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI','XXII','XXIII','XXIV','XXV','XXVI','XXVII'];

@@ -172,7 +172,7 @@ const NPCDEF=[
   ['No apuntamos las flores: son [efímeras=efímero]. Efímero quiere decir que un día [desaparecen=desaparecer]. Las montañas, en cambio, son casi [eternas=eterno].','Blumen notieren wir nicht: Sie sind vergänglich. Vergänglich heißt, dass sie eines Tages verschwinden. Berge dagegen sind fast ewig.'],
   ['Te [aconsejo=aconsejar] visitar la [Tierra]. Tiene muy buena fama.','Ich rate dir, die Erde zu besuchen. Sie hat einen sehr guten Ruf.']]},
 ];
-function resolveKey(k){const lc=k.charAt(0).toLowerCase()+k.slice(1);for(const c of [k,lc,'el '+k,'la '+k,'el '+lc,'la '+lc,'lo '+lc])if(DICT[c])return c;return k}
+function resolveKey(k){const lc=k.charAt(0).toLowerCase()+k.slice(1);for(const c of [k,lc,'el '+k,'la '+k,'el '+lc,'la '+lc,'lo '+lc,'los '+lc,'las '+lc])if(DICT[c])return c;return k}
 function parseLine(s){const out=[];const re=/\[([^\]=]+)(?:=([^\]]+))?\]/g;let m,last=0;while(m=re.exec(s)){if(m.index>last)out.push({t:s.slice(last,m.index)});out.push({t:m[1],k:resolveKey(m[2]||m[1])});last=re.lastIndex}if(last<s.length)out.push({t:s.slice(last)});return out}
 // rel(): lokale Koordinate in Weltkoordinate
 function rel(x,z,ry,lx,lz){return [x+lx*Math.cos(ry)+lz*Math.sin(ry),z-lx*Math.sin(ry)+lz*Math.cos(ry)]}
