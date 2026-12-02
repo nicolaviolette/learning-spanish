@@ -2,12 +2,13 @@
 const CH=()=>STORY[Math.min(S.story.ch,STORY.length-1)];
 const STEP=()=>{if(!S.story||S.story.fin)return null;return CH().steps[S.story.step]||null};
 let AV=new Set(),targets=[];
-function computeAvail(){AV=new Set();if(!S.story)return;const c=S.story.ch;
+const REACH=()=>!S.story?0:S.story.fin?STORY.length-1:Math.max(S.story.ch,S.story.max||0);
+function computeAvail(){AV=new Set();if(!S.story)return;const c=REACH();
  if(S.story.fin){for(const ob of OBJS)if(ob.kind!=='npc')ob.words.forEach(k=>DICT[k]&&AV.add(k));STORY.forEach(s=>s.words.forEach(k=>AV.add(k)));return}
  for(let i=0;i<=Math.min(c,STORY.length-1);i++)STORY[i].words.forEach(k=>AV.add(k));
  for(let i=0;i<c;i++)STORY[i].zones.forEach(z=>{const Zn=ZONES[z];if(Zn)Zn.objs.forEach(ob=>{if(ob.kind!=='npc')ob.words.forEach(k=>DICT[k]&&AV.add(k))})})}
-function regionUnlocked(id){if(!S.story)return false;if(S.story.fin)return true;const u=UNLOCK[id];return u==null||S.story.ch>=u}
-function npcInStory(id){if(S.story.fin)return true;for(let i=0;i<=S.story.ch&&i<STORY.length;i++)if(STORY[i].steps.some(s=>s.talk===id))return true;return false}
+function regionUnlocked(id){if(!S.story)return false;if(S.story.fin)return true;const u=UNLOCK[id];return u==null||REACH()>=u}
+function npcInStory(id){if(S.story.fin)return true;for(let i=0;i<=REACH()&&i<STORY.length;i++)if(STORY[i].steps.some(s=>s.talk===id))return true;return false}
 function eligible(ob){if(targets.includes(ob))return true;if(ob.kind==='npc')return npcInStory(ob.npc)||(ob.npc==='pio'&&regionUnlocked('farmacia'));if(ob.kind==='door')return true;return ob.words.some(k=>AV.has(k))}
 function refreshTargets(){const s=STEP();const list=REGOBJ[curReg.id]||[];targets=[];if(!s)return;
  if(s.f)targets=list.filter(o=>o.words.includes(s.f));else if(s.talk)targets=list.filter(o=>o.npc===s.talk);
@@ -84,9 +85,30 @@ function completeStep(){const s=STEP();if(!s)return;S.story.step++;save();refres
  if(s.say){setTimeout(()=>{bubble(s.say);if(S.sound)speak(s.say)},350);delay=2200}
  const after=()=>{if(last)setTimeout(chapterDone,500);else if(!s.draw&&STEP())toast('Neues Ziel: '+esc(STEP().es),STEP().de)};
  if(s.draw){setTimeout(()=>showDrawing(s.draw,after),delay+300)}else setTimeout(after,delay)}
-function startChapter(){const c=CH();computeAvail();if(c.time!=null)S.time=c.time*60;
- const go=()=>{refreshTargets();renderObjective();showIntro()};
- if(c.start)fadeTo(()=>{teleport(c.start[0],c.start[1],c.start[2]);go()});else go()}
+function startChapter(jump){const c=CH();S.story.max=Math.max(S.story.max||0,S.story.ch);computeAvail();if(c.time!=null)S.time=c.time*60;save();
+ const go=()=>{refreshTargets();renderObjective();showIntro()};const p=c.start||(jump?CP[c.id]:null);
+ if(p)fadeTo(()=>{teleport(p[0],p[1],p[2]);go()});else go()}
+// Startpunkte für jede Episode (Checkpoints)
+const CP={plaza:[-18.4,17,PI/2],mercado:[-6,-9,PI],cafe:[12,-8,PI],panaderia:[-14,-4,-PI/2],parque:[-26,-22,PI*0.75],biblioteca:[15.5,17,PI/2],bus:[10,25,PI*0.5],campo:[314,30.6,PI],granja:[290,8,-PI/2],estacion:[300,-34,PI],desierto:[-286,30.6,PI],pozo:[-286,-14,PI],observatorio:[-322,-24,PI],b612:[0,-396.6,PI],rosa:[0,-396.6,PI],rey:[60,-396.6,PI],vanidoso:[120,-396.6,PI],negocios:[240,-396.6,PI],farolero:[300,-396.8,PI],geografo:[360,-396.6,PI]};
+function playFrom(i){S.story=Object.assign(S.story||{},{max:REACH(),ch:i,step:0,fin:false});save();closeModal();if(!S.started){S.started=true;$('#start').classList.add('hide');document.body.classList.add('playing');try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}pickVoice()}startChapter(true);updateStats()}
+function openCheckpoints(){const mx=REACH(),cur=S.story?S.story.ch:-1;
+ showModal(`<h2>Episode wählen</h2><p class="sub">Jede Episode ist ein Checkpoint. Du kannst jede erreichte Episode von vorn spielen – deine gelernten Wörter und Zeichnungen bleiben erhalten.</p><div class="eps">${STORY.map((c,i)=>i>mx?'':`<button class="ep cp ${i===cur?'now':''}" data-cp="${i}"><span class="epn">${esc(c.num)}</span><span class="ept"><b>${esc(c.t)}</b><small>${esc(c.de)}${i===cur&&S.story&&!S.story.fin&&S.story.step>0?' · du bist gerade hier (Ziel '+(S.story.step+1)+' von '+c.steps.length+')':''}</small></span><span class="go-s">Von hier</span></button>`).join('')}</div>`,'cp');
+ $('#modal').querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>playFrom(+b.dataset.cp))}
+// Spielstand als Code oder Datei übertragen
+function encodeSave(){const w={};for(const k in S.w)if(DICT[k]){const x=S.w[k];w[k]=[x.b,Math.round(x.d/6e4),x.c,x.x,Math.round(x.s/6e4)]}
+ const o={v:2,st:S.story,dr:S.draws||[],w,lk:S.look,p:S.pos,tm:S.time,sn:S.sunsets||0};return 'PE2-'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+function decodeSave(code){const s=String(code).replace(/\s+/g,'').replace(/^PE2-/,'');const o=JSON.parse(decodeURIComponent(escape(atob(s))));if(o.v!==2||!o.w)throw new Error('kein Spielstand');
+ const w={};for(const k in o.w){const a=o.w[k];w[k]={b:a[0],d:a[1]*6e4,c:a[2],x:a[3],s:a[4]*6e4}}return {w,story:o.st||null,draws:o.dr||[],look:o.lk||null,pos:o.p||null,time:o.tm||9*60,sunsets:o.sn||0}}
+function openSaveModal(){const code=encodeSave();const n=Object.keys(S.w).filter(k=>DICT[k]).length;
+ showModal(`<h2>Spielstand</h2><p class="sub">Dein Fortschritt wird automatisch in diesem Browser gespeichert. Um auf einem anderen Gerät oder Browser weiterzuspielen, nimm deinen Spielstand mit – als Code oder als Datei.</p>
+  <h3>Mitnehmen</h3><p class="sub">${S.story?esc(CH().num+' · '+CH().t):'Noch kein Fortschritt'} · ${n} Wörter · ${(S.draws||[]).length} / 7 Zeichnungen</p><textarea id="sv-code" readonly>${esc(code)}</textarea><div class="row left"><button class="go" id="sv-copy">Code kopieren</button><button class="ghost" id="sv-file">Als Datei speichern</button></div>
+  <h3>Laden</h3><p class="sub">Code hier einfügen oder eine Spielstand-Datei wählen. Der Spielstand in diesem Browser wird dabei ersetzt.</p><textarea id="sv-in" placeholder="PE2-…"></textarea><div class="row left"><button class="go" id="sv-load">Code laden</button><label class="ghost filebtn">Datei wählen<input type="file" id="sv-up" accept=".txt,text/plain"></label></div><div id="sv-msg" class="sub"></div>`,'save');
+ $('#sv-copy').onclick=async()=>{try{await navigator.clipboard.writeText(code);$('#sv-copy').textContent='Kopiert!'}catch(e){const t=$('#sv-code');t.focus();t.select();$('#sv-copy').textContent='Markiert – jetzt Strg+C'}};
+ $('#sv-file').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code],{type:'text/plain'}));a.download='pueblo-estrella-spielstand.txt';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+ const load=txt=>{let d;try{d=decodeSave(txt)}catch(e){$('#sv-msg').textContent='Das ist kein gültiger Spielstand-Code.';return}const b=$('#sv-load');if(!b.dataset.sure){b.dataset.sure=1;b._d=d;b.textContent='Wirklich ersetzen? Nochmal tippen';$('#sv-msg').textContent=`Gefunden: ${d.story?STORY[Math.min(d.story.ch,STORY.length-1)].t:'Anfang'} · ${Object.keys(d.w).length} Wörter`;return}
+  Object.assign(S,b._d);S.started=false;try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}location.reload()};
+ $('#sv-load').onclick=()=>{const b=$('#sv-load');if(b.dataset.sure&&b._d)load($('#sv-in').value||'x');else load($('#sv-in').value)};
+ $('#sv-up').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{$('#sv-in').value=t.trim();load(t)})}}
 function showIntro(){const c=CH();const due=dueList().length;
  showOv(`<div class="tc"><div class="tc-num">${esc(c.num)}</div><h2>${esc(c.t)}</h2><div class="tc-de">${esc(c.de)}</div>
   <div class="tc-lines">${c.intro.map(l=>`<p><button class="say" data-say="${esc(l[0])}">${esc(l[0])}</button><small>${esc(l[1])}</small></p>`).join('')}</div>
@@ -245,7 +267,7 @@ let bookTab='historia',bookSearch='';
 function openBook(tab){bookTab=tab||bookTab;closeCard();showModal('<div id="bk"></div>','book');renderBook()}
 function renderBook(){const tabs=[['historia','Historia'],['diario','Diario'],['palabras','Palabras'],['pp','El principito'],['help','Hilfe']];const cur=S.story?S.story.ch:0;const fin=S.story&&S.story.fin;
  let h=`<h2>Mi cuaderno</h2><div class="btabs">${tabs.map(([k,l])=>`<button class="${k===bookTab?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div><div class="bbody">`;
- if(bookTab==='historia'){h+=`<p class="sub">Die Geschichte der sieben Zeichnungen – Episode für Episode.</p><div class="eps">`;
+ if(bookTab==='historia'){h+=`<p class="sub">Die Geschichte der sieben Zeichnungen – Episode für Episode.</p><div class="row left"><button class="mini" id="bk-cp">Episode wählen</button><button class="mini" id="bk-save">Spielstand mitnehmen / laden</button></div><div class="eps">`;
   STORY.forEach((c,i)=>{const done=fin||i<cur,now_=!fin&&i===cur,vis=i<=cur+1||fin;
    h+=`<div class="ep ${done?'done':now_?'now':'lock'}"><span class="epn">${esc(c.num)}</span><div class="ept"><b>${vis?esc(c.t):'· · ·'}</b><small>${vis?esc(c.de):'noch verborgen'}</small></div>${done?`<button class="mini" data-epq="${i}">5 Wörter</button>`:now_?'<em class="stamp blue">jetzt</em>':''}</div>`});h+='</div>'}
  if(bookTab==='diario'){h+=`<div class="draws">${[1,2,3,4,5,6,7].map(i=>`<figure><canvas width="150" height="110" data-draw="${i}"></canvas><figcaption>${(S.draws||[]).includes(i)?esc(DRAWINGS[i].es):'?'}</figcaption></figure>`).join('')}</div>`;
@@ -266,7 +288,7 @@ function renderBook(){const tabs=[['historia','Historia'],['diario','Diario'],['
  $('#bk').querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{bookTab=b.dataset.tab;renderBook()});
  const si=$('#bsearch');if(si)si.oninput=()=>{bookSearch=si.value;const p=si.selectionStart;renderBook();const n=$('#bsearch');n.focus();n.setSelectionRange(p,p)};
  $('#bk').querySelectorAll('[data-epq]').forEach(b=>b.onclick=()=>{const c=STORY[+b.dataset.epq];startQuiz(shuffle(c.words.slice()),'Repaso · '+c.t)});
- const rs=$('#reset');if(rs)rs.onclick=()=>{if(rs.dataset.sure){try{localStorage.removeItem(SKEY)}catch(e){}location.reload()}else{rs.dataset.sure=1;rs.textContent='Wirklich löschen? Nochmal tippen.'}}}
+ if($('#bk-cp'))$('#bk-cp').onclick=openCheckpoints;if($('#bk-save'))$('#bk-save').onclick=openSaveModal;const rs=$('#reset');if(rs)rs.onclick=()=>{if(rs.dataset.sure){try{localStorage.removeItem(SKEY)}catch(e){}location.reload()}else{rs.dataset.sure=1;rs.textContent='Wirklich löschen? Nochmal tippen.'}}}
 function rowW(k){return `<button class="wr" data-k="${esc(k)}"><span class="dot ${stCls(k)}"></span><span class="es">${S.w[k]?artHTML(k):'· · ·'}</span><span class="de">${esc(DICT[k].de)}</span>${DICT[k].caps.length?'<em>P</em>':''}</button>`}
 // ---------- Start / Figur ----------
 const SW={skin:[0xffe0c8,0xffd9b8,0xe8b88f,0xc48a5a,0x8d5a3b,0xf6f0ea,0xf08a3a,0xb8bcc6],hair:[0x2a2230,0x6b4a32,0xc8803a,0xf0c75a,0xe8584a,0x8a5ad6,0xffffff,0x5ab0ea],shirt:[0x7cc6f0,0xff9fc9,0x8fd36a,0xffd54f,0xffffff,0xa97fdb,0xec5b5b,0x3d3d4c],pants:[0x4f6fa8,0x3d3d4c,0x8a6a44,0x5fb062,0xff9fc9,0xffffff]};
@@ -274,16 +296,16 @@ const EARS=[['none','Mensch'],['cat','Katze'],['rabbit','Hase'],['bear','Bär'],
 function renderStart(){const L=lookOf();const sw=(k,lab)=>`<div class="sw"><span>${lab}</span><div>${SW[k].map(c=>`<button class="c ${L[k]===c?'on':''}" data-sw="${k}" data-c="${c}" style="background:#${c.toString(16).padStart(6,'0')}" aria-label="${lab}"></button>`).join('')}</div></div>`;
  $('#start .cr').innerHTML=`${sw('skin','Haut / Fell')}${sw('hair','Haare')}${sw('shirt','Oberteil')}${sw('pants','Hose')}<div class="sw"><span>Ohren</span><div class="ears">${EARS.map(([k,l])=>`<button class="e ${L.ears===k?'on':''}" data-ear="${k}">${l}</button>`).join('')}</div></div><label class="tg"><input type="checkbox" id="scarf" ${L.scarf?'checked':''}> Gelber Schal, wie der kleine Prinz</label>`;
  const has=!!S.story;$('#go').textContent=has?'Weiterspielen':'¡Empezar!';$('#newgame').style.display=has?'block':'none';
- if(has)$('#go-sub').textContent=`${CH().num} · ${CH().t}`;else $('#go-sub').textContent='';
+ if(has)$('#go-sub').textContent=S.story.fin?'Freies Erkunden':`${CH().num} · ${CH().t}`+(STEP()?` – Ziel ${S.story.step+1} von ${CH().steps.length}: ${STEP().es}`:'');else $('#go-sub').textContent='';$('#b-cp').style.display=has?'':'none';
  $('#start').querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{const L=lookOf();L[b.dataset.sw]=+b.dataset.c;S.look=L;rebuildPlayer();renderStart();save()});
  $('#start').querySelectorAll('[data-ear]').forEach(b=>b.onclick=()=>{const L=lookOf();L.ears=b.dataset.ear;L.tail=b.dataset.ear==='fox'?'fox':b.dataset.ear==='cat'?'cat':null;S.look=L;rebuildPlayer();renderStart();save()});
  $('#scarf').onchange=e=>{const L=lookOf();L.scarf=e.target.checked?0xffd23f:null;S.look=L;rebuildPlayer();save()}}
 const isTouch=matchMedia('(pointer: coarse)').matches;
-function beginPlay(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}pickVoice();S.started=true;$('#start').classList.add('hide');document.body.classList.add('playing');camSnap=true;
+function beginPlay(){if(S.story&&S.story.max==null)S.story.max=S.story.ch;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}pickVoice();S.started=true;$('#start').classList.add('hide');document.body.classList.add('playing');camSnap=true;
  if(!S.story){S.story={ch:0,step:0};S.draws=[];save();startChapter()}else{computeAvail();refreshTargets();renderObjective();if(CH().time!=null&&!S.story.fin)S.time=CH().time*60;toast('Ziel: '+esc(STEP()?STEP().es:'Explora'),STEP()?STEP().de:'')}updateStats()}
 function bindUI(){if(S.story)computeAvail();renderStart();updateStats();
  $('#pts').innerHTML=`<li>${STORY.length} Episoden</li><li>~10 Wörter pro Episode</li><li>7 Zeichnungen</li><li>echte Orte als Vorbild</li>`;
- $('#go').onclick=beginPlay;$('#newgame').onclick=()=>{if($('#newgame').dataset.sure){S.story=null;S.w={};S.draws=[];S.pos=null;save();const p=STORY[0].start;teleport(p[0],p[1],p[2]);beginPlay()}else{$('#newgame').dataset.sure=1;$('#newgame').textContent='Sicher? Fortschritt wird gelöscht – nochmal tippen'}};
+ $('#go').onclick=beginPlay;$('#b-cp').onclick=openCheckpoints;$('#b-save').onclick=openSaveModal;$('#newgame').onclick=()=>{if($('#newgame').dataset.sure){S.story=null;S.w={};S.draws=[];S.pos=null;save();const p=STORY[0].start;teleport(p[0],p[1],p[2]);beginPlay()}else{$('#newgame').dataset.sure=1;$('#newgame').textContent='Sicher? Fortschritt wird gelöscht – nochmal tippen'}};
  addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys[e.code]=true;if(!S.started)return;
   if(e.code==='Escape'){if(modalOpen)closeModal();else if(dlg)endDialog();else closeCard();return}
   if(ovOpen){if(e.code==='Enter'||e.code==='KeyE'){const b=$('#ov .go');if(b){b.click();e.preventDefault()}}return}
