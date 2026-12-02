@@ -118,7 +118,7 @@ let sunsetT=0;
 function updateEnv(dt,t){const env=curReg.env;let bg,dark=0,fogN=45,fogF=120;const h=hour();
  if(env==='out'||env==='desert'||env==='bus'){bg=skyCol(env==='bus'?12:h);dark=(isNight()?1:(h>19&&h<20.3)?(h-19)/1.3:(h>=6.2&&h<7)?1-(h-6.2)/0.8:0);
   if(env==='desert')bg.lerp(new THREE.Color(0xffe2b0),0.18*(1-dark));
-  const sa=((h-6)/12)*PI;sun.intensity=Math.max(0.1,Math.sin(Math.max(0.15,Math.min(PI-0.15,sa)))*0.66)*(1-dark*0.65);sun.color.set(dark>0.3?0x9fb0ff:(h>17.5||h<8)?0xffc89a:0xfff6e0);hemi.intensity=0.32-dark*0.12}
+  const sa=((h-6)/12)*PI;sun.intensity=Math.max(0.1,Math.sin(Math.max(0.15,Math.min(PI-0.15,sa)))*0.66)*(1-dark*0.5)+dark*0.12;sun.color.set(dark>0.3?0xb4c2ff:(h>17.5||h<8)?0xffc89a:0xfff6e0);hemi.intensity=0.32-dark*0.04}
  else if(env==='in'){bg=new THREE.Color(0xf6ead6);sun.intensity=0.55;sun.color.set(0xfff2dc);hemi.intensity=0.36;fogN=60;fogF=200}
  else{bg=new THREE.Color(bgTarget&&curReg.id==='farolero'?bgTarget:0x10163f);dark=1;sun.intensity=0.62;sun.color.set(0xfff0d8);hemi.intensity=0.32;fogN=80;fogF=260;
   if(sunsetT>t&&curReg.id==='b612'){const k=Math.sin((1-(sunsetT-t)/7)*PI);bg.lerp(new THREE.Color(0xff8a5a),k);dark=1-k}}

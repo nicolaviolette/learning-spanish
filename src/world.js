@@ -352,7 +352,7 @@ function buildWorld(){
  O('fence',271,18,'la valla',{mo:{l:14},rect:[14,0.2],h:1.4});D('fence',264,18,{mo:{l:0}});D('fence',258,23,{ry:PI/2,mo:{l:10},rect:[10,0.2]});D('fence',284,23,{ry:PI/2,mo:{l:10},rect:[10,0.2]});D('fence',271,28,{mo:{l:26},rect:[26,0.2]});
  O('stake',279.5,19.6,'la estaca,la cuerda,atar',{act:'atar',r:0.15,h:1.1});
  O('muzzle',285.5,17.5,'el bozal,la correa',{r:0.15,h:1.5});
- [[322,42],[332,43.5],[342,42.5],[352,43]].forEach(([x,z])=>D('windmill',x,z,{r:1.7,ry:PI}));D('hill',337,56,{mo:{r:16,c:0xc9b77a,f:0.45}});O('tractor',290,13,'el tractor',{ry:-0.4,rect:[1.6,2.4],h:2.8});O('windmill',336,18,'el molino,el viento',{r:1.7,h:8});
+ D('hill',318,-84,{mo:{r:26,c:0xc9b77a,f:0.42}});[[296,-66],[306,-68.5],[316,-70],[326,-69],[336,-67]].forEach(([x,z])=>{const m=D('windmill',x,z,{ry:0});m.position.y=1.2});O('tractor',290,13,'el tractor',{ry:-0.4,rect:[1.6,2.4],h:2.8});O('windmill',336,18,'el molino,el viento',{r:1.7,h:8});
  O('river',352,-8,'el río',{mo:{w:4,l:104},r:0,solid:false,h:0.6,water:true});O('bridge',352,10,'el puente',{solid:false,h:1.8,r:3});O('fish',351.5,-4,'el pez',{y:0.02,r:0.1,solid:false,h:0.6,fish:true});
  O('vines',262,-30,'la viña',{rect:[4,6],h:1.8});
  Z('estacion','La estación','Der Bahnhof','campo');

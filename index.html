@@ -1533,7 +1533,7 @@ function buildWorld(){
  O('fence',271,18,'la valla',{mo:{l:14},rect:[14,0.2],h:1.4});D('fence',264,18,{mo:{l:0}});D('fence',258,23,{ry:PI/2,mo:{l:10},rect:[10,0.2]});D('fence',284,23,{ry:PI/2,mo:{l:10},rect:[10,0.2]});D('fence',271,28,{mo:{l:26},rect:[26,0.2]});
  O('stake',279.5,19.6,'la estaca,la cuerda,atar',{act:'atar',r:0.15,h:1.1});
  O('muzzle',285.5,17.5,'el bozal,la correa',{r:0.15,h:1.5});
- [[322,42],[332,43.5],[342,42.5],[352,43]].forEach(([x,z])=>D('windmill',x,z,{r:1.7,ry:PI}));D('hill',337,56,{mo:{r:16,c:0xc9b77a,f:0.45}});O('tractor',290,13,'el tractor',{ry:-0.4,rect:[1.6,2.4],h:2.8});O('windmill',336,18,'el molino,el viento',{r:1.7,h:8});
+ D('hill',318,-84,{mo:{r:26,c:0xc9b77a,f:0.42}});[[296,-66],[306,-68.5],[316,-70],[326,-69],[336,-67]].forEach(([x,z])=>{const m=D('windmill',x,z,{ry:0});m.position.y=1.2});O('tractor',290,13,'el tractor',{ry:-0.4,rect:[1.6,2.4],h:2.8});O('windmill',336,18,'el molino,el viento',{r:1.7,h:8});
  O('river',352,-8,'el río',{mo:{w:4,l:104},r:0,solid:false,h:0.6,water:true});O('bridge',352,10,'el puente',{solid:false,h:1.8,r:3});O('fish',351.5,-4,'el pez',{y:0.02,r:0.1,solid:false,h:0.6,fish:true});
  O('vines',262,-30,'la viña',{rect:[4,6],h:1.8});
  Z('estacion','La estación','Der Bahnhof','campo');
@@ -2072,7 +2072,7 @@ let sunsetT=0;
 function updateEnv(dt,t){const env=curReg.env;let bg,dark=0,fogN=45,fogF=120;const h=hour();
  if(env==='out'||env==='desert'||env==='bus'){bg=skyCol(env==='bus'?12:h);dark=(isNight()?1:(h>19&&h<20.3)?(h-19)/1.3:(h>=6.2&&h<7)?1-(h-6.2)/0.8:0);
   if(env==='desert')bg.lerp(new THREE.Color(0xffe2b0),0.18*(1-dark));
-  const sa=((h-6)/12)*PI;sun.intensity=Math.max(0.1,Math.sin(Math.max(0.15,Math.min(PI-0.15,sa)))*0.66)*(1-dark*0.65);sun.color.set(dark>0.3?0x9fb0ff:(h>17.5||h<8)?0xffc89a:0xfff6e0);hemi.intensity=0.32-dark*0.12}
+  const sa=((h-6)/12)*PI;sun.intensity=Math.max(0.1,Math.sin(Math.max(0.15,Math.min(PI-0.15,sa)))*0.66)*(1-dark*0.5)+dark*0.12;sun.color.set(dark>0.3?0xb4c2ff:(h>17.5||h<8)?0xffc89a:0xfff6e0);hemi.intensity=0.32-dark*0.04}
  else if(env==='in'){bg=new THREE.Color(0xf6ead6);sun.intensity=0.55;sun.color.set(0xfff2dc);hemi.intensity=0.36;fogN=60;fogF=200}
  else{bg=new THREE.Color(bgTarget&&curReg.id==='farolero'?bgTarget:0x10163f);dark=1;sun.intensity=0.62;sun.color.set(0xfff0d8);hemi.intensity=0.32;fogN=80;fogF=260;
   if(sunsetT>t&&curReg.id==='b612'){const k=Math.sin((1-(sunsetT-t)/7)*PI);bg.lerp(new THREE.Color(0xff8a5a),k);dark=1-k}}
@@ -2239,7 +2239,7 @@ function showEnding(){const n=Object.keys(S.w).filter(k=>DICT[k]).length;
  drawAll();$('#ov-go').onclick=closeOv}
 function diaryHTML(c){let t=esc(c.diary[0]);const ws=c.words.slice().sort((a,b)=>b.length-a.length);
  for(const k of ws){const {w}=nounSplit(k);const word=w.replace(/\.\.\.$/,'');if(word.length<3)continue;const re=new RegExp('(^|[^\\wáéíóúñü])('+word.replace(/[.*+?^${}()|[\]\\¿?¡]/g,'\\$&')+')(?![\\wáéíóúñü])','i');t=t.replace(re,(m,a,b)=>`${a}<button class="kw" data-k="${esc(k)}">${b}</button>`)}return t}
-function renderObjective(flash){const el=$('#obj');if(!S.story||!S.started){el.style.display='none';return}el.style.display='block';
+function renderObjective(flash){const el=$('#obj');if(!S.story||!S.started){el.style.display='none';return}el.style.display='flex';
  if(S.story.fin){$('#obj-ch').textContent='Libre';$('#obj-es').textContent='Explora y descubre más palabras.';$('#obj-de').textContent='Freies Erkunden: In allen Orten gibt es mehr zu entdecken.';$('#obj-dots').innerHTML='';$('#obj-n').textContent='';return}
  const c=CH(),s=STEP();$('#obj-ch').textContent=c.num+' · '+c.t;$('#obj-es').textContent=s?s.es:'';$('#obj-de').textContent=s?s.de:'';
  $('#obj-dots').innerHTML=c.steps.map((x,i)=>`<i class="${i<S.story.step?'d':i===S.story.step?'c':''}"></i>`).join('');

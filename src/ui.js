@@ -110,7 +110,7 @@ function showEnding(){const n=Object.keys(S.w).filter(k=>DICT[k]).length;
  drawAll();$('#ov-go').onclick=closeOv}
 function diaryHTML(c){let t=esc(c.diary[0]);const ws=c.words.slice().sort((a,b)=>b.length-a.length);
  for(const k of ws){const {w}=nounSplit(k);const word=w.replace(/\.\.\.$/,'');if(word.length<3)continue;const re=new RegExp('(^|[^\\wáéíóúñü])('+word.replace(/[.*+?^${}()|[\]\\¿?¡]/g,'\\$&')+')(?![\\wáéíóúñü])','i');t=t.replace(re,(m,a,b)=>`${a}<button class="kw" data-k="${esc(k)}">${b}</button>`)}return t}
-function renderObjective(flash){const el=$('#obj');if(!S.story||!S.started){el.style.display='none';return}el.style.display='block';
+function renderObjective(flash){const el=$('#obj');if(!S.story||!S.started){el.style.display='none';return}el.style.display='flex';
  if(S.story.fin){$('#obj-ch').textContent='Libre';$('#obj-es').textContent='Explora y descubre más palabras.';$('#obj-de').textContent='Freies Erkunden: In allen Orten gibt es mehr zu entdecken.';$('#obj-dots').innerHTML='';$('#obj-n').textContent='';return}
  const c=CH(),s=STEP();$('#obj-ch').textContent=c.num+' · '+c.t;$('#obj-es').textContent=s?s.es:'';$('#obj-de').textContent=s?s.de:'';
  $('#obj-dots').innerHTML=c.steps.map((x,i)=>`<i class="${i<S.story.step?'d':i===S.story.step?'c':''}"></i>`).join('');
