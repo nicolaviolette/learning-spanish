@@ -180,11 +180,22 @@ function updateStats(){const n=Object.keys(S.w).filter(k=>DICT[k]).length;$('#st
  const due=dueList().length;const b=$('#due');b.textContent=due;b.style.display=due?'grid':'none';if(S.story)renderObjective()}
 function updateHUD(){}
 // ---------- Sprache & Klang ----------
-let esVoice=null;function pickVoice(){try{const v=speechSynthesis.getVoices();esVoice=v.find(x=>/^es[-_]ES/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null}catch(e){}}
+let esVoice=null,voiceBad=false;function pickVoice(){try{const v=speechSynthesis.getVoices();const es=v.filter(x=>/^es/i.test(x.lang));
+ // lokale Stimmen zuerst: Online-Stimmen (z. B. "Google español") verstummen in Chrome manchmal ohne Fehlermeldung
+ esVoice=es.find(x=>/^es[-_]ES/i.test(x.lang)&&x.localService)||es.find(x=>x.localService)||es.find(x=>/^es[-_]ES/i.test(x.lang))||es[0]||null}catch(e){}}
 try{speechSynthesis.onvoiceschanged=pickVoice;pickVoice()}catch(e){}
-function speak(text,vol){try{const s=String(text).replace(/<[^>]+>/g,'');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='es-ES';if(esVoice)u.voice=esVoice;u.rate=0.9;u.volume=vol==null?1:Math.max(0.15,vol);speechSynthesis.speak(u)}catch(e){}}
-let actx=null;function chime(){try{if(!actx)return;const t=actx.currentTime;[784,988,1319].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*0.07);g.gain.linearRampToValueAtTime(0.07,t+i*0.07+0.02);g.gain.exponentialRampToValueAtTime(0.001,t+i*0.07+0.35);o.connect(g).connect(actx.destination);o.start(t+i*0.07);o.stop(t+i*0.07+0.4)})}catch(e){}}
-function blip(ok){try{if(!actx)return;const t=actx.currentTime;const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.setValueAtTime(ok?660:220,t);o.frequency.linearRampToValueAtTime(ok?990:180,t+0.15);g.gain.setValueAtTime(0.07,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.3);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+0.32)}catch(e){}}
+let spkU=null,spkT=0;
+function speak(text,vol){try{const ss=speechSynthesis;const s=String(text).replace(/<[^>]+>/g,'');if(!s.trim())return;clearTimeout(spkT);
+ const busy=ss.speaking||ss.pending;if(busy)ss.cancel();if(ss.paused)ss.resume();
+ const go=(useVoice)=>{const u=new SpeechSynthesisUtterance(s);u.lang='es-ES';if(useVoice&&esVoice&&!voiceBad)u.voice=esVoice;u.rate=0.9;u.volume=vol==null?1:Math.max(0.15,vol);
+  u.onerror=e=>{if(useVoice&&e.error!=='interrupted'&&e.error!=='canceled'){voiceBad=true;go(false)}};spkU=u;ss.speak(u)};
+ // Chrome verschluckt manchmal einen Satz, der direkt nach cancel() kommt – daher kurz warten
+ spkT=setTimeout(()=>go(true),busy?80:0)}catch(e){}}
+function wakeAudio(){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}try{if(speechSynthesis.paused)speechSynthesis.resume()}catch(e){}}
+addEventListener('pointerdown',wakeAudio,true);addEventListener('keydown',wakeAudio,true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wakeAudio()});
+let actx=null;function chime(){try{if(!actx)return;if(actx.state==='suspended')actx.resume();const t=actx.currentTime;[784,988,1319].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*0.07);g.gain.linearRampToValueAtTime(0.07,t+i*0.07+0.02);g.gain.exponentialRampToValueAtTime(0.001,t+i*0.07+0.35);o.connect(g).connect(actx.destination);o.start(t+i*0.07);o.stop(t+i*0.07+0.4)})}catch(e){}}
+function blip(ok){try{if(!actx)return;if(actx.state==='suspended')actx.resume();const t=actx.currentTime;const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.setValueAtTime(ok?660:220,t);o.frequency.linearRampToValueAtTime(ok?990:180,t+0.15);g.gain.setValueAtTime(0.07,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.3);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+0.32)}catch(e){}}
 // ---------- UI-Bausteine ----------
 const SPK='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 function toast(html,de,k){const box=$('#toasts');const d=document.createElement('div');d.className='toast';d.innerHTML=`<div>${html}</div>${de?`<small>${esc(de)}</small>`:''}`;if(k&&DICT[k]){d.classList.add('click');d.onclick=()=>openCard(null,k)}box.prepend(d);

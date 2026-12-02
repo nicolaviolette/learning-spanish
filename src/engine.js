@@ -85,9 +85,9 @@ function init(){
  const stage=$('#stage');renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.setSize(innerWidth,innerHeight);
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;stage.appendChild(renderer.domElement);
  scene=new THREE.Scene();scene.background=new THREE.Color(0x9fdcff);scene.fog=new THREE.Fog(0x9fdcff,45,120);
- camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,0.1,320);
+ camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,0.5,320);
  hemi=new THREE.HemisphereLight(0xffffff,0xb9d99a,0.32);scene.add(hemi);scene.add(new THREE.AmbientLight(0xffffff,0.1));
- sun=new THREE.DirectionalLight(0xfff6e0,0.62);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);const sc=sun.shadow.camera;sc.left=-26;sc.right=26;sc.top=26;sc.bottom=-26;sc.near=1;sc.far=140;sun.shadow.bias=-0.0008;sun.shadow.normalBias=0.02;scene.add(sun);scene.add(sun.target);
+ sun=new THREE.DirectionalLight(0xfff6e0,0.62);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);const sc=sun.shadow.camera;sc.left=-26;sc.right=26;sc.top=26;sc.bottom=-26;sc.near=1;sc.far=140;sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.04;scene.add(sun);scene.add(sun.target);
  const sg=new THREE.BufferGeometry();const sp=[];for(let i=0;i<1400;i++){const v=new THREE.Vector3().randomDirection?new THREE.Vector3().randomDirection():new THREE.Vector3(Math.random()-0.5,Math.random()-0.5,Math.random()-0.5).normalize();if(v.y<-0.1)v.y=-v.y;v.multiplyScalar(300);sp.push(v.x,v.y,v.z)}
  sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:2,sizeAttenuation:false,transparent:true,opacity:0,fog:false}));scene.add(stars);
  buildWorld();buildWorld2();buildExtras();
@@ -109,7 +109,7 @@ function buildExtras(){
  busScenery=grp();scene.add(busScenery);busScenery.userData.reg='bus';for(let i=0;i<14;i++){const s=i%2?1:-1;const t=(i%3===0)?MD.building({w:5,d:4,h:4,wall:[C.wallP,C.wallY,C.wallB][i%3],roof:[C.roofR,C.roofB,C.roofG][i%3]}):MD.tree({});t.position.set(s*(8+(i%4)),0,395+i*3.6);t.rotation.y=s>0?-PI/2:PI/2;busScenery.add(t)}
  ground(0,420,60,60,0xa6d873,'bus');rect(0,420,6,60,0x7a7f8c,0.01).userData.reg='bus';
  // Weltraum-Untergründe für Innenräume
- ground(90,300,260,40,0xe8dcc8,'__in');
+ ground(150,300,380,40,0xe8dcc8,'__in').position.y=-0.08;
 }
 // ---------- Tageszeit ----------
 function hour(){return (S.time/60)%24}
@@ -126,8 +126,12 @@ function updateEnv(dt,t){const env=curReg.env;let bg,dark=0,fogN=45,fogF=120;con
   if(sunsetT>t&&curReg.id==='b612'){const k=Math.sin((1-(sunsetT-t)/7)*PI);bg.lerp(new THREE.Color(0xff8a5a),k);dark=1-k}}
  scene.background.lerp(bg,Math.min(1,dt*3));scene.fog.color.copy(scene.background);scene.fog.near=fogN;scene.fog.far=fogF;
  stars.material.opacity=Math.min(1,dark)*(env==='in'||env==='bus'?0:1);stars.position.copy(camera.position);
- const p=player.position;const sd=env==='space'?new THREE.Vector3(-12,30,14):new THREE.Vector3(Math.cos((h-6)/12*PI)*-25,Math.max(8,Math.sin((h-6)/12*PI)*35),14);
- sun.position.copy(p).add(sd);sun.target.position.copy(p)}
+ const p=player.position;const sd=env==='space'?new THREE.Vector3(-12,30,14):new THREE.Vector3(Math.cos((h-6)/12*PI)*-25,Math.max(20,Math.sin((h-6)/12*PI)*35),14);
+ // Schattenkamera auf das Texelraster einrasten, damit Schattenkanten beim Laufen nicht flimmern
+ const z=shTmp.z.copy(sd).normalize(),x=shTmp.x.crossVectors(up,z).normalize(),y=shTmp.y.crossVectors(z,x);const tx=p.dot(x),ty=p.dot(y),st=52/2048;
+ const c=shTmp.c.copy(p).addScaledVector(x,Math.round(tx/st)*st-tx).addScaledVector(y,Math.round(ty/st)*st-ty);
+ sun.position.copy(c).add(sd);sun.target.position.copy(c)}
+const shTmp={x:new THREE.Vector3(),y:new THREE.Vector3(),z:new THREE.Vector3(),c:new THREE.Vector3()};
 // ---------- Hauptschleife ----------
 let tAcc=0,hudT=0,lastClock='';
 function loop(){requestAnimationFrame(loop);const dt=Math.min(0.05,clock3.getDelta());const t=clock3.elapsedTime;
