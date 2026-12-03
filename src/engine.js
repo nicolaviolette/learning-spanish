@@ -144,6 +144,10 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(0.05,clock3.getDel
 function uiBlock(){return !!(dlg||modalOpen||ovOpen||!S.started||fading)}
 // ---------- Spieler ----------
 function updatePlayer(dt,t){let ix=0,iz=0;if(!uiBlock()){if(keys.KeyW||keys.ArrowUp)iz-=1;if(keys.KeyS||keys.ArrowDown)iz+=1;if(keys.KeyA||keys.ArrowLeft)ix-=1;if(keys.KeyD||keys.ArrowRight)ix+=1;if(joy.on){ix+=joy.x;iz+=joy.y}}
+ // angetipptes Ding ansteuern (endet bei eigener Eingabe, Ankunft oder wenn es nicht weitergeht)
+ if(autoWalk){if(ix||iz||uiBlock()||autoWalk.ob.reg!==curReg.id||t>autoWalk.until)autoWalk=null;else{const o=autoWalk.ob,px=player.position.x,pz=player.position.z,d=edgeDist(o,px,pz);
+  if(d<1.6){autoWalk=null;setTimeout(()=>interact(o,true),0)}else{if(t-autoWalk.lt>1.2){if(autoWalk.last-d<0.3){autoWalk=null;if(d<2.8)setTimeout(()=>interact(o,true),0)}else{autoWalk.last=d;autoWalk.lt=t}}
+   if(autoWalk){const dx=o.x-px,dz=o.z-pz,n=Math.hypot(dx,dz)||1,ux=dx/n,uz=dz/n,yaw=S.yaw;ix=ux*Math.cos(yaw)-uz*Math.sin(yaw);iz=ux*Math.sin(yaw)+uz*Math.cos(yaw)}}}}
  const len=Math.hypot(ix,iz);const run=keys.ShiftLeft||keys.ShiftRight||(joy.on&&Math.hypot(joy.x,joy.y)>0.92);let spd=0;
  if(len>0.1&&actT<t){const yaw=S.yaw;const fx=-Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=-Math.sin(yaw);let mx=(rx*ix-fx*iz)/Math.max(1,len),mz=(rz*ix-fz*iz)/Math.max(1,len);
   spd=(run?7.2:4.2)*Math.min(1,len);let nx=player.position.x+mx*spd*dt,nz=player.position.z+mz*spd*dt;[nx,nz]=collide(nx,nz);[nx,nz]=bound(nx,nz);

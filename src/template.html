@@ -140,7 +140,7 @@ details.ch .chips{margin:10px 0}.ppsum{font:700 15px Nunito;margin-bottom:6px}.p
 #joy{position:fixed;left:max(20px,env(safe-area-inset-left));bottom:max(24px,env(safe-area-inset-bottom));width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 3px rgba(255,255,255,.8);touch-action:none}
 #joy i{position:absolute;left:37px;top:37px;width:50px;height:50px;border-radius:50%;background:#fff;box-shadow:0 3px 0 #d9d2c4}
 .tbtn{position:fixed;right:max(20px,env(safe-area-inset-right));width:74px;height:74px;border-radius:50%;background:var(--sun);font:800 22px "Baloo 2";box-shadow:0 4px 0 #d9a92f;touch-action:manipulation}
-#btnA{bottom:max(40px,env(safe-area-inset-bottom))}#btnJ{bottom:calc(max(40px,env(safe-area-inset-bottom)) + 86px);width:58px;height:58px;right:calc(max(20px,env(safe-area-inset-right)) + 70px);background:#fff;box-shadow:0 4px 0 #d9d2c4;font-size:15px}
+#btnJ{bottom:max(28px,env(safe-area-inset-bottom));width:74px;height:74px;right:max(22px,env(safe-area-inset-right));display:grid;place-items:center}
 .touch #stats .pp{min-width:90px}
 
 /* Story-HUD */
@@ -181,6 +181,25 @@ details.ch .chips{margin:10px 0}.ppsum{font:700 15px Nunito;margin-bottom:6px}.p
 @media(max-width:600px){#obj{max-width:calc(100vw - 24px)}#obj-es{font-size:15px}.tc-lines .say{font-size:17px}}
 #fade{position:fixed;inset:0;background:#fff8ea;opacity:0;pointer-events:none;transition:opacity .4s;z-index:30}#fade.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---- Menü-Knopf: am Computer ausgeblendet, auf Handys klappen die Symbole darunter auf ---- */
+#b-menu{display:none}#b-mus.off,#b-snd.off{opacity:.55}
+.touch #b-menu,body.narrow #b-menu{display:grid}
+.touch #tr,body.narrow #tr{flex-direction:column;align-items:flex-end}
+.touch #tr .rb:not(#b-menu),body.narrow #tr .rb:not(#b-menu){display:none}
+.touch #tr.open .rb:not(#b-menu),body.narrow #tr.open .rb:not(#b-menu){display:grid;animation:drop .18s ease-out both}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.touch #tr.open #b-menu,body.narrow #tr.open #b-menu{background:#3d3428;color:#fff}
+.lhint{font-size:13px;opacity:.75;margin-top:10px}#modal .lrow{display:flex;gap:10px;flex-wrap:wrap}
+/* ---- Handy: Aufgabe ganz oben, schlanker; Statistik nur im Buch ---- */
+.touch #hud,body.narrow #hud{top:max(10px,env(safe-area-inset-top));max-width:calc(100vw - 84px)}
+.touch #place,body.narrow #place{display:none}
+.touch #stats,body.narrow #stats{display:none!important}
+.touch #obj,body.narrow #obj{padding:7px 11px}.touch #obj-de,body.narrow #obj-de{font-size:12px}
+.touch #toasts,body.narrow #toasts{top:calc(max(10px,env(safe-area-inset-top)) + 96px);bottom:auto;width:min(360px,calc(100vw - 24px))}
+/* ---- schwebender Joystick: erscheint dort, wo der Finger aufsetzt ---- */
+.touch #joy{display:none;left:0;top:0;bottom:auto;transform:translate(-50%,-50%);pointer-events:none;background:rgba(255,255,255,.35)}
+.touch #joy.on{display:block}
 </style>
 </head>
 <body>
@@ -190,9 +209,12 @@ details.ch .chips{margin:10px 0}.ppsum{font:700 15px Nunito;margin-bottom:6px}.p
 <div id="bubble"></div>
 <div id="hud"><div id="place">El pueblo</div><button id="obj" type="button" data-ua="curGoal"><span id="obj-ch"></span><b id="obj-es"></b><span id="obj-de"></span><span class="orow"><span id="obj-dots"></span><span id="obj-n"></span></span></button></div><div id="arrow"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2l7 18-7-4-7 4z" fill="currentColor"/></svg><span></span></div>
 <div id="tr">
+ <button class="rb" id="b-menu" data-ua="menu"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
  <button class="rb" id="b-book" data-ua="bookBtn"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 4.5C4 3.7 4.7 3 5.5 3H11v17H5.5C4.7 20 4 19.3 4 18.5z" fill="#3fa66b"/><path d="M13 3h5.5c.8 0 1.5.7 1.5 1.5v14c0 .8-.7 1.5-1.5 1.5H13z" fill="#5ab0ea"/><path d="M6.5 7h2.5M6.5 10h2.5M15.5 7h2M15.5 10h2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></button>
  <button class="rb" id="b-rev" data-ua="revBtn"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="15" rx="3" fill="#ffd54f"/><rect x="8" y="3" width="13" height="15" rx="3" fill="#ff9fc9" stroke="#fff" stroke-width="1.5"/><path d="M12 10.5l2 2 3.5-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span id="due">0</span></button>
  <button class="rb" id="b-snd" data-ua="sndBtn"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+ <button class="rb" id="b-mus" data-ua="musicOff"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M9 17V5.5l10-2V15" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.8" fill="currentColor"/><circle cx="16.5" cy="15.5" r="2.8" fill="currentColor"/></svg></button>
+ <button class="rb" id="b-lang" data-ua="langBtn"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="#3fa66b" stroke-width="2" fill="none"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" stroke="#3fa66b" stroke-width="1.8" fill="none"/></svg></button>
  <button class="rb" id="b-help" data-ua="tab.help"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#5ab0ea"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="#fff"/></svg></button>
 </div>
 <div id="stats"><div><b id="st-seen">0</b><span class="hide-t" data-u="words">Wörter</span></div><div><b id="st-learn">0</b><span class="hide-t" data-u="learnedS">gelernt</span></div><div><b id="st-draw">0 / 7</b><span class="hide-t" data-u="drawings">Zeichnungen</span></div></div>
@@ -201,7 +223,7 @@ details.ch .chips{margin:10px 0}.ppsum{font:700 15px Nunito;margin-bottom:6px}.p
 <div id="dialog" role="dialog" data-ua="talkBox"><div id="dlg-name"></div><div id="dlg-text"></div><div id="dlg-de"></div>
  <div class="drow"><button class="pill" id="dlg-say" data-ua="listen"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><button class="pill" id="dlg-detog">DE</button><span id="dlg-prog"></span><span class="sp"></span><button class="pill go" id="dlg-next">Weiter</button></div></div>
 <div id="modal"><div class="box"></div></div>
-<div id="touch"><div id="joy" aria-label="Joystick"><i></i></div><button class="tbtn" id="btnA" data-ua="action">E</button><button class="tbtn" id="btnJ" data-ua="jumpA">Salto</button></div>
+<div id="touch"><div id="joy" aria-label="Joystick"><i></i></div><button class="tbtn" id="btnJ" data-ua="jumpA"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M12 4l7 8h-4.5v7h-5v-7H5z" fill="#5a4630"/></svg></button></div>
 <div id="start"><div class="sc">
  <h1>Pueblo Estrella</h1><p class="tag">Deine Oma hat dir ein Haus in einem weißen Dorf in Spanien hinterlassen – und ein Buch, dem sieben Zeichnungen fehlen. Finde sie, Ort für Ort, Wort für Wort. Am Ende kannst du <i>El principito</i> auf Spanisch lesen.</p>
  <ul class="pts" id="pts"></ul>
