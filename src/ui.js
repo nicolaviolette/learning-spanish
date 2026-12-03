@@ -206,8 +206,15 @@ function speak(text,vol){try{const ss=speechSynthesis;const s=String(text).repla
  const go=(useVoice)=>{const u=new SpeechSynthesisUtterance(s);u.lang=LOCALE[LT];if(useVoice&&esVoice&&!voiceBad)u.voice=esVoice;u.rate=0.9;u.volume=vol==null?1:Math.max(0.15,vol);
   u.onerror=e=>{if(useVoice&&e.error!=='interrupted'&&e.error!=='canceled'){voiceBad=true;go(false)}};spkU=u;ss.speak(u)};
  // Chrome verschluckt manchmal einen Satz, der direkt nach cancel() kommt – daher kurz warten
- spkT=setTimeout(()=>go(true),busy?80:0)}catch(e){}}
-function wakeAudio(){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}try{if(speechSynthesis.paused)speechSynthesis.resume()}catch(e){}}
+ if(busy)spkT=setTimeout(()=>go(true),80);else go(true)}catch(e){}}
+let speechUnlocked=false;
+function wakeAudio(){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();
+  // iOS: einmal einen stillen Ton im Tipp-Moment abspielen, sonst bleibt Web-Audio stumm
+  if(!actx._unl){const b=actx.createBuffer(1,1,22050),src=actx.createBufferSource();src.buffer=b;src.connect(actx.destination);src.start(0);actx._unl=1}}catch(e){}
+ try{if(speechSynthesis.paused)speechSynthesis.resume();
+  // Handys erlauben Sprachausgabe erst, nachdem sie einmal direkt beim Tippen gestartet wurde
+  if(!speechUnlocked){speechUnlocked=true;const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang=LOCALE[LT];speechSynthesis.speak(u)}}catch(e){}
+ try{if(S.started)Music.start()}catch(e){}}
 addEventListener('pointerdown',wakeAudio,true);addEventListener('keydown',wakeAudio,true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)wakeAudio()});
 let actx=null;function chime(){try{if(!actx)return;if(actx.state==='suspended')actx.resume();const t=actx.currentTime;[784,988,1319].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*0.07);g.gain.linearRampToValueAtTime(0.07,t+i*0.07+0.02);g.gain.exponentialRampToValueAtTime(0.001,t+i*0.07+0.35);o.connect(g).connect(actx.destination);o.start(t+i*0.07);o.stop(t+i*0.07+0.4)})}catch(e){}}
@@ -366,21 +373,27 @@ function bindUI(){if(S.story)computeAvail();renderStart();updateStats();
  addEventListener('keyup',e=>{keys[e.code]=false});addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
  setInterval(()=>{if(!S.started||uiBlock())return;if(keys.KeyZ)S.yaw+=0.05;if(keys.KeyX)S.yaw-=0.05},16);
  setInterval(()=>{if(S.started&&player){S.pos=[player.position.x,player.position.z,player.userData.head||0];save()}},5000);
- const cv=renderer.domElement;let drag=null;
- cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y0:S.yaw,id:e.pointerId}});addEventListener('pointermove',e=>{if(drag&&drag.id===e.pointerId)S.yaw=drag.y0-(e.clientX-drag.x)*0.006});addEventListener('pointerup',e=>{if(drag&&drag.id===e.pointerId)drag=null});
+ // Zeiger: Finger ziehen = Joystick genau dort, wo der Finger aufsetzt; zweiter Finger oder Maus ziehen = Kamera drehen; kurz tippen = Ding benutzen
+ const cv=renderer.domElement;cv.style.touchAction='none';const ptrs=new Map();let joyP=null;const jb=$('#joy'),jk=$('#joy i');
+ cv.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x0:e.clientX,y0:e.clientY,t0:performance.now(),yaw0:S.yaw,type:e.pointerType,moved:false});try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+ addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x0,dy=e.clientY-p.y0;
+  if(!p.moved&&Math.hypot(dx,dy)>10){p.moved=true;if(p.type!=='mouse'&&joyP==null&&!uiBlock()){joyP=e.pointerId;p.joy=true;jb.style.left=p.x0+'px';jb.style.top=p.y0+'px';jb.classList.add('on');autoWalk=null}}
+  if(p.joy){const R=62;let jx=dx/R,jy=dy/R;const l=Math.hypot(jx,jy);if(l>1){jx/=l;jy/=l}joy={x:jx,y:jy,on:true};jk.style.transform=`translate(${jx*36}px,${jy*36}px)`}
+  else if(p.moved)S.yaw=p.yaw0-dx*0.006});
+ const ptrUp=e=>{const p=ptrs.get(e.pointerId);if(!p)return;ptrs.delete(e.pointerId);
+  if(p.joy){joyP=null;joy={x:0,y:0,on:false};jk.style.transform='';jb.classList.remove('on')}
+  else if(!p.moved&&e.type==='pointerup'&&performance.now()-p.t0<500)tapWorld(e.clientX,e.clientY)};
+ addEventListener('pointerup',ptrUp);addEventListener('pointercancel',ptrUp);
  cv.addEventListener('wheel',e=>{camDist=Math.max(5,Math.min(20,(camDist||12)+e.deltaY*0.01));e.preventDefault()},{passive:false});
- const jb=$('#joy'),jk=$('#joy i');let jid=null,jc=null;
- jb.addEventListener('pointerdown',e=>{jid=e.pointerId;const r=jb.getBoundingClientRect();jc={x:r.left+r.width/2,y:r.top+r.height/2,R:r.width/2};jb.setPointerCapture(e.pointerId);mv(e)});
- const mv=e=>{if(e.pointerId!==jid)return;let dx=(e.clientX-jc.x)/jc.R,dy=(e.clientY-jc.y)/jc.R;const l=Math.hypot(dx,dy);if(l>1){dx/=l;dy/=l}joy={x:dx,y:dy,on:true};jk.style.transform=`translate(${dx*36}px,${dy*36}px)`};
- jb.addEventListener('pointermove',mv);const ju=e=>{if(e.pointerId!==jid)return;jid=null;joy={x:0,y:0,on:false};jk.style.transform=''};jb.addEventListener('pointerup',ju);jb.addEventListener('pointercancel',ju);
- $('#btnA').onclick=()=>{if(ovOpen){const b=$('#ov .go');if(b)b.click();return}if(dlg)nextLine();else if(focus)interact(focus);else if(curReg.id==='bus'&&busPending)openBusMenu()};$('#btnJ').onclick=()=>{if(jumpY===0){vy=6.2;jumpY=0.001;lying=sitting=false}};
+ $('#btnJ').onclick=()=>{if(jumpY===0){vy=6.2;jumpY=0.001;lying=sitting=false}};
+ $('#b-menu').onclick=()=>$('#tr').classList.toggle('open');$('#tr').addEventListener('click',e=>{if(e.target.closest('.rb')&&!e.target.closest('#b-menu'))$('#tr').classList.remove('open')});$('#b-mus').onclick=toggleMusic;renderMusicBtn();$('#b-lang').onclick=openLangModal;
  $('#b-book').onclick=()=>openBook();$('#b-rev').onclick=startReview;$('#b-snd').onclick=toggleSound;$('#b-help').onclick=()=>openBook('help');$('#obj').onclick=()=>openBook('historia');
  $('#dlg-next').onclick=nextLine;$('#dlg-detog').onclick=()=>{dlg.de=!dlg.de;$('#dlg-de').style.display=dlg.de?'block':'none'};$('#dlg-say').onclick=()=>{const l=dlg.lines[dlg.i];speak(l.p.map(s=>s.t).join(''))};
  document.body.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t){const k=t.dataset.k;if(!DICT[k])return;if(t.classList.contains('chip')&&t.closest('#card')){cardKey=k;seen(k);renderCard();if(S.sound)speak(DICT[k].es);return}
    if(t.classList.contains('wr')&&!S.w[k])return;openCard(null,k);return}
   const s=e.target.closest('[data-say]');if(s){speak(s.dataset.say);return}
   if(e.target.closest('[data-know]')){const k=cardKey;const w=S.w[k]||(S.w[k]={s:now(),b:0,d:now(),c:0,x:0});w.b=Math.max(w.b,3);w.d=now()+INT[3];save();updateStats();renderCard()}});
- $('#card .x').onclick=closeCard;if(isTouch)document.body.classList.add('touch');renderSoundBtn()}
+ $('#card .x').onclick=closeCard;if(isTouch)document.body.classList.add('touch');const nar=()=>document.body.classList.toggle('narrow',innerWidth<700);nar();addEventListener('resize',nar);renderSoundBtn()}
 function toggleSound(){S.sound=!S.sound;save();renderSoundBtn();if(!S.sound)try{speechSynthesis.cancel()}catch(e){}}
 function renderSoundBtn(){$('#b-snd').classList.toggle('off',!S.sound);$('#b-snd').setAttribute('aria-label',S.sound?U('soundOff'):U('soundOn'))}
 // ---------- Datenprüfung ----------
@@ -402,3 +415,40 @@ function applyTemplateText(){document.documentElement.lang=NL;document.querySele
 
 // Sicherheitsnetz gegen Hänger: Episode abgeschlossen, aber kein Fenster offen -> Abschlussfenster wieder zeigen
 setInterval(()=>{if(!S.started||!S.story||S.story.fin||doneDue||STEP()||ovOpen||modalOpen||dlg||fading)return;doneDue=true;setTimeout(chapterDone,300)},1500);
+
+// ---------- Hintergrundmusik: ruhige Gitarren-Arpeggios im andalusischen Stil, live erzeugt ----------
+const Music=(()=>{let master=null,timer=0,next=0,step=0,on=false;const SEQS={
+ day:{bpm:84,ch:[[57,64,69,72,76],[55,62,67,71,74],[53,60,65,69,72],[52,59,64,68,71]]},          // Am G F E
+ city:{bpm:92,ch:[[60,64,67,72,76],[57,64,69,72,76],[53,60,65,69,72],[55,62,67,71,74]]},        // C Am F G
+ night:{bpm:66,ch:[[57,64,69,72,76],[53,60,65,69,72],[50,57,62,65,69],[52,59,64,68,71]]}};      // Am F Dm E
+ const pat=[0,2,1,3,2,4,3,2];
+ function mood(){const r=curReg||{};if(r.disc||r.env==='space'||(typeof isNight==='function'&&isNight()))return 'night';if(/^s2|ciudad|piso|metro/.test((CH()&&CH().id)||'')||r.city)return 'city';return 'day'}
+ function hz(m){return 440*Math.pow(2,(m-69)/12)}
+ function pluck(m,t,v){const o=actx.createOscillator(),o2=actx.createOscillator(),g=actx.createGain(),f=actx.createBiquadFilter();
+  o.type='triangle';o2.type='sine';o.frequency.value=hz(m);o2.frequency.value=hz(m)*2.003;f.type='lowpass';f.frequency.setValueAtTime(2600,t);f.frequency.exponentialRampToValueAtTime(700,t+0.9);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+0.008);g.gain.exponentialRampToValueAtTime(0.0001,t+1.6);
+  o.connect(f);o2.connect(f);f.connect(g);g.connect(master);o.start(t);o2.start(t);o.stop(t+1.7);o2.stop(t+1.7)}
+ function tick(){if(!on||!actx)return;const sq=SEQS[mood()];const dur=60/sq.bpm/2;
+  // beim Vorlesen leiser
+  try{master.gain.setTargetAtTime(speechSynthesis.speaking?0.035:0.09,actx.currentTime,0.25)}catch(e){}
+  while(next<actx.currentTime+0.35){const bar=Math.floor(step/8)%sq.ch.length,ch=sq.ch[bar],i=step%8;
+   if(i===0)pluck(ch[0]-12,next,0.5);pluck(ch[pat[i]],next,i%2?0.22:0.3);if(i===4&&step%16===4)pluck(ch[4]+12,next+dur*0.5,0.12);
+   next+=dur*(i%2?0.94:1.06);step++}}
+ return{start(){if(on||!S.music||!actx)return;on=true;if(!master){master=actx.createGain();master.gain.value=0;master.connect(actx.destination)}
+   master.gain.setTargetAtTime(0.09,actx.currentTime,1.2);next=actx.currentTime+0.1;timer=setInterval(tick,120)},
+  stop(){if(!on)return;on=false;clearInterval(timer);try{master.gain.setTargetAtTime(0,actx.currentTime,0.3)}catch(e){}},
+  get on(){return on}}})();
+if(S.music==null)S.music=true;
+function toggleMusic(){S.music=!S.music;save();if(S.music){wakeAudio();Music.start()}else Music.stop();renderMusicBtn()}
+function renderMusicBtn(){const b=$('#b-mus');if(b){b.classList.toggle('off',!S.music);b.setAttribute('aria-label',U(S.music?'musicOff':'musicOn'))}}
+
+function openLangModal(){showModal(`<h2>${U('langTitle')}</h2><div class="lrow">${langPick('m')}</div><p class="lhint">${U('langHint')}</p>`,'lang');bindLangPick('m')}
+// Antippen/Anklicken von Dingen in der Welt: nahe Dinge sofort benutzen, entfernte ansteuern
+let autoWalk=null;
+function pickAt(x,y){if(uiBlock()||modalOpen||ovOpen||dlg)return null;const list=(REGOBJ[curReg.id]||[]).concat(NPCS.filter(n=>n.reg===curReg.id));let best=null,bd=1e9;
+ for(const ob of list){if(!ob.anchor||!(ob.kind==='door'||targets.includes(ob)||eligible(ob)))continue;const d3=Math.hypot(ob.x-player.position.x,ob.z-player.position.z);if(d3>28)continue;
+  tmpV.copy(ob.anchor);tmpV.project(camera);if(tmpV.z>1)continue;const sx=(tmpV.x*0.5+0.5)*innerWidth,sy=(-tmpV.y*0.5+0.5)*innerHeight;
+  const r=Math.max(46,Math.min(120,900/Math.max(3,d3)));const d=Math.hypot(sx-x,(sy-y)*0.8);if(d>r)continue;const sc=d-(targets.includes(ob)?25:0)+d3*1.5;if(sc<bd){bd=sc;best=ob}}
+ return best}
+function tapWorld(x,y){const ob=pickAt(x,y);if(!ob)return false;const d=edgeDist(ob,player.position.x,player.position.z);
+ if(d<2.4){interact(ob,true)}else{autoWalk={ob,until:clock3.elapsedTime+12,last:d,lt:clock3.elapsedTime};toast(esc(TP('walkTo'))+' '+esc(ob.kind==='npc'?(ob.name||''):tPlain(wordIn(ob.words[0],LT).w)),'')}return true}
