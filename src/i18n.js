@@ -1,10 +1,12 @@
 // ===== Sprachen: Muttersprache (NL) + Lernsprache (LT) – jede Kombination aus 6 Sprachen =====
 const SIGNLOG=new Set();
 const LANGS=['es','de','en','fr','pt','it'];            // Muttersprachen (Oberfläche)
-const TLANGS=LANGS.concat(['nds','ja','zh','ko']);     // Lernsprachen
-const LNAME={es:'Español',de:'Deutsch',en:'English',fr:'Français',pt:'Português',it:'Italiano',nds:'Plattdüütsch',ja:'日本語',zh:'中文',ko:'한국어'};
-const LOCALE={es:'es-ES',de:'de-DE',en:'en-GB',fr:'fr-FR',pt:'pt-BR',it:'it-IT',nds:'de-DE',ja:'ja-JP',zh:'zh-CN',ko:'ko-KR'};
-const ROMLANGS=['ja','zh','ko'];
+const TLANGS=LANGS.concat(['nds','nb','nl','pl','ru','tr','id','ar','hi','ja','zh','ko']);     // Lernsprachen
+const LNAME={es:'Español',de:'Deutsch',en:'English',fr:'Français',pt:'Português',it:'Italiano',nds:'Plattdüütsch',nb:'Norsk',nl:'Nederlands',pl:'Polski',ru:'Русский',tr:'Türkçe',id:'Bahasa Indonesia',ar:'العربية',hi:'हिन्दी',ja:'日本語',zh:'中文',ko:'한국어'};
+const LOCALE={es:'es-ES',de:'de-DE',en:'en-GB',fr:'fr-FR',pt:'pt-BR',it:'it-IT',nds:'de-DE',nb:'nb-NO',nl:'nl-NL',pl:'pl-PL',ru:'ru-RU',tr:'tr-TR',id:'id-ID',ar:'ar-SA',hi:'hi-IN',ja:'ja-JP',zh:'zh-CN',ko:'ko-KR'};
+const ROMLANGS=['ja','zh','ko','ru','ar','hi'];
+const RTL=['ar'];const CJK=['ja','zh','ko'];
+const NOART=['en','ja','zh','ko','ru','tr','id','ar','hi','pl'];
 const LKEY='pueblo-estrella-lang';
 const LCFG=(()=>{let c=null;try{c=JSON.parse(localStorage.getItem(LKEY)||'null')}catch(e){}
  if(c&&LANGS.includes(c.n)&&TLANGS.includes(c.t)&&c.n!==c.t)return c;
@@ -20,10 +22,10 @@ function TPx(k,lang){if(!UL.includes(lang)){const t=typeof TPH2!=='undefined'&&T
 function TP(k){return TPx(k,LT)}function TPn(k){return TPx(k,NL)}
 function SG(t){if(LT==='es'||!t)return t;if(!UL.includes(LT)){const x=typeof SIGNS2!=='undefined'&&SIGNS2[LT]&&SIGNS2[LT][t];return x?x.split('|')[0]:t}const m=typeof SIGNS!=='undefined'&&SIGNS[t];return m?(m[UL.indexOf(LT)]||t):t}
 // ---- Artikel / Genus je Lernsprache ----
-const ARTS={es:/^(el|la|los|las|lo)\s+/i,de:/^(der|die|das)\s+/i,nds:/^(de|dat)\s+/i,fr:/^(le|la|les)\s+|^(l['’])/i,pt:/^(o|a|os|as)\s+/i,it:/^(il|lo|la|i|gli|le)\s+|^(l['’])/i,en:/^(to)\s+/i};
-const GEN={dat:'n',el:'m',los:'m',lo:'m',la:'f',las:'f',der:'m',die:'f',das:'n',le:'m',les:'m',o:'m',os:'m',a:'f',as:'f',il:'m',i:'m',gli:'m'};
+const ARTS={es:/^(el|la|los|las|lo)\s+/i,de:/^(der|die|das)\s+/i,nds:/^(de|dat)\s+/i,nb:/^(en|ei|et|å)\s+/i,nl:/^(de|het)\s+/i,fr:/^(le|la|les)\s+|^(l['’])/i,pt:/^(o|a|os|as)\s+/i,it:/^(il|lo|la|i|gli|le)\s+|^(l['’])/i,en:/^(to)\s+/i};
+const GEN={dat:'n',en:'m',ei:'f',et:'n',het:'n',el:'m',los:'m',lo:'m',la:'f',las:'f',der:'m',die:'f',das:'n',le:'m',les:'m',o:'m',os:'m',a:'f',as:'f',il:'m',i:'m',gli:'m'};
 function tSplit(s,lang){lang=lang||LT;s=String(s||'');let g=null;const m=s.match(/:(m|f)$/);if(m){g=m[1];s=s.slice(0,-2)}const re=ARTS[lang];const a=re&&s.match(re);
- if(!a)return {art:'',w:s,g};const art=(a[1]||a[2]);const w=s.slice(a[0].length);if(!g)g=lang==='en'?null:(GEN[art.toLowerCase()]||null);if(lang==='it'&&art.toLowerCase()==='le')g='f';if(lang==='nds'&&!g)g='m';return {art,w,g,sep:a[2]?'':' '}}
+ if(!a)return {art:'',w:s,g};const art=(a[1]||a[2]);const w=s.slice(a[0].length);if(!g)g=lang==='en'?null:(GEN[art.toLowerCase()]||null);if(lang==='it'&&art.toLowerCase()==='le')g='f';if((lang==='nds'||lang==='nl')&&!g)g='m';if(lang==='nb'&&art.toLowerCase()==='å')g=null;return {art,w,g,sep:a[2]?'':' '}}
 function tPlain(s){return String(s||'').replace(/:(m|f)$/,'')}
 // ---- Wörter: DICT bleibt nach dem spanischen Schlüssel geordnet, Anzeige je Sprache ----
 function deLemma(g){return g.replace(/\([^)]*\)/g,'').split(/[;,]/)[0].replace(/\s+/g,' ').trim()}
@@ -48,6 +50,13 @@ function segIn(id,es,de,lang){let s=segRaw(id,es,de,lang);if(!s)return s;const l
 Object.assign(LIN.es,{nds:'en bajo alemán',ja:'en japonés',zh:'en chino',ko:'en coreano'});Object.assign(LIN.de,{nds:'auf Plattdeutsch',ja:'auf Japanisch',zh:'auf Chinesisch',ko:'auf Koreanisch'});
 Object.assign(LIN.en,{nds:'in Low German',ja:'in Japanese',zh:'in Chinese',ko:'in Korean'});Object.assign(LIN.fr,{nds:'en bas allemand',ja:'en japonais',zh:'en chinois',ko:'en coréen'});
 Object.assign(LIN.pt,{nds:'em baixo-alemão',ja:'em japonês',zh:'em chinês',ko:'em coreano'});Object.assign(LIN.it,{nds:'in basso tedesco',ja:'in giapponese',zh:'in cinese',ko:'in coreano'});
+Object.assign(LIN.es,{nb:'en noruego',nl:'en neerlandés',pl:'en polaco',ru:'en ruso',tr:'en turco',id:'en indonesio',ar:'en árabe',hi:'en hindi'});
+Object.assign(LIN.de,{nb:'auf Norwegisch',nl:'auf Niederländisch',pl:'auf Polnisch',ru:'auf Russisch',tr:'auf Türkisch',id:'auf Indonesisch',ar:'auf Arabisch',hi:'auf Hindi'});
+Object.assign(LIN.en,{nb:'in Norwegian',nl:'in Dutch',pl:'in Polish',ru:'in Russian',tr:'in Turkish',id:'in Indonesian',ar:'in Arabic',hi:'in Hindi'});
+Object.assign(LIN.fr,{nb:'en norvégien',nl:'en néerlandais',pl:'en polonais',ru:'en russe',tr:'en turc',id:'en indonésien',ar:'en arabe',hi:'en hindi'});
+Object.assign(LIN.pt,{nb:'em norueguês',nl:'em neerlandês',pl:'em polonês',ru:'em russo',tr:'em turco',id:'em indonésio',ar:'em árabe',hi:'em híndi'});
+Object.assign(LIN.it,{nb:'in norvegese',nl:'in olandese',pl:'in polacco',ru:'in russo',tr:'in turco',id:'in indonesiano',ar:'in arabo',hi:'in hindi'});
+LIN.nb={nb:'på norsk'};LIN.nl={nl:'in het Nederlands'};LIN.pl={pl:'po polsku'};LIN.ru={ru:'по-русски'};LIN.tr={tr:'Türkçe'};LIN.id={id:'dalam bahasa Indonesia'};LIN.ar={ar:'بالعربية'};LIN.hi={hi:'हिन्दी में'};
 LIN.nds={nds:'op Platt'};LIN.ja={ja:'日本語で'};LIN.zh={zh:'用中文'};LIN.ko={ko:'한국어로'};
 const TX=typeof TXD!=='undefined'?TXD:{};
 // ---- Umschrift (Rōmaji, Pinyin, Koreanisch automatisch) ----
@@ -64,28 +73,51 @@ function hangulRom(t){// Revidierte Romanisierung mit Bindung und Nasalierung (v
   if(fi){if(nIni===11&&fi!==21)out+=FL[fi];else{let f=F[fi];if(nIni===2||nIni===6){if(f==='k')f='ng';else if(f==='t')f='n';else if(f==='p')f='m'}out+=f}}
   prevF=fi}
  return out}
-function romOf(text){if(!ROMLANGS.includes(LT))return '';const p=stripMk(text).trim();if(!p)return '';const r=ROMMAP.get(p);if(r!=null)return r;if(LT==='ko')return hangulRom(p);return ''}
+function cyrRom(t){const M={'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'yo','ж':'zh','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'kh','ц':'ts','ч':'ch','ш':'sh','щ':'shch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya'};
+ return [...t].map(c=>{const l=c.toLowerCase();const r=M[l];if(r==null)return c;return c!==l&&r?r[0].toUpperCase()+r.slice(1):r}).join('')}
+function devaRom(t){// Devanagari -> lesbare Umschrift mit Schwa-Tilgung (vereinfacht)
+ const C={'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'n','च':'ch','छ':'chh','ज':'j','झ':'jh','ञ':'n','ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n','त':'t','थ':'th','द':'d','ध':'dh','न':'n','प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h'};
+ const NK={'क':'q','ख':'kh','ग':'gh','ज':'z','ड':'r','ढ':'rh','फ':'f'};
+ const V={'अ':'a','आ':'aa','इ':'i','ई':'ee','उ':'u','ऊ':'oo','ऋ':'ri','ए':'e','ऐ':'ai','ओ':'o','औ':'au','ऑ':'o'},MT={'ा':'aa','ि':'i','ी':'ee','ु':'u','ू':'oo','ृ':'ri','े':'e','ै':'ai','ो':'o','ौ':'au','ॉ':'o'};
+ return String(t).split(/([^ऀ-ॿ]+)/).map(w=>{if(!/[ऀ-ॿ]/.test(w))return w;
+  const ch=[...w.normalize('NFD')];const seg=[];
+  for(let i=0;i<ch.length;i++){const c=ch[i];
+   if(C[c]!=null){let cc=C[c];if(ch[i+1]==='़'){cc=NK[c]||cc;i++}let v='a';const n=ch[i+1];if(n==='्'){v='';i++}else if(MT[n]!=null){v=MT[n];i++}seg.push({c:cc,v,sch:v==='a'})}
+   else if(V[c]!=null)seg.push({c:'',v:V[c]});
+   else if(c==='ं'||c==='ँ'){if(seg.length)seg[seg.length-1].n=1}
+   else if(c==='ः'){if(seg.length)seg[seg.length-1].v+='h'}
+   else if(c==='।')seg.push({c:'.',v:''});else if(c!=='़')seg.push({c,v:''})}
+  const L=seg.length;if(L>1&&seg[L-1].sch&&!seg[L-1].n)seg[L-1].v='';
+  for(let i=L-2;i>=1;i--){const x=seg[i];if(x.sch&&!x.n&&seg[i-1].v&&seg[i+1].c&&seg[i+1].v)x.v=''}
+  return seg.map(x=>x.c+x.v+(x.n?'n':'')).join('')}).join('')}
+function romOf(text){if(!ROMLANGS.includes(LT))return '';const p=stripMk(text).trim();if(!p)return '';const r=ROMMAP.get(p);if(r!=null)return r;if(LT==='ko')return hangulRom(p);if(LT==='ru')return cyrRom(p);if(LT==='hi')return devaRom(p);return ''}
 function RM(text,cls){const r=romOf(text);return r?`<span class="rom${cls?' '+cls:''}">${String(r).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/\n/g,'<br>')}</span>`:''}
 // Lernwörter im übersetzten Satz automatisch markieren: [Fundstelle=Schlüssel]
-const LETR='A-Za-zÀ-ÖØ-öø-ÿĀ-ž';
+// Endungen, mit denen ein Lernwort im Satz noch erkannt wird
+const SUFX={de:['e','en','n','er','s'],nds:['e','en','n','er','s'],nb:['en','et','a','er','ene','e','t','r','te','de','s'],nl:['en','e','s','t','de','te','je','tje','n'],
+ pl:['a','u','y','e','ie','em','ą','ę','ami','ach','om','i','ów','owi','ej','ego','emu','ym','ach'],ru:['а','у','ы','е','и','ой','ом','ах','ами','ам','я','ю','ей','ого','ому','ую','ая','ые','ых'],
+ tr:['i','ı','u','ü','e','a','de','da','den','dan','ler','lar','yi','yı','yu','yü','ya','ye','in','ın','un','ün','nin','nın'],id:['nya','kan','an','i','lah']};
+const LETR='A-Za-zÀ-ÖØ-öø-ÿĀ-žƀ-ɏЀ-ӿ\u0900-\u097F';
 function formsOf(k){const raw=wordIn(k,LT).w;const alts=[];
  tPlain(raw).replace(/\([^)]*\)/g,'').split(/[;,/]/).forEach(x=>{let w=x.trim();if(!w)return;const t=tSplit(w);w=t.w.trim();
   if(LT==='en')w=w.replace(/^to\s+/i,'');w=w.replace(/[¡!¿?.…]+$/,'').replace(/^[¡¿]/,'').trim();if(w)alts.push(w)});
  const al=(typeof WALIAS!=='undefined'&&WALIAS[LT]&&WALIAS[LT][k])||[];al.forEach(x=>alts.unshift(x));
  const f=[];for(const base of alts){f.push(base);
-  if(ROMLANGS.includes(LT)){const b=base.replace(/^[～~…]+|[～~…。．！？!?]+$/g,'').trim();if(b&&b!==base)f.push(b);
+  if(CJK.includes(LT)){const b=base.replace(/^[～~…]+|[～~…。．！？!?]+$/g,'').trim();if(b&&b!==base)f.push(b);
    const st=LT==='ja'?b.replace(/(します|する|[るうくぐすつぬぶむいなのた])$/,''):LT==='ko'?b.replace(/다$/,''):'';if(st&&st!==b&&st.length>=1)f.push(st+'*');
    if(LT==='ko'&&/하다$/.test(b)&&b.length>=4)f.push(b.slice(0,-2));continue}
-  if(LT==='de'||LT==='nds')f.push(base+'e',base+'en',base+'n',base+'er',base+'s');
+  if(SUFX[LT])SUFX[LT].forEach(x=>f.push(base+x));
   else{f.push(base+'s',base+'es');if(LT==='en'){f.push(base+'d',base+'ed',base+'ing',base.replace(/e$/,'')+'ing',base.replace(/y$/,'ies'))}}
-  const parts=base.split(/\s+/);const L=LT==='de'?2:3;
+  if(LT==='nb'&&/e$/.test(base)&&!/\s/.test(base)){const st=base.slice(0,-1);f.push(st+'a',base+'n',base+'ne',base+'ns',st+'ene')}
+  if(LT==='tr'||LT==='id'){if(base.length>=4&&!/\s/.test(base))f.push(base+'*')}
+  const parts=base.split(/\s+/);const L=LT==='de'||LT==='nb'||LT==='nl'?2:3;
   if(parts.length===1&&base.length>5)f.push(base.slice(0,Math.max(4,base.length-L))+'*');
   else if(parts.length>1&&parts[0].length>4){f.push(parts[0].slice(0,Math.max(4,parts[0].length-L))+'*'+' '+parts.slice(1).join(' '))}}
  return f}
 function autoMark(text,keys,force){if(LT==='es'&&!force)return {t:text,x:[]};let t=String(text||'');const extra=[];
  const ks=[...new Set(keys)].filter(k=>DICT[k]).sort((a,b)=>tSplit(wordIn(b,LT).w).w.length-tSplit(wordIn(a,LT).w).w.length);
- for(const k of ks){let done=false;for(const f of formsOf(k)){const esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const STAR=ROMLANGS.includes(LT)?'[\u3040-\u30ff\uac00-\ud7af]*':'['+LETR+']*';const core=f.split('*').map(esc).join(STAR);if(f.replace('*','').length<(ROMLANGS.includes(LT)?1:2))continue;
-   const re=new RegExp('(^|[^'+LETR+'\\[=])('+core+')(?!['+LETR+'])','i');
+ for(const k of ks){let done=false;for(const f of formsOf(k)){const esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const STAR=CJK.includes(LT)?'[\u3040-\u30ff\uac00-\ud7af]*':LT==='ar'?'[\u0600-\u06FF]*':'['+LETR+']*';const core=f.split('*').map(esc).join(STAR);if(f.replace('*','').length<(CJK.includes(LT)?1:2))continue;
+   const re=LT==='ar'?new RegExp('()('+core+')'):new RegExp('(^|[^'+LETR+'\\[=])('+core+')(?!['+LETR+'])','i');
    // nur außerhalb bereits markierter Stellen ersetzen
    const parts=t.split(/(\[[^\]]*\])/);for(let i=0;i<parts.length;i+=2){const m=parts[i].match(re);if(m){parts[i]=parts[i].replace(re,(all,pre,word)=>pre+'['+word+'='+k+']');done=true;break}}
    if(done){t=parts.join('');break}}

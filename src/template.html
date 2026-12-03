@@ -205,7 +205,9 @@ details.ch .chips{margin:10px 0}.ppsum{font:700 15px Nunito;margin-bottom:6px}.p
 .say:has(> .rom){flex-direction:column;align-items:flex-start;gap:2px}
 .rom{display:block;font:italic 500 .72em/1.25 "Nunito",system-ui,sans-serif;opacity:.72;letter-spacing:.01em;margin-top:1px;white-space:normal}
 #dlg-text .rom{font-size:.8em;margin-top:4px}.lbl .rom{font-size:11px;margin:-2px 0 2px}.opt .rom{font-size:.72em}.wcell .rom{font-size:10px}
-body{font-family:"Nunito",system-ui,"Hiragino Sans","Yu Gothic","PingFang SC","Microsoft YaHei","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+body{font-family:"Nunito",system-ui,"Hiragino Sans","Yu Gothic","PingFang SC","Microsoft YaHei","Apple SD Gothic Neo","Malgun Gothic","Geeza Pro","Noto Naskh Arabic","Kohinoor Devanagari","Noto Sans Devanagari",sans-serif}
+/* Arabisch: jeder Absatz bekommt seine Leserichtung aus dem Text selbst */
+body.rtlT :where(p,h1,h2,h3,div,span,b,i,small,button,li,label,td){unicode-bidi:plaintext}
 </style>
 </head>
 <body>

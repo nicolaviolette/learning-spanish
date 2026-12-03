@@ -2,7 +2,7 @@
 
 Ein kleines 3D-Dorf im Browser, in dem jedes Ding sein Wort in der Sprache trägt, die du lernst. Ziel: von A2 zu B2 – und *Der kleine Prinz* in der neuen Sprache verstehen.
 
-**Sprachen:** Am Anfang wählst du, welche Sprache du sprichst und welche du lernen willst. Sprechen: Deutsch, Español, English, Français, Português oder Italiano. Lernen: dieselben sechs – und dazu Plattdeutsch, Japanisch, Chinesisch und Koreanisch. Die ganze Geschichte (beide Staffeln), alle 895 Wörter, Beispielsätze, Schilder und Tagebücher gibt es in jeder Lernsprache; bei Japanisch und Chinesisch steht unter jedem Satz die Umschrift (Rōmaji bzw. Pinyin), bei Koreanisch die Revidierte Romanisierung. Im Quiz zählt auch die Umschrift als richtige Antwort. Jede Lernsprache hat ihren eigenen Spielstand. Wechseln kannst du jederzeit über das 🌐-Symbol oben rechts (auf dem Handy im ☰-Menü) oder im Startbildschirm.
+**Sprachen:** Am Anfang wählst du, welche Sprache du sprichst und welche du lernen willst. Sprechen: Deutsch, Español, English, Français, Português oder Italiano. Lernen: dieselben sechs – und dazu Plattdeutsch, Norwegisch, Japanisch, Chinesisch und Koreanisch. Die ganze Geschichte (beide Staffeln), alle 895 Wörter, Beispielsätze, Schilder und Tagebücher gibt es in jeder Lernsprache; bei Japanisch und Chinesisch steht unter jedem Satz die Umschrift (Rōmaji bzw. Pinyin), bei Koreanisch die Revidierte Romanisierung. Im Quiz zählt auch die Umschrift als richtige Antwort. Jede Lernsprache hat ihren eigenen Spielstand. Wechseln kannst du jederzeit über das 🌐-Symbol oben rechts (auf dem Handy im ☰-Menü) oder im Startbildschirm.
 
 **Spielen:** https://nicolaviolette.github.io/learning-spanish/
 
@@ -45,6 +45,7 @@ Die Website ist eine einzige Datei: `index.html`. Sie wird aus den Quellen in `s
 | `src/lang_story2.js` | Die Geschichte auf Plattdeutsch, Japanisch, Chinesisch, Koreanisch; Rōmaji und Pinyin |
 | `src/lang_ui.js` | Oberfläche, Spielsätze und Schilder in allen Sprachen |
 | `src/lang_ui2.js` | Spielsätze und Schilder für Plattdeutsch, Japanisch, Chinesisch, Koreanisch |
+| `src/lang_x_*.js` | Weitere Lernsprachen, je eine Datei: Wörter, Geschichte, Spielsätze, Schilder (z. B. `lang_x_nb.js` = Norwegisch) |
 | `src/lang_alias.js` | Zusatzformen, damit Lernwörter auch in gebeugter Form markiert werden |
 | `src/template.html` | HTML und CSS |
 
