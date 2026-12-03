@@ -110,14 +110,17 @@ function formsOf(k){const raw=wordIn(k,LT).w;const alts=[];
   else{f.push(base+'s',base+'es');if(LT==='en'){f.push(base+'d',base+'ed',base+'ing',base.replace(/e$/,'')+'ing',base.replace(/y$/,'ies'))}}
   if(LT==='nb'&&/e$/.test(base)&&!/\s/.test(base)){const st=base.slice(0,-1);f.push(st+'a',base+'n',base+'ne',base+'ns',st+'ene')}
   if(LT==='ru'||LT==='pl'){const st=w=>w.length>=4?w.replace(LT==='ru'?/(ый|ий|ой|ая|яя|ое|ее|ые|ие|ться|ть|ти|[аяоеьйыиу])$/:/(y|i|a|e|o|ą|ę|ć|ać|ić|yć|eć|ować|ywać|ć)$/,'')+'*':w;f.push(base.split(/\s+/).map(st).join(' '))}
-  if(LT==='tr'||LT==='id'){if(base.length>=4&&!/\s/.test(base))f.push(base+'*')}
+  if(LT==='tr'||LT==='id'){if(base.length>=(LT==='tr'?3:4)&&!/\s/.test(base))f.push(base+'*')}
+  if(LT==='tr'){const SOFT={k:'ğ',p:'b',t:'d',ç:'c'};const st=w=>{if(/m[ae]k$/.test(w)&&w.length>=5){const s=w.slice(0,-3);return (SOFT[s.slice(-1)]&&s.length<=3?s.slice(0,-1)+'['+s.slice(-1)+SOFT[s.slice(-1)]+']':s)+'*'}return w};
+   const v=base.split(/\s+/).map(st).join(' ');if(v!==base)f.push(v.replace(/\[(.)(.)\]/,'$1'),v.replace(/\[(.)(.)\]/,'$2'));
+   if(!/\s/.test(base)&&base.length>=3&&SOFT[base.slice(-1)])f.push(base.slice(0,-1)+SOFT[base.slice(-1)]+'*')}
   const parts=base.split(/\s+/);const L=LT==='de'||LT==='nb'||LT==='nl'?2:3;
   if(parts.length===1&&base.length>5)f.push(base.slice(0,Math.max(4,base.length-L))+'*');
   else if(parts.length>1&&parts[0].length>4){f.push(parts[0].slice(0,Math.max(4,parts[0].length-L))+'*'+' '+parts.slice(1).join(' '))}}
  return f}
 function autoMark(text,keys,force){if(LT==='es'&&!force)return {t:text,x:[]};let t=String(text||'');const extra=[];
  const ks=[...new Set(keys)].filter(k=>DICT[k]).sort((a,b)=>tSplit(wordIn(b,LT).w).w.length-tSplit(wordIn(a,LT).w).w.length);
- for(const k of ks){let done=false;for(const f of formsOf(k)){const esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const STAR=CJK.includes(LT)?'[\u3040-\u30ff\uac00-\ud7af]*':LT==='ar'?'[\u0600-\u06FF]*':'['+LETR+']*';const core=f.split('*').map(esc).join(STAR);if(f.replace('*','').length<(CJK.includes(LT)?1:2))continue;
+ for(const k of ks){let done=false;for(const f of formsOf(k)){const esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const STAR=CJK.includes(LT)?'[\u3040-\u30ff\uac00-\ud7af]*':LT==='ar'?'[\u0600-\u06FF]*':'['+LETR+']*';const core=f.split('*').map(esc).map(x=>LT==='tr'?x.replace(/i/g,'[iİ]'):x).join(STAR);if(f.replace('*','').length<(CJK.includes(LT)?1:2))continue;
    const re=LT==='ar'?new RegExp('()('+core+')'):new RegExp('(^|[^'+LETR+'\\[=])('+core+')(?!['+LETR+'])','i');
    // nur außerhalb bereits markierter Stellen ersetzen
    const parts=t.split(/(\[[^\]]*\])/);for(let i=0;i<parts.length;i+=2){const m=parts[i].match(re);if(m){parts[i]=parts[i].replace(re,(all,pre,word)=>pre+'['+word+'='+k+']');done=true;break}}
