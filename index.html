@@ -4057,7 +4057,7 @@ function updateCamera(dt,t){const env=curReg.env;let d=camDist||(env==='in'?9.5:
  // bei Aktionen näher heran und von der Seite, damit man sieht, was die Figur tut
  const want=(S.started&&actT>t&&env!=='bus')?1:0;camAct+=(want-camAct)*Math.min(1,dt*(want?3:1.8));let yaw=S.yaw;
  if(camAct>0.001){d*=1-(env==='in'?0.3:0.5)*camAct;pitch=pitch+((env==='in'?0.55:0.36)-pitch)*camAct;
-  if(env!=='in'){const h=player.userData.head||0,wr=a=>((a+PI*3)%(PI*2))-PI;const c1=h+PI*0.38,c2=h-PI*0.38;const tgt=Math.abs(wr(c1-S.yaw))<Math.abs(wr(c2-S.yaw))?c1:c2;yaw=S.yaw+wr(tgt-S.yaw)*camAct}}
+  if(env!=='in'){const h=player.userData.head||0,wr=a=>((a+PI*3)%(PI*2))-PI;const c1=h+PI*0.38,c2=h-PI*0.38;const tgt=c1;yaw=S.yaw+wr(tgt-S.yaw)*camAct}}
  const p=player.position;camT.set(p.x,p.y+(S.started?1.1-0.35*camAct:0.9),p.z);const cx=camT.x+Math.sin(yaw)*d*Math.cos(pitch),cy=camT.y+d*Math.sin(pitch),cz=camT.z+Math.cos(yaw)*d*Math.cos(pitch);
  if(camSnap){camera.position.set(cx,cy,cz);camSnap=false}else camera.position.lerp(new THREE.Vector3(cx,cy,cz),Math.min(1,dt*6));camera.lookAt(camT)}
 // ---------- NPCs ----------
