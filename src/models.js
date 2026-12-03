@@ -79,14 +79,14 @@ function chibi(o){o=Object.assign({skin:0xffd9b8,hair:0x6b4a32,shirt:0x7cc6f0,pa
  if(o.cape)part(b,'c',[0.25,0.55,0.75,16,],o.cape,[0,0.45,-0.03],null,null);
  if(o.apron)part(b,'b',[0.36,0.4,0.05],o.apron,[0,0.5,0.22]);
  g.userData.rig=R;return g}
-function animChar(c,t,spd,extra){const R=c.userData.rig;if(!R)return;const s=Math.min(1,spd);const w=Math.sin(t*(spd>1.2?14:9))*0.65*s;
+function animChar(c,t,spd,extra,ph){const R=c.userData.rig;if(!R)return;R.armL.rotation.set(0,0,-0.25);R.armR.rotation.set(0,0,0.25);R.body.rotation.set(0,0,0);R.head.rotation.set(0,0,0);const s=Math.min(1,spd);const w=Math.sin(t*(spd>1.2?14:9))*0.65*s;
  R.legL.rotation.x=w;R.legR.rotation.x=-w;R.armL.rotation.x=-w*0.9;R.armR.rotation.x=w*0.9;
  R.body.position.y=Math.abs(Math.sin(t*(spd>1.2?14:9)))*0.06*s+(s<0.05?Math.sin(t*2)*0.012:0);
  R.head.rotation.z=Math.sin(t*4.5)*0.04*s;if(R.tail)R.tail.rotation.y=Math.sin(t*3)*0.4;
  if(extra==='talk'){R.head.rotation.x=Math.sin(t*8)*0.05;R.armR.rotation.z=0.4+Math.sin(t*5)*0.25}
  if(extra==='wave'){R.armR.rotation.z=2.4+Math.sin(t*12)*0.3}
  if(extra==='sit'){R.legL.rotation.x=R.legR.rotation.x=-1.4;R.body.position.y=-0.18}
- if(extra==='act'){R.armR.rotation.x=-1.2+Math.sin(t*10)*0.2;R.armL.rotation.x=-1.0}}
+ if(extra&&extra!=='talk'&&extra!=='wave'&&extra!=='sit'&&typeof applyPose==='function')applyPose(R,extra,ph||0,t)}
 // ---------- Modellbibliothek ----------
 const MD={
  letter:()=>{const g=grp();part(g,'b',[0.3,0.012,0.2],0xfff6e0,[0,0.006,0]);part(g,'b',[0.3,0.013,0.01],0xe0c9a0,[0,0.007,0],[0,0.6,0]);part(g,'c',[0.03,0.03,0.015,10],0xc94f4f,[0,0.016,0]);return g},
