@@ -31,7 +31,9 @@ let near=[],focus=null,ring=null;
 function edgeDist(ob,x,z){if(ob.rect){const co=Math.cos(ob.ry),si=Math.sin(ob.ry);const dx=x-ob.x,dz=z-ob.z;const lx=dx*co-dz*si,lz=dx*si+dz*co;return Math.hypot(Math.max(0,Math.abs(lx)-ob.rect[0]),Math.max(0,Math.abs(lz)-ob.rect[1]))}return Math.max(0,Math.hypot(x-ob.x,z-ob.z)-ob.r)}
 function updateGlow(t){if(!ring){ring=new THREE.Mesh(new THREE.RingGeometry(0.85,1,40),new THREE.MeshBasicMaterial({color:0xffd75e,transparent:true,opacity:0.85,depthWrite:false,side:THREE.DoubleSide}));ring.rotation.x=-PI/2;scene.add(ring)}
  const list=REGOBJ[curReg.id]||[];const px=player.position.x,pz=player.position.z;let best=null,bd=99;
- if(S.started&&!fading)for(const ob of list){if(!eligible(ob))continue;const d=edgeDist(ob,px,pz);const lim=ob.kind==='npc'?2.6:2.3;if(d<lim&&d<bd){bd=d;best=ob}}
+ // Ziel der Geschichte zuerst, kleine Dinge vor großen Möbeln (sonst „gewinnt“ z. B. der Schreibtisch gegen den Brief darauf)
+ if(S.started&&!fading)for(const ob of list){if(!eligible(ob))continue;const d=edgeDist(ob,px,pz);const lim=ob.kind==='npc'?2.6:2.3;if(d>=lim)continue;
+  let sc=d;if(targets.includes(ob))sc-=1.6;else if(ob.kind!=='npc'&&(ob.rect||(ob.r||0)>0.7))sc+=0.45;if(sc<bd){bd=sc;best=ob}}
  const nw=best?[best]:[];const k=0.3+Math.sin(t*4)*0.14;
  for(const ob of near)if(!nw.includes(ob)&&!targets.includes(ob))setGlow(ob,0);
  near=nw;focus=best;
