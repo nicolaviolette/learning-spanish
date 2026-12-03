@@ -202,6 +202,7 @@ details.ch .chips{margin:10px 0}.ppsum{font:700 15px Nunito;margin-bottom:6px}.p
 .touch #joy.on{display:block}
 
 /* Umschrift unter japanischem, chinesischem und koreanischem Text */
+.say:has(> .rom){flex-direction:column;align-items:flex-start;gap:2px}
 .rom{display:block;font:italic 500 .72em/1.25 "Nunito",system-ui,sans-serif;opacity:.72;letter-spacing:.01em;margin-top:1px;white-space:normal}
 #dlg-text .rom{font-size:.8em;margin-top:4px}.lbl .rom{font-size:11px;margin:-2px 0 2px}.opt .rom{font-size:.72em}.wcell .rom{font-size:10px}
 body{font-family:"Nunito",system-ui,"Hiragino Sans","Yu Gothic","PingFang SC","Microsoft YaHei","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
@@ -4381,7 +4382,7 @@ window.addEventListener('load',()=>{try{init();window.__ok=validate();$('#loadin
 
 // Feste Texte im HTML in die Muttersprache bringen
 function applyTemplateText(){document.documentElement.lang=NL;document.querySelectorAll('[data-u]').forEach(e=>{e.textContent=U(e.dataset.u)});document.querySelectorAll('[data-ua]').forEach(e=>{const v=U(e.dataset.ua);e.setAttribute('aria-label',v);e.setAttribute('title',v)});
- const tg=document.querySelector('#start .tag');if(tg)tg.innerHTML=U('tagline',{B:'<i>'+esc(TP('book'))+'</i>',L:U('ln.'+LT)});const j=$('#btnJ');if(j)j.textContent=TP('jump');$('#dlg-detog').textContent=NL.toUpperCase()}
+ const tg=document.querySelector('#start .tag');if(tg)tg.innerHTML=U('tagline',{B:'<i>'+esc(TP('book'))+'</i>',L:U('ln.'+LT)});const j=$('#btnJ');if(j){j.title=TP('jump');j.setAttribute('aria-label',TP('jump'))}$('#dlg-detog').textContent=NL.toUpperCase()}
 
 // Sicherheitsnetz gegen Hänger: Episode abgeschlossen, aber kein Fenster offen -> Abschlussfenster wieder zeigen
 setInterval(()=>{if(!S.started||!S.story||S.story.fin||doneDue||STEP()||ovOpen||modalOpen||dlg||fading)return;doneDue=true;setTimeout(chapterDone,300)},1500);

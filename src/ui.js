@@ -411,7 +411,7 @@ window.addEventListener('load',()=>{try{init();window.__ok=validate();$('#loadin
 
 // Feste Texte im HTML in die Muttersprache bringen
 function applyTemplateText(){document.documentElement.lang=NL;document.querySelectorAll('[data-u]').forEach(e=>{e.textContent=U(e.dataset.u)});document.querySelectorAll('[data-ua]').forEach(e=>{const v=U(e.dataset.ua);e.setAttribute('aria-label',v);e.setAttribute('title',v)});
- const tg=document.querySelector('#start .tag');if(tg)tg.innerHTML=U('tagline',{B:'<i>'+esc(TP('book'))+'</i>',L:U('ln.'+LT)});const j=$('#btnJ');if(j)j.textContent=TP('jump');$('#dlg-detog').textContent=NL.toUpperCase()}
+ const tg=document.querySelector('#start .tag');if(tg)tg.innerHTML=U('tagline',{B:'<i>'+esc(TP('book'))+'</i>',L:U('ln.'+LT)});const j=$('#btnJ');if(j){j.title=TP('jump');j.setAttribute('aria-label',TP('jump'))}$('#dlg-detog').textContent=NL.toUpperCase()}
 
 // Sicherheitsnetz gegen Hänger: Episode abgeschlossen, aber kein Fenster offen -> Abschlussfenster wieder zeigen
 setInterval(()=>{if(!S.started||!S.story||S.story.fin||doneDue||STEP()||ovOpen||modalOpen||dlg||fading)return;doneDue=true;setTimeout(chapterDone,300)},1500);
