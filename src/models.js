@@ -29,6 +29,8 @@ function sign(g,text,w,h,bg,fg,p,r,fs){text=typeof SG==='function'?SG(text):text
 function picture(g,w,h,draw,p,r){const tex=canvasTex(256,Math.round(256*h/w),draw);const m=new THREE.Mesh(geo('p',[w,h]),new THREE.MeshBasicMaterial({map:tex}));if(p)m.position.set(...p);if(r)m.rotation.set(...r);g.add(m);return m}
 // ---------- Figur (Chibi) ----------
 function chibi(o){o=Object.assign({skin:0xffd9b8,hair:0x6b4a32,shirt:0x7cc6f0,pants:0x4f6fa8,shoe:0x6b4a3a,ears:'none',eye:0x2a2230},o||{});
+ // Schwarze Katze: ganzer Körper im Fell, goldene Augen, Schnurrhaare, langer Schwanz
+ const BC=o.ears==='blackcat';if(BC){const F=0x24222b;Object.assign(o,{skin:F,shirt:F,pants:F,shoe:F,sleeve:F,eye:0xf2c230,tail:'blackcat',muzzle:0x34313c})}
  const g=grp(),b=grp();g.add(b);const R={root:g,body:b};
  const leg=x=>{const l=grp();l.position.set(x,0.34,0);part(l,'c',[0.085,0.075,0.3,10],o.pants,[0,-0.15,0]);part(l,'s',[0.1,10,8],o.shoe,[0,-0.31,0.035],null,[1,0.6,1.35]);b.add(l);return l};
  R.legL=leg(-0.12);R.legR=leg(0.12);
@@ -38,13 +40,15 @@ function chibi(o){o=Object.assign({skin:0xffd9b8,hair:0x6b4a32,shirt:0x7cc6f0,pa
  R.armL=arm(-0.25);R.armR=arm(0.25);
  const head=grp();head.position.set(0,1.08,0);b.add(head);R.head=head;
  part(head,'s',[0.43,24,18],o.skin,[0,0,0],null,[1.08,0.96,1]);
- const eye=x=>{part(head,'s',[0.058,12,10],o.eye,[x,0.02,0.39],null,[1,1.4,0.55]);part(head,'s',[0.02,8,6],0xffffff,[x+0.018,0.06,0.42])};eye(-0.14);eye(0.14);
+ const eye=x=>{part(head,'s',[0.058,12,10],o.eye,[x,0.02,0.39],null,BC?[1.15,1.35,0.55]:[1,1.4,0.55]);if(BC)part(head,'s',[0.02,8,6],0x111014,[x,0.02,0.425],null,[0.7,2.6,0.4]);part(head,'s',[0.02,8,6],0xffffff,[x+0.018,0.06,0.43])};eye(-0.14);eye(0.14);
  part(head,'s',[0.065,10,8],0xffa3a3,[-0.25,-0.1,0.32],null,[1,0.6,0.4]);part(head,'s',[0.065,10,8],0xffa3a3,[0.25,-0.1,0.32],null,[1,0.6,0.4]);
  part(head,'t',[0.045,0.014,6,10,PI],0x8a3d3d,[0,-0.11,0.41],[0,0,PI]);
  const e=o.ears;
  if(e==='none'||e==='human'){part(head,'h',[0.455,1.35],o.hair,[0,0.02,-0.03],[-0.5,0,0],[1.08,1,1.04]);part(head,'s',[0.16,12,10],o.hair,[-0.2,0.28,0.25],null,[1.3,0.7,0.8]);part(head,'s',[0.15,12,10],o.hair,[0.14,0.3,0.27],null,[1.3,0.65,0.8]);
   if(o.long)part(head,'s',[0.3,12,10],o.hair,[0,-0.15,-0.25],null,[1.3,1.2,0.8])}
  const snout=(c,nose)=>{part(head,'s',[0.16,14,10],c,[0,-0.1,0.36],null,[1.15,0.75,0.8]);part(head,'s',[0.05,10,8],nose||0x3a2a2a,[0,-0.04,0.48],null,[1.3,0.9,0.9])};
+ if(BC){[-1,1].forEach(s=>{part(head,'k',[0.14,0.27,4],o.skin,[s*0.24,0.42,0],[0,PI/4,s*-0.3]);part(head,'k',[0.075,0.15,4],0xd98aa0,[s*0.24,0.41,0.05],[0,PI/4,s*-0.3]);
+  [-0.04,0.03].forEach(dy=>part(head,'c',[0.005,0.005,0.3,4],0xe8e6ee,[s*0.3,-0.07+dy,0.4],[0,0,PI/2+s*dy*3]))});snout(o.muzzle,0xff8fa3)}
  if(e==='cat'){[-1,1].forEach(s=>{part(head,'k',[0.13,0.24,4],o.skin,[s*0.24,0.4,0],[0,PI/4,s*-0.3]);part(head,'k',[0.07,0.14,4],0xffb3c1,[s*0.24,0.39,0.05],[0,PI/4,s*-0.3])});snout(o.muzzle||0xfff3e6,0xff8fa3)}
  if(e==='bear'){[-1,1].forEach(s=>{part(head,'s',[0.13],o.skin,[s*0.3,0.34,-0.05]);part(head,'s',[0.07],o.inner||0xf2c9a0,[s*0.3,0.34,0.03],null,[1,1,0.5])});snout(o.muzzle||0xf5dcc0)}
  if(e==='rabbit'){[-1,1].forEach(s=>{part(head,'s',[0.1],o.skin,[s*0.13,0.62,-0.05],[0,0,s*-0.15],[0.8,2.6,0.6]);part(head,'s',[0.05],0xffb3c1,[s*0.13,0.62,0.0],[0,0,s*-0.15],[0.8,2.4,0.4])});snout(o.muzzle||0xffffff,0xff8fa3)}
@@ -63,6 +67,7 @@ function chibi(o){o=Object.assign({skin:0xffd9b8,hair:0x6b4a32,shirt:0x7cc6f0,pa
  if(e==='walrus'){snout(o.muzzle||0xc49a7c,0x3a2a2a);[-1,1].forEach(s=>part(head,'k',[0.03,0.25,6],0xffffff,[s*0.07,-0.3,0.42],[PI,0,0]))}
  if(o.tail){const tl=grp();tl.position.set(0,0.45,-0.22);b.add(tl);R.tail=tl;
   if(o.tail==='fox'){part(tl,'s',[0.16],o.skin,[0,0.05,-0.18],[0.6,0,0],[0.9,0.9,2]);part(tl,'s',[0.1],0xffffff,[0,0.18,-0.45])}
+  else if(o.tail==='blackcat'){part(tl,'c',[0.045,0.04,0.42,8],o.skin,[0,0.12,-0.16],[-0.9,0,0]);part(tl,'c',[0.04,0.03,0.3,8],o.skin,[0,0.38,-0.3],[-0.2,0,0]);part(tl,'s',[0.04],o.skin,[0,0.53,-0.33])}
   else if(o.tail==='cat')part(tl,'c',[0.04,0.04,0.5,8],o.skin,[0,0.2,-0.15],[-0.7,0,0]);
   else part(tl,'s',[0.08],o.skin,[0,0,-0.05])}
  if(o.scarf){part(b,'t',[0.2,0.07,8,16],o.scarf,[0,0.8,0],[PI/2,0,0]);const sc=part(b,'b',[0.1,0.35,0.05],o.scarf,[0.12,0.55,-0.22],[0.3,0,0.2]);R.scarf=sc}
