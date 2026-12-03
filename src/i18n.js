@@ -97,7 +97,7 @@ function RM(text,cls){const r=romOf(text);return r?`<span class="rom${cls?' '+cl
 const SUFX={de:['e','en','n','er','s'],nds:['e','en','n','er','s'],nb:['en','et','a','er','ene','e','t','r','te','de','s'],nl:['en','e','s','t','de','te','je','tje','n'],
  pl:['a','u','y','e','ie','em','ą','ę','ami','ach','om','i','ów','owi','ej','ego','emu','ym','ach'],ru:['а','у','ы','е','и','ой','ом','ах','ами','ам','я','ю','ей','ого','ому','ую','ая','ые','ых'],
  tr:['i','ı','u','ü','e','a','de','da','den','dan','ler','lar','yi','yı','yu','yü','ya','ye','in','ın','un','ün','nin','nın'],id:['nya','kan','an','i','lah']};
-const LETR='A-Za-zÀ-ÖØ-öø-ÿĀ-žƀ-ɏЀ-ӿ\u0900-\u097F';
+const LETR='A-Za-zÀ-ÖØ-öø-ÿĀ-žƀ-ɏЀ-ӿ\u0900-\u0963\u0966-\u097F';
 function formsOf(k){const raw=wordIn(k,LT).w;const alts=[];
  tPlain(raw).replace(/\([^)]*\)/g,'').split(/[;,/،؛]/).forEach(x=>{let w=x.trim();if(!w)return;const t=tSplit(w);w=t.w.trim();
   if(LT==='en')w=w.replace(/^to\s+/i,'');w=w.replace(/[¡!¿?.…]+$/,'').replace(/^[¡¿]/,'').trim();if(w)alts.push(w)});
@@ -111,6 +111,7 @@ function formsOf(k){const raw=wordIn(k,LT).w;const alts=[];
   if(LT==='nb'&&/e$/.test(base)&&!/\s/.test(base)){const st=base.slice(0,-1);f.push(st+'a',base+'n',base+'ne',base+'ns',st+'ene')}
   if(LT==='ru'||LT==='pl'){const st=w=>w.length>=4?w.replace(LT==='ru'?/(ый|ий|ой|ая|яя|ое|ее|ые|ие|ться|ть|ти|[аяоеьйыиу])$/:/(y|i|a|e|o|ą|ę|ć|ać|ić|yć|eć|ować|ywać|ć)$/,'')+'*':w;f.push(base.split(/\s+/).map(st).join(' '))}
   if(LT==='tr'||LT==='id'){if(base.length>=(LT==='tr'?3:4)&&!/\s/.test(base))f.push(base+'*')}
+  if(LT==='hi'&&base.length>=3&&!/\s/.test(base))f.push(base+'*');
   if(LT==='hi'){const st=w=>/ना$/.test(w)&&w.length>=3?w.slice(0,-2)+'*':/[ाेीं]$/.test(w)&&w.length>=3?w.slice(0,-1)+'*':w;const v=base.split(/\s+/).map(st).join(' ');if(v!==base)f.push(v)}
   if(LT==='tr'){const SOFT={k:'ğ',p:'b',t:'d',ç:'c'};const st=w=>{if(/m[ae]k$/.test(w)&&w.length>=5){const s=w.slice(0,-3);return (SOFT[s.slice(-1)]&&s.length<=3?s.slice(0,-1)+'['+s.slice(-1)+SOFT[s.slice(-1)]+']':s)+'*'}return w};
    const v=base.split(/\s+/).map(st).join(' ');if(v!==base)f.push(v.replace(/\[(.)(.)\]/,'$1'),v.replace(/\[(.)(.)\]/,'$2'));
