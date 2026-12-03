@@ -3703,7 +3703,10 @@ const now=()=>Date.now();
 const SKEY=LT==='es'?'pueblo-estrella-v2':'pueblo-estrella-v2-'+LT;
 let S={w:{},sound:true,look:null,pos:null,time:9*60,yaw:0,sunsets:0,started:false,story:null,draws:[]};
 try{const raw=localStorage.getItem(SKEY);if(raw)Object.assign(S,JSON.parse(raw))}catch(e){}S.started=false;
-let saveT=0;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}},400)}
+let saveT=0;function saveNow(){clearTimeout(saveT);saveT=0;try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}}
+function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,400)}
+// beim Schließen/Wechseln des Tabs sofort speichern, damit kein Fortschritt verloren geht
+addEventListener('pagehide',()=>{if(saveT)saveNow()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&saveT)saveNow()});
 // ---------- Geometrie-Hilfen ----------
 function regionAt(x,z){let best=REGIONS[0],bd=1e9;for(const r of REGIONS){let d;if(r.b){d=Math.hypot(Math.max(0,r.b[0]-1-x,x-r.b[1]-1),Math.max(0,r.b[2]-1-z,z-r.b[3]-1))}else{const [cx,cz]=r.disc;d=Math.max(0,Math.hypot(x-cx,z-cz)-(r.R+2))}if(d===0)return r;if(d<bd){bd=d;best=r}}return best}
 function groundY(x,z,reg){reg=reg||regionAt(x,z);if(reg.disc){const dx=x-reg.disc[0],dz=z-reg.disc[1];return Math.sqrt(Math.max(0,reg.R*reg.R-dx*dx-dz*dz))-reg.R}
@@ -3857,7 +3860,7 @@ function collide(x,z){const pr=0.38;for(const c of COLL){if(Math.abs(c.x-x)>16||
  return [x,z]}
 function teleport(x,z,ry,snap){player.position.set(x,0,z);player.userData.head=ry||0;curReg=regionAt(x,z);onRegion();player.position.y=groundY(x,z,curReg);
  if(curReg.env==='in'||curReg.env==='bus')S.yaw=0;camSnap=true;S.pos=[x,z,ry||0];save()}
-function onRegion(){const z=$('#place');if(z)z.textContent=cap(placeName(curReg));if(typeof storyRegion==='function')storyRegion();const id=curReg.id,inn=curReg.env==='in';for(const c of scene.children){const r=c.userData.reg;if(!r)continue;c.visible=r==='__in'?inn:r===id}}
+function onRegion(){try{if(curReg.id==='bus'&&!busLeaving)busPending=true}catch(e){}const z=$('#place');if(z)z.textContent=cap(placeName(curReg));if(typeof storyRegion==='function')storyRegion();const id=curReg.id,inn=curReg.env==='in';for(const c of scene.children){const r=c.userData.reg;if(!r)continue;c.visible=r==='__in'?inn:r===id}}
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 // ---------- Kamera ----------
 let camSnap=true,camDist=null;const camT=new THREE.Vector3();
@@ -3889,7 +3892,8 @@ function eligible(ob){if(targets.includes(ob))return true;if(ob.kind==='npc')ret
 function refreshTargets(){const s=STEP();const list=REGOBJ[curReg.id]||[];targets=[];if(!s)return;
  if(s.f){targets=list.filter(o=>o.kind!=='npc'&&o.words.includes(s.f));if(!targets.length)targets=list.filter(o=>o.words.includes(s.f))}else if(s.talk)targets=list.filter(o=>o.npc===s.talk);
  else if(s.at)targets=s.at[0]==='#'?list.filter(o=>o.o.tag===s.at.slice(1)):list.filter(o=>o.words.includes(s.at));
- if(!targets.length&&(s.go||s.f||s.talk)){if(curReg.id==='bus'&&s.go)targets=list.filter(o=>o.o.tag==='bell');else if(curReg.id==='tren'&&s.go)targets=list.filter(o=>o.o.tag==='door-tren');else if(curReg.env==='in'||curReg.id==='feria')targets=list.filter(o=>o.kind==='door')}}
+ if(!targets.length&&(s.go||s.f||s.talk)){if(curReg.id==='bus'&&s.go)targets=list.filter(o=>o.o.tag==='bell');else if(curReg.id==='tren'&&s.go)targets=list.filter(o=>o.o.tag==='door-tren');else if(curReg.env==='in'||curReg.id==='feria')targets=list.filter(o=>o.kind==='door');if(!targets.length&&s.go&&s.go!==curReg.id)targets=list.filter(o=>o.o.travel);
+ if(s.at&&s.go&&targets.length&&!targets.some(o=>o.o.travel||o.kind==='door')){const tr=list.filter(o=>o.o.travel);if(tr.length)targets=tr}}}
 function storyRegion(){if(!S.story)return;const s=STEP();if(s&&s.go===curReg.id){completeStep();return}refreshTargets()}
 // ---------- Ziel-Marker ----------
 let marker=null;const tmpV=new THREE.Vector3();
@@ -3938,12 +3942,12 @@ function interact(ob,fromClick){if(!ob)return;if(dlg){nextLine();return}
  if(tr==='bus'){if(ob.reg==='pueblo'&&!regionUnlocked('costa')&&!isStepObj){locked(TP('noticket'));return}if(isStepObj)completeStep();waitBus(ob);return}
  if(tr==='train'){if(ob.reg==='tren'){openTrain();return}if(!regionUnlocked('tren')&&!isStepObj&&!(s&&s.go==='tren')){locked(TP('noticket'));return}
   doAct(ob,null,true);if(isStepObj&&s.f==='la taquilla')openCard(ob,s.f);if(isStepObj)completeStep();boardTrain(ob.reg,isStepObj?900:200);return}
- if(tr==='space'){if(!regionUnlocked('b612')&&!isStepObj){openCard(ob,mainKey(ob));return}if(isStepObj){openCard(ob,s.f);completeStep();setTimeout(openTravel,900);return}openTravel();return}
+ if(tr==='space'){if(!regionUnlocked('b612')&&!isStepObj){openCard(ob,mainKey(ob));return}if(isStepObj){openCard(ob,s.f);completeStep();const r0=curReg;setTimeout(()=>{if(curReg===r0&&!modalOpen&&!dlg)openTravel()},900);return}if(!modalOpen)openTravel();return}
  const act=ob.o.act&&DICT[ob.o.act]?ob.o.act:null;
  if(act&&!fromClick)doAct(ob,act,isStepObj&&s.say);
  const key=isStepObj?s.f:mainKey(ob);if(key)openCard(ob,key);
  if(isStepObj){if(s.note){closeCard();showLetter(()=>completeStep())}else completeStep()}
- if(ob.o.tag==='bell'&&curReg.id==='bus')setTimeout(openBusMenu,isStepObj?700:0)}
+ if(ob.o.tag==='bell'&&curReg.id==='bus')setTimeout(()=>{if(curReg.id==='bus'&&!modalOpen&&busPending)openBusMenu()},isStepObj?700:0)}
 function doAct(ob,act,quiet){const t=clock3.elapsedTime;actT=t+1.3;actKind='act';sitting=false;lying=false;
  if(['sentarse','descansar'].includes(act)){sitting=true;actT=0}
  if(['tumbarse','dormir'].includes(act)){lying=true;actT=0}
@@ -3963,14 +3967,22 @@ function doAct(ob,act,quiet){const t=clock3.elapsedTime;actT=t+1.3;actKind='act'
 function completeStep(){const s=STEP();if(!s)return;S.story.step++;save();refreshTargets();renderObjective(true);
  const last=S.story.step>=CH().steps.length;let delay=0;
  if(s.say){setTimeout(()=>{bubble(s.say);if(S.sound)speak(s.say)},350);delay=2200}
- const after=()=>{if(last)setTimeout(chapterDone,500);else if(!s.draw&&STEP())toast(U('newGoal')+esc(STEP().es),STEP().de)};
+ if(last)doneDue=true;const after=()=>{if(last)setTimeout(chapterDone,500);else if(!s.draw&&STEP())toast(U('newGoal')+esc(STEP().es),STEP().de)};
  if(s.draw){setTimeout(()=>showDrawing(s.draw,after),delay+300)}else setTimeout(after,delay)}
+// freier Platz neben einem Objekt (für Sprünge über „Episoden“, wenn kein fester Startpunkt existiert)
+function spotNear(ob){const R=REGIONS.find(r=>r.id===ob.reg);const base=(ob.rect?Math.max(ob.rect[0],ob.rect[1]):(ob.r||0.5));
+ const free=(x,z)=>regionAt(x,z)===R&&(R.b?x>R.b[0]+0.5&&x<R.b[1]-0.5&&z>R.b[2]+0.5&&z<R.b[3]-0.5:Math.hypot(x-R.disc[0],z-R.disc[1])<R.disc[2]-0.5)&&!COLL.some(c=>{if(c.soft)return false;if(c.t==='c')return Math.hypot(x-c.x,z-c.z)<c.r+0.45;const co=Math.cos(c.ry),si=Math.sin(c.ry),dx=x-c.x,dz=z-c.z,lx=dx*co-dz*si,lz=dx*si+dz*co;return Math.abs(lx)<c.hw+0.45&&Math.abs(lz)<c.hd+0.45});
+ for(let d=base+1.2;d<base+9;d+=0.6)for(let a=0;a<24;a++){const an=a/24*Math.PI*2+Math.PI/2;const x=ob.x+Math.cos(an)*d,z=ob.z+Math.sin(an)*d;if(free(x,z))return [x,z,Math.atan2(ob.x-x,ob.z-z)]}return null}
+function jumpSpot(c){const s=c.steps[0];if(!s)return null;let ob=null;
+ if(s.at)ob=OBJS.find(o=>s.at[0]==='#'?o.o.tag===s.at.slice(1):o.words.includes(s.at));else if(s.f)ob=OBJS.find(o=>o.kind!=='npc'&&o.words.includes(s.f));else if(s.talk)ob=NPCS.find(n=>n.npc===s.talk);
+ if(!ob&&s.go){const R=REGIONS.find(r=>r.id===s.go);if(R&&R.b)return [(R.b[0]+R.b[1])/2,(R.b[2]+R.b[3])/2,0];return null}
+ if(!ob||ob.reg===curReg.id)return null;return spotNear(ob)}
 function startChapter(jump){const c=CH();S.story.max=Math.max(S.story.max||0,S.story.ch);computeAvail();if(c.time!=null)S.time=c.time*60;save();
- const go=()=>{refreshTargets();renderObjective();showIntro()};const p=c.start||(jump?CP[c.id]:null);
+ const go=()=>{refreshTargets();renderObjective();showIntro()};const p=c.start||(jump?(CP[c.id]||jumpSpot(c)):null);
  if(p)fadeTo(()=>{teleport(p[0],p[1],p[2]);go()});else go()}
 // Startpunkte für jede Episode (Checkpoints)
 const CP={colegio:[33.5,-12,PI/2],bar:[-33.5,-6,-PI/2],feria:[50,20,PI/2],playa:[614,30.6,PI],puerto:[628,-4,PI/2],faro:[562,-4,-PI/2],tren:[0,523.6,PI],montana:[900,34,PI],cima:[900,-32,PI],plaza:[-18.4,17,PI/2],mercado:[-6,-9,PI],cafe:[12,-8,PI],panaderia:[-14,-4,-PI/2],parque:[-26,-22,PI*0.75],biblioteca:[15.5,17,PI/2],bus:[10,25,PI*0.5],campo:[314,30.6,PI],granja:[290,8,-PI/2],estacion:[300,-34,PI],desierto:[-286,30.6,PI],pozo:[-286,-14,PI],observatorio:[-322,-24,PI],b612:[0,-396.6,PI],rosa:[0,-396.6,PI],rey:[60,-396.6,PI],vanidoso:[120,-396.6,PI],negocios:[240,-396.6,PI],farolero:[300,-396.8,PI],geografo:[360,-396.6,PI]};
-function playFrom(i){if(!(i>=0&&i<STORY.length))return;S.story=Object.assign(S.story||{},{max:REACH(),ch:i,step:0,fin:false});save();closeModal();if(!S.started){S.started=true;$('#start').classList.add('hide');document.body.classList.add('playing');try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}pickVoice()}startChapter(true);updateStats()}
+function playFrom(i){if(!(i>=0&&i<STORY.length))return;S.story=Object.assign(S.story||{},{max:REACH(),ch:i,step:0,fin:false,v:4});save();closeModal();if(!S.started){S.started=true;$('#start').classList.add('hide');document.body.classList.add('playing');try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}pickVoice()}startChapter(true);updateStats()}
 function openCheckpoints(){const mx=REACH(),cur=S.story?S.story.ch:-1;
  showModal(`<h2>${U('cpTitle')}</h2><p class="sub">${U('cpText')}</p><div class="eps">${STORY.map((c,i)=>i>mx?'':`<button class="ep cp ${i===cur?'now':''}" data-cp="${i}"><span class="epn">${esc(c.num)}</span><span class="ept"><b>${esc(c.t)}</b><small>${esc(c.de)}${i===cur&&S.story&&!S.story.fin&&S.story.step>0?' · '+U('youHere',{a:S.story.step+1,b:c.steps.length}):''}</small></span><span class="go-s">${U('fromHere')}</span></button>`).join('')}</div>`,'cp');
  $('#modal').querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>playFrom(+b.dataset.cp))}
@@ -3996,7 +4008,7 @@ function showIntro(){const c=CH();const due=dueList().length;
   <div class="row">${due>=5?`<button class="ghost" id="ov-rev">${U('rev5first')}</button>`:''}<button class="go" id="ov-go">${esc(TP('start'))}</button></div></div>`,'intro');
  $('#ov-go').onclick=()=>{closeOv();const s=STEP();if(s)toast(U('goal')+esc(s.es),s.de)};if($('#ov-rev'))$('#ov-rev').onclick=()=>{closeOv();startReview()};
  if(S.sound)speak(c.t)}
-function chapterDone(){const c=CH();c.words.forEach(k=>seen(k,true));updateStats();
+let doneDue=false;function chapterDone(){doneDue=false;const c=CH();c.words.forEach(k=>seen(k,true));updateStats();
  showOv(`<div class="tc done"><div class="tc-num">${esc(c.num)} · ${esc(TP('completed'))}</div><h2>${esc(c.t)}</h2>
   <p class="sub">${U('doneText')}</p>
   <div class="wgrid">${c.words.map(k=>`<button class="wcell" data-k="${esc(k)}"><span>${artHTML(k)}</span><small>${esc(DICT[k].de)}</small></button>`).join('')}</div>
@@ -4022,27 +4034,27 @@ function renderObjective(flash){const el=$('#obj');if(!S.story||!S.started){el.s
 const STOPS={pueblo:{x:14,z:30.6,k:'el pueblo'},costa:{x:614,z:30.6,k:'la costa'},campo:{x:314,z:30.6,k:'el campo'},desierto:{x:-286,z:30.6,k:'el desierto'}};
 function stopNm(st){const T=wordIn(st.k,LT),N=wordIn(st.k,NL);return [cap(st.name?TP(st.name):tPlain(T.w)),cap(st.name?TPn(st.name):tPlain(N.w))]}
 for(const k in STOPS){Object.defineProperty(STOPS[k],'es',{get(){return stopNm(this)[0]}});Object.defineProperty(STOPS[k],'de',{get(){return stopNm(this)[1]}})}
-let busFrom='pueblo',busPending=false;
+let busFrom=(S.busFrom&&STOPS[S.busFrom])?S.busFrom:'pueblo',busPending=false,busLeaving=false;
 function canGo(id){const s=STEP();return regionUnlocked(id)||(s&&s.go===id)}
 let busComing=false,trainBoarding=false;
-function waitBus(ob){if(busComing)return;busComing=true;busFrom=ob.reg;doAct(ob,'esperar',true);const st=STOPS[ob.reg];busModel.visible=true;busModel.position.set(st.x-50,0,31.6);
+function waitBus(ob){if(busComing)return;busComing=true;busFrom=ob.reg;S.busFrom=busFrom;doAct(ob,'esperar',true);const st=STOPS[ob.reg];busModel.visible=true;busModel.position.set(st.x-50,0,31.6);
  toast(esc(TP('waitBus')),TPn('waitBus'));const t0=performance.now();
  (function drive(){const k=Math.min(1,(performance.now()-t0)/2600);const e=1-Math.pow(1-k,3);busModel.position.x=st.x-50+50*e;if(k<1)requestAnimationFrame(drive);else fadeTo(()=>{busComing=false;busModel.visible=false;teleport(0,424,PI);busRide=true;busPending=true})})()}
 function openBusMenu(){const opts=Object.keys(STOPS).filter(k=>k!==busFrom&&canGo(k));
  if(!opts.length){toast(U('nowhere'));return}
  showModal(`<h2>${esc(TP('whereTo'))}</h2><p class="sub">${U('nextStop')}</p><div class="dest">${opts.map(k=>`<button data-go="${k}"><b>${esc(STOPS[k].es)}</b><span>${esc(STOPS[k].de)}</span></button>`).join('')}<button data-go="stay"><b>${esc(TP('notYet'))}</b><span>${U('stayBus')}</span></button></div>`,'travel');
  $('#modal').querySelectorAll('.dest button').forEach(b=>b.onclick=()=>{const k=b.dataset.go;closeModal();if(k==='stay'){busPending=true;return}rideTo(k)})}
-function rideTo(k){busPending=false;const st=STOPS[k];toast(esc(TP('nextStopT'))+esc(st.es),st.de);if(S.sound)speak(TP('nextStopT')+st.es);
- setTimeout(()=>fadeTo(()=>{busRide=false;teleport(st.x,st.z,0)}),3200)}
+function rideTo(k){busPending=false;busLeaving=true;const st=STOPS[k];toast(esc(TP('nextStopT'))+esc(st.es),st.de);if(S.sound)speak(TP('nextStopT')+st.es);
+ setTimeout(()=>fadeTo(()=>{busRide=false;busLeaving=false;teleport(st.x,st.z,0)}),3200)}
 const TSTOPS={ciudad:{x:1200,z:35.5,r:PI,k:'la ciudad'},campo:{x:296,z:-46,r:0,k:'el campo'},montana:{x:900,z:35.5,r:PI,k:'la sierra',name:'st.sierra'},desierto:{x:-258,z:38,r:PI,k:'el desierto'}};
 for(const k in TSTOPS){Object.defineProperty(TSTOPS[k],'es',{get(){return stopNm(this)[0]}});Object.defineProperty(TSTOPS[k],'de',{get(){return stopNm(this)[1]}})}
 let trainFrom='campo';
 function boardTrain(from,delay){if(trainBoarding)return;trainBoarding=true;trainFrom=TSTOPS[from]?from:'campo';setTimeout(()=>{toast(esc(TP('boardT')),TPn('boardT'));fadeTo(()=>{trainBoarding=false;teleport(0,523.6,PI)})},delay||0)}
-function openTrain(){const opts=Object.keys(TSTOPS).filter(k=>k!==trainFrom&&canGo(k));
+let trainLeaving=false;function openTrain(){if(trainLeaving)return;const opts=Object.keys(TSTOPS).filter(k=>k!==trainFrom&&canGo(k));
  if(!opts.length){toast(esc(TP('trainOn')),U('trainOnDe'));return}
  showModal(`<h2>${esc(TP('whereOff'))}</h2><p class="sub">${U('nextHalt')}</p><div class="dest">${opts.map(k=>`<button data-go="${k}"><b>${esc(TSTOPS[k].es)}</b><span>${esc(TSTOPS[k].de)}</span></button>`).join('')}<button data-go="stay"><b>${esc(TP('notYet'))}</b><span>${U('stayTrain')}</span></button></div>`,'travel');
  $('#modal').querySelectorAll('.dest button').forEach(b=>b.onclick=()=>{const k=b.dataset.go;closeModal();if(k==='stay')return;const st=TSTOPS[k];toast(esc(TP('nextStation'))+esc(st.es),st.de);if(S.sound)speak(TP('nextStation')+st.es);
-  setTimeout(()=>fadeTo(()=>teleport(st.x,st.z,st.r)),2000)})}
+  trainLeaving=true;setTimeout(()=>fadeTo(()=>{trainLeaving=false;teleport(st.x,st.z,st.r)}),2000)})}
 function openTravel(){const opts=REGIONS.filter(r=>r.disc&&r.id!==curReg.id&&canGo(r.id)).map(r=>({k:r.id,es:placeName(r),de:TPx('reg.'+r.id,NL)!=='reg.'+r.id?TPx('reg.'+r.id,NL):(ZONES[r.id]?ZONES[r.id].de:'')}));
  if(curReg.env==='space'){['desierto','costa','campo','pueblo'].forEach(k=>{if(canGo(k)){const st=STOPS[k];opts.push({k:'E:'+k,es:TP('earth')+' · '+st.es,de:U('backEarth')+': '+st.de})}})}
  if(!opts.length){toast(U('noGoal'));return}
@@ -4143,7 +4155,7 @@ function openAsk(s,npc){const a=s.ask;const kws=t=>parseLine(t).map(p=>p.k&&DICT
 // ---------- Modal ----------
 let modalOpen=null;
 function showModal(html,kind){const m=$('#modal');m.querySelector('.box').innerHTML=`<button class="x" aria-label="${U('close')}">×</button>`+html;m.classList.add('show');modalOpen=kind||'1';m.querySelector('.x').onclick=closeModal}
-function closeModal(){$('#modal').classList.remove('show');modalOpen=null;const q=quiz;quiz=null;if(q&&q.opt.after&&q.finished)q.opt.after()}
+function closeModal(){$('#modal').classList.remove('show');modalOpen=null;const q=quiz;quiz=null;if(q&&q.opt&&q.opt.after)q.opt.after()}
 // ---------- Quiz (immer klein: höchstens 5) ----------
 let quiz=null;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -4218,7 +4230,7 @@ function renderStart(){const L=lookOf();const sw=(k,lab)=>`<div class="sw"><span
  $('#scarf').onchange=e=>{const L=lookOf();L.scarf=e.target.checked?0xffd23f:null;S.look=L;rebuildPlayer();save()}}
 const isTouch=matchMedia('(pointer: coarse)').matches;
 function beginPlay(){if(S.story&&S.story.max==null)S.story.max=S.story.ch;if(S.story&&S.story.needStart){delete S.story.needStart;save();try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}pickVoice();S.started=true;$('#start').classList.add('hide');document.body.classList.add('playing');camSnap=true;startChapter();updateStats();return}try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}pickVoice();S.started=true;$('#start').classList.add('hide');document.body.classList.add('playing');camSnap=true;
- if(!S.story){S.story={ch:0,step:0};S.draws=[];save();startChapter()}else{computeAvail();refreshTargets();renderObjective();if(CH().time!=null&&!S.story.fin)S.time=CH().time*60;toast(U('goal')+esc(STEP()?STEP().es:TP('exploreT')),STEP()?STEP().de:'')}updateStats()}
+ if(!S.story){S.story={ch:0,step:0,max:0,v:4};S.draws=[];save();startChapter()}else{computeAvail();refreshTargets();renderObjective();if(CH().time!=null&&!S.story.fin)S.time=CH().time*60;toast(U('goal')+esc(STEP()?STEP().es:TP('exploreT')),STEP()?STEP().de:'')}updateStats()}
 function bindUI(){if(S.story)computeAvail();renderStart();updateStats();
  $('#pts').innerHTML=U('pts',{n:STORY.length});applyTemplateText();
  $('#go').onclick=beginPlay;$('#b-cp').onclick=openCheckpoints;$('#b-save').onclick=openSaveModal;$('#newgame').onclick=()=>{if($('#newgame').dataset.sure){S.story=null;S.w={};S.draws=[];S.pos=null;save();const p=STORY[0].start;teleport(p[0],p[1],p[2]);beginPlay()}else{$('#newgame').dataset.sure=1;$('#newgame').textContent=U('newSure')}};
@@ -4265,6 +4277,9 @@ window.addEventListener('load',()=>{try{init();window.__ok=validate();$('#loadin
 // Feste Texte im HTML in die Muttersprache bringen
 function applyTemplateText(){document.documentElement.lang=NL;document.querySelectorAll('[data-u]').forEach(e=>{e.textContent=U(e.dataset.u)});document.querySelectorAll('[data-ua]').forEach(e=>{const v=U(e.dataset.ua);e.setAttribute('aria-label',v);e.setAttribute('title',v)});
  const tg=document.querySelector('#start .tag');if(tg)tg.innerHTML=U('tagline',{B:'<i>'+esc(TP('book'))+'</i>',L:U('ln.'+LT)});const j=$('#btnJ');if(j)j.textContent=TP('jump');$('#dlg-detog').textContent=NL.toUpperCase()}
+
+// Sicherheitsnetz gegen Hänger: Episode abgeschlossen, aber kein Fenster offen -> Abschlussfenster wieder zeigen
+setInterval(()=>{if(!S.started||!S.story||S.story.fin||doneDue||STEP()||ovOpen||modalOpen||dlg||fading)return;doneDue=true;setTimeout(chapterDone,300)},1500);
 
 </script>
 </body>

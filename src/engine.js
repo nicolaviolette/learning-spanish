@@ -9,7 +9,10 @@ const now=()=>Date.now();
 const SKEY=LT==='es'?'pueblo-estrella-v2':'pueblo-estrella-v2-'+LT;
 let S={w:{},sound:true,look:null,pos:null,time:9*60,yaw:0,sunsets:0,started:false,story:null,draws:[]};
 try{const raw=localStorage.getItem(SKEY);if(raw)Object.assign(S,JSON.parse(raw))}catch(e){}S.started=false;
-let saveT=0;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}},400)}
+let saveT=0;function saveNow(){clearTimeout(saveT);saveT=0;try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}}
+function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,400)}
+// beim Schließen/Wechseln des Tabs sofort speichern, damit kein Fortschritt verloren geht
+addEventListener('pagehide',()=>{if(saveT)saveNow()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&saveT)saveNow()});
 // ---------- Geometrie-Hilfen ----------
 function regionAt(x,z){let best=REGIONS[0],bd=1e9;for(const r of REGIONS){let d;if(r.b){d=Math.hypot(Math.max(0,r.b[0]-1-x,x-r.b[1]-1),Math.max(0,r.b[2]-1-z,z-r.b[3]-1))}else{const [cx,cz]=r.disc;d=Math.max(0,Math.hypot(x-cx,z-cz)-(r.R+2))}if(d===0)return r;if(d<bd){bd=d;best=r}}return best}
 function groundY(x,z,reg){reg=reg||regionAt(x,z);if(reg.disc){const dx=x-reg.disc[0],dz=z-reg.disc[1];return Math.sqrt(Math.max(0,reg.R*reg.R-dx*dx-dz*dz))-reg.R}
@@ -163,7 +166,7 @@ function collide(x,z){const pr=0.38;for(const c of COLL){if(Math.abs(c.x-x)>16||
  return [x,z]}
 function teleport(x,z,ry,snap){player.position.set(x,0,z);player.userData.head=ry||0;curReg=regionAt(x,z);onRegion();player.position.y=groundY(x,z,curReg);
  if(curReg.env==='in'||curReg.env==='bus')S.yaw=0;camSnap=true;S.pos=[x,z,ry||0];save()}
-function onRegion(){const z=$('#place');if(z)z.textContent=cap(placeName(curReg));if(typeof storyRegion==='function')storyRegion();const id=curReg.id,inn=curReg.env==='in';for(const c of scene.children){const r=c.userData.reg;if(!r)continue;c.visible=r==='__in'?inn:r===id}}
+function onRegion(){try{if(curReg.id==='bus'&&!busLeaving)busPending=true}catch(e){}const z=$('#place');if(z)z.textContent=cap(placeName(curReg));if(typeof storyRegion==='function')storyRegion();const id=curReg.id,inn=curReg.env==='in';for(const c of scene.children){const r=c.userData.reg;if(!r)continue;c.visible=r==='__in'?inn:r===id}}
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 // ---------- Kamera ----------
 let camSnap=true,camDist=null;const camT=new THREE.Vector3();
