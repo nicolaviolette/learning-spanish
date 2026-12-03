@@ -1,7 +1,7 @@
 // ===== Sprachen: Muttersprache (NL) + Lernsprache (LT) – jede Kombination aus 6 Sprachen =====
 const SIGNLOG=new Set();
 const LANGS=['es','de','en','fr','pt','it'];            // Muttersprachen (Oberfläche)
-const TLANGS=LANGS.concat(['nds','nb','nl','pl','ru','tr','id','ar','hi','ja','zh','ko']);     // Lernsprachen
+const TLANGS=LANGS.concat(['nds','nb','nl','pl','ru','tr','id','ar','hi','ja','zh','ko']).filter(l=>LANGS.includes(l)||(typeof W!=='undefined'&&W[l]));// nur Sprachen, deren Daten schon da sind     // Lernsprachen
 const LNAME={es:'Español',de:'Deutsch',en:'English',fr:'Français',pt:'Português',it:'Italiano',nds:'Plattdüütsch',nb:'Norsk',nl:'Nederlands',pl:'Polski',ru:'Русский',tr:'Türkçe',id:'Bahasa Indonesia',ar:'العربية',hi:'हिन्दी',ja:'日本語',zh:'中文',ko:'한국어'};
 const LOCALE={es:'es-ES',de:'de-DE',en:'en-GB',fr:'fr-FR',pt:'pt-BR',it:'it-IT',nds:'de-DE',nb:'nb-NO',nl:'nl-NL',pl:'pl-PL',ru:'ru-RU',tr:'tr-TR',id:'id-ID',ar:'ar-SA',hi:'hi-IN',ja:'ja-JP',zh:'zh-CN',ko:'ko-KR'};
 const ROMLANGS=['ja','zh','ko','ru','ar','hi'];
