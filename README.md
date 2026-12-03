@@ -2,7 +2,7 @@
 
 Ein kleines 3D-Dorf im Browser, in dem jedes Ding sein Wort in der Sprache trägt, die du lernst. Ziel: von A2 zu B2 – und *Der kleine Prinz* in der neuen Sprache verstehen.
 
-**Sprachen:** Am Anfang wählst du, welche Sprache du sprichst und welche du lernen willst – jede Kombination aus Deutsch, Español, English, Français, Português und Italiano. Die ganze Geschichte, alle Wörter, Beispielsätze, Schilder und Tagebücher gibt es in allen sechs Sprachen; jede Lernsprache hat ihren eigenen Spielstand. Wechseln kannst du jederzeit im Cuaderno unter „Hilfe“.
+**Sprachen:** Am Anfang wählst du, welche Sprache du sprichst und welche du lernen willst. Sprechen: Deutsch, Español, English, Français, Português oder Italiano. Lernen: dieselben sechs – und dazu Plattdeutsch, Japanisch, Chinesisch und Koreanisch. Die ganze Geschichte (beide Staffeln), alle 895 Wörter, Beispielsätze, Schilder und Tagebücher gibt es in jeder Lernsprache; bei Japanisch und Chinesisch steht unter jedem Satz die Umschrift (Rōmaji bzw. Pinyin), bei Koreanisch die Revidierte Romanisierung. Im Quiz zählt auch die Umschrift als richtige Antwort. Jede Lernsprache hat ihren eigenen Spielstand. Wechseln kannst du jederzeit über das 🌐-Symbol oben rechts (auf dem Handy im ☰-Menü) oder im Startbildschirm.
 
 **Spielen:** https://nicolaviolette.github.io/learning-spanish/
 
@@ -20,6 +20,8 @@ Zwei Staffeln mit 52 Episoden – im Stil von *Life is Strange*: Deine Oma Carme
 - **Wortschatz-Meter:** Im Cuaderno unter „Niveau“: gesehene und gelernte Wörter nach Niveau und ein geschätzter Gesamtwortschatz mit Abstand zu B2.
 - **Reisen:** Bus zwischen Dorf, Küste, Land und Wüste; Zug vom Land in die Sierra Nevada und in die Wüste; mit den Vögeln zu den Planeten.
 - **Checkpoints:** Jede erreichte Episode lässt sich neu starten; Spielstände lassen sich als Code oder Datei mitnehmen.
+- **Handy:** Finger irgendwo auf den Bildschirm legen und ziehen = laufen (der Joystick erscheint dort, wo du tippst). Kurz auf ein Ding oder eine Person tippen = hingehen und ansprechen. Der Pfeil-Knopf unten rechts springt, ☰ oben rechts klappt die übrigen Knöpfe aus.
+- **Ton:** Hintergrundmusik (♪) und Vorlesen (🔊) starten nach dem ersten Tippen. Auf dem iPhone muss dafür der Stumm-Schalter aus sein.
 
 ## Aufbau
 
@@ -38,8 +40,11 @@ Die Website ist eine einzige Datei: `index.html`. Sie wird aus den Quellen in `s
 | `src/ui.js` | Story-Ablauf, Lernsystem, Oberfläche |
 | `src/i18n.js` | Sprachwahl, Übersetzungslogik, automatisches Markieren der Lernwörter |
 | `src/lang_words.js` | Wörter und Beispielsätze auf Englisch, Französisch, Portugiesisch, Italienisch |
+| `src/lang_words2.js` | Wörter und Beispielsätze auf Plattdeutsch, Japanisch, Chinesisch, Koreanisch (mit Umschrift) |
 | `src/lang_story.js` | Die Geschichte in den weiteren Sprachen |
+| `src/lang_story2.js` | Die Geschichte auf Plattdeutsch, Japanisch, Chinesisch, Koreanisch; Rōmaji und Pinyin |
 | `src/lang_ui.js` | Oberfläche, Spielsätze und Schilder in allen Sprachen |
+| `src/lang_ui2.js` | Spielsätze und Schilder für Plattdeutsch, Japanisch, Chinesisch, Koreanisch |
 | `src/lang_alias.js` | Zusatzformen, damit Lernwörter auch in gebeugter Form markiert werden |
 | `src/template.html` | HTML und CSS |
 
