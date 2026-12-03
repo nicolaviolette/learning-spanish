@@ -92,10 +92,10 @@ function propMesh(kind,ob){const g=grp();
   case'spoon':part(g,'c',[0.006,0.006,0.15,6],C.metal,[0,-0.04,0.04]);break;
   case'churro':part(g,'c',[0.015,0.015,0.2,8],0xd9a35a,[0,0.02,0.06],[0.5,0,0]);break;
   case'obj':{if(!ob||!ob.g)return null;const box=new THREE.Box3().setFromObject(ob.g),sz=box.getSize(new THREE.Vector3());const m=Math.max(sz.x,sz.y,sz.z);if(!(m>0)||m>1.6)return null;
-   const c=ob.g.clone(true);c.position.set(0,0,0);c.rotation.set(0,0,0);const k=0.22/m;c.scale.multiplyScalar(k);const ctr=box.getCenter(new THREE.Vector3()).sub(ob.g.position).multiplyScalar(k);c.position.set(-ctr.x,-ctr.y,0.06-ctr.z);c.userData={};g.add(c);break}
+   const c=ob.g.clone(true);c.position.set(0,0,0);c.rotation.set(0,0,0);const k=0.34/m;c.scale.multiplyScalar(k);const ctr=box.getCenter(new THREE.Vector3()).sub(ob.g.position).multiplyScalar(k);c.position.set(-ctr.x,-ctr.y,0.06-ctr.z);c.userData={};g.add(c);break}
   default:return null}
  return g}
-function setProp(kind,ob){if(actProp){actProp.parent&&actProp.parent.remove(actProp);actProp=null}if(!kind||!pRig)return;const p=propMesh(kind,ob);if(!p)return;p.position.set(0,-0.34,0.02);p.visible=false;pRig.armR.add(p);actProp=p}
+function setProp(kind,ob){if(actProp){actProp.parent&&actProp.parent.remove(actProp);actProp=null}if(!kind||!pRig)return;const p=propMesh(kind,ob);if(!p)return;p.position.set(0,-0.34,0.02);if(kind!=='obj'&&kind!=='broom'&&kind!=='rod')p.scale.setScalar(1.7);p.visible=false;pRig.armR.add(p);actProp=p}
 // ---------- Effekte ----------
 const FXC={sparkle:[0xffe066,0xfff3b0,0xffb3d9],drops:[0x6fc8f2,0x9fdcff],sparks:[0xffa040,0xffe066],dust:[0xd8c7a0,0xbfb59e],hearts:[0xff7aa8,0xff4f7f],notes:[0x7a6cf0,0x4fb0ff,0xff7aa8],splash:[0xbfeaff,0xffffff],snow:[0xffffff,0xe8f4ff]};
 function fx(kind,pos,n){if(!kind||!scene)return;const cs=FXC[kind]||FXC.sparkle;n=n||({drops:10,sparks:12,dust:10,splash:14,snow:12}[kind]||9);
@@ -213,7 +213,7 @@ function startAction(ob,act,stepKey){if(!player||!pRig)return;const t=clock3.ela
   if(pose==='sit'&&ob.g&&ob.o.face&&!ob.o.pad&&!ob.o.travel){const rr=ob.rect?Math.min(ob.rect[0],ob.rect[1])/2:(ob.r||0.4);const ry=ob.g.rotation.y;
    player.position.x=ob.x+Math.sin(ry)*Math.min(0.15,rr*0.3);player.position.z=ob.z+Math.cos(ry)*Math.min(0.15,rr*0.3);player.userData.head=ry;sitLift=0.3}
   fx('sparkle',objPos(ob),5);return}
- actPose=pose;actSpec=spec;actT0=t;actHit=-1;actT=t+(POSE_T[pose]||1.6);actKind=pose;
+ actPose=pose;actSpec=spec;actT0=t;actHit=-1;actT=t+(POSE_T[pose]||2.0);actKind=pose;
  spec.at=objPos(ob);setProp(spec[1],ob);
  if(spec[2]&&!['drops','sparks','dust','notes','splash'].includes(spec[2]))setTimeout(()=>fx(spec[2],objPos(ob)),450);
  if(spec[2]==='drops'&&pose==='drinkbow')setTimeout(()=>fx('drops',objPos(ob),8),300);

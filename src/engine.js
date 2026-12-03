@@ -161,7 +161,7 @@ function updatePlayer(dt,t){let ix=0,iz=0;if(!uiBlock()){if(keys.KeyW||keys.Arro
  animChar(player,t,moveSpd*(run?1.6:1),actT>t?actKind:(sitting?'sit':''),typeof actT0!=='undefined'?t-actT0:0);if(pRig.scarf)pRig.scarf.rotation.x=0.3+moveSpd*0.5+Math.sin(t*6)*0.08*moveSpd;
  if(lying&&len>0.1)lying=false;
  const reg=regionAt(player.position.x,player.position.z);if(reg!==curReg){curReg=reg;onRegion()}}
-let sitting=false,lying=false,sitLift=0;
+let sitting=false,lying=false,sitLift=0,camAct=0;
 function bound(x,z){const r=curReg;if(r.b){return [Math.max(r.b[0],Math.min(r.b[1],x)),Math.max(r.b[2],Math.min(r.b[3],z))]}const [cx,cz,rr]=r.disc;const dx=x-cx,dz=z-cz,d=Math.hypot(dx,dz);if(d>rr)return [cx+dx/d*rr,cz+dz/d*rr];return [x,z]}
 function collide(x,z){const pr=0.38;for(const c of COLL){if(Math.abs(c.x-x)>16||Math.abs(c.z-z)>16)continue;
   if(c.t==='c'){const dx=x-c.x,dz=z-c.z,d=Math.hypot(dx,dz),m=c.r+pr;if(d<m&&d>0.0001){x=c.x+dx/d*m;z=c.z+dz/d*m}}
@@ -177,7 +177,11 @@ let camSnap=true,camDist=null;const camT=new THREE.Vector3();
 function updateCamera(dt,t){const env=curReg.env;let d=camDist||(env==='in'?9.5:env==='bus'?5.6:env==='space'?11:12.5),pitch=env==='bus'?1.05:env==='in'?0.78:0.62;
  if(env==='in'||env==='bus')S.yaw=Math.max(-0.55,Math.min(0.55,S.yaw));
  if(!S.started){if(env==='in'){S.yaw=Math.sin(t*0.25)*0.35;d=7.5;pitch=0.62}else{S.yaw+=dt*0.15;d=6.2;pitch=0.32}}
- const p=player.position;camT.set(p.x,p.y+(S.started?1.1:0.9),p.z);const cx=camT.x+Math.sin(S.yaw)*d*Math.cos(pitch),cy=camT.y+d*Math.sin(pitch),cz=camT.z+Math.cos(S.yaw)*d*Math.cos(pitch);
+ // bei Aktionen näher heran und von der Seite, damit man sieht, was die Figur tut
+ const want=(S.started&&actT>t&&env!=='bus')?1:0;camAct+=(want-camAct)*Math.min(1,dt*(want?3:1.8));let yaw=S.yaw;
+ if(camAct>0.001){d*=1-(env==='in'?0.3:0.5)*camAct;pitch=pitch+((env==='in'?0.55:0.36)-pitch)*camAct;
+  if(env!=='in'){const h=player.userData.head||0,wr=a=>((a+PI*3)%(PI*2))-PI;const c1=h+PI*0.62,c2=h-PI*0.62;const tgt=Math.abs(wr(c1-S.yaw))<Math.abs(wr(c2-S.yaw))?c1:c2;yaw=S.yaw+wr(tgt-S.yaw)*camAct}}
+ const p=player.position;camT.set(p.x,p.y+(S.started?1.1-0.35*camAct:0.9),p.z);const cx=camT.x+Math.sin(yaw)*d*Math.cos(pitch),cy=camT.y+d*Math.sin(pitch),cz=camT.z+Math.cos(yaw)*d*Math.cos(pitch);
  if(camSnap){camera.position.set(cx,cy,cz);camSnap=false}else camera.position.lerp(new THREE.Vector3(cx,cy,cz),Math.min(1,dt*6));camera.lookAt(camT)}
 // ---------- NPCs ----------
 function updateNPCs(t){for(const n of NPCS){if(n.reg!==curReg.id)continue;const dx=player.position.x-n.x,dz=player.position.z-n.z,d=Math.hypot(dx,dz);
