@@ -194,18 +194,30 @@ function updateStats(){const n=Object.keys(S.w).filter(k=>DICT[k]).length;$('#st
  const due=dueList().length;const b=$('#due');b.textContent=due;b.style.display=due?'grid':'none';if(S.story)renderObjective()}
 function updateHUD(){}
 // ---------- Sprache & Klang ----------
-let esVoice=null,voiceBad=false;function pickVoice(){try{const v=speechSynthesis.getVoices();const LC=LOCALE[LT],L2=LC.slice(0,2);const es=v.filter(x=>x.lang&&x.lang.toLowerCase().startsWith(L2));const reL=new RegExp('^'+LC.replace('-','[-_]'),'i');
- // lokale Stimmen zuerst: Online-Stimmen (z. B. "Google español") verstummen in Chrome manchmal ohne Fehlermeldung
- const fun=/Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Bubbles|Bells|Albert|Zarvox|Whisper/i;const nice=es.filter(x=>!fun.test(x.name));
- const pref={es:/M[oó]nica|Jorge|Marisol|Luc[ií]a|Helena|Laura|[ÁA]lvaro|Elvira/i,de:/Anna|Petra|Markus|Helena|Katja|Conrad/i,en:/Daniel|Kate|Serena|Arthur|Martha|Libby|Sonia|Ryan/i,fr:/Thomas|Am[ée]lie|Audrey|Marie|Julie|Denise|Henri/i,pt:/Luciana|Felipe|Fernanda|Francisca|Ant[oô]nio/i,it:/Alice|Federica|Luca|Elsa|Isabella|Diego|Paola/i,nds:/Anna|Petra|Markus|Helena|Katja|Conrad/i,ja:/Kyoko|Otoya|Hattori|O-?Ren|Nanami|Keita/i,zh:/Ting-?Ting|Tingting|Li-?mu|Yu-?shu|Xiaoxiao|Yunxi|Lili/i,ko:/Yuna|Sora|Jian|SunHi|InJoon/i,nb:/Nora|Pernille|Finn|Henrik|Iselin/i,nl:/Xander|Ellen|Claire|Fenna|Colette|Maarten/i,pl:/Zosia|Ewa|Marek|Paulina|Agnieszka/i,ru:/Milena|Yuri|Katya|Svetlana|Dmitry|Irina/i,tr:/Yelda|Emel|Ahmet|Filiz/i,id:/Damayanti|Gadis|Ardi/i,ar:/Maged|Laila|Hamed|Zariyah|Majed|Tarik/i,hi:/Lekha|Swara|Madhur|Kalpana|Hemant|Rishi/i}[LT];
- esVoice=nice.find(x=>pref&&pref.test(x.name)&&reL.test(x.lang))||nice.find(x=>reL.test(x.lang)&&x.localService)||es.find(x=>reL.test(x.lang)&&x.localService)||es.find(x=>x.localService)||es.find(x=>reL.test(x.lang))||es[0]||null}catch(e){}}
+// Stimmenwahl: menschlich klingende Stimmen zuerst (Natural/Neural/Premium/Enhanced/Google), Spielerei-Stimmen nie
+const VPREF={es:/M[oó]nica|Jorge|Marisol|Luc[ií]a|Helena|Laura|[ÁA]lvaro|Elvira/i,de:/Anna|Petra|Markus|Helena|Katja|Conrad/i,en:/Daniel|Kate|Serena|Arthur|Martha|Libby|Sonia|Ryan/i,fr:/Thomas|Am[ée]lie|Audrey|Marie|Julie|Denise|Henri/i,pt:/Luciana|Felipe|Fernanda|Francisca|Ant[oô]nio/i,it:/Alice|Federica|Luca|Elsa|Isabella|Diego|Paola/i,nds:/Anna|Petra|Markus|Helena|Katja|Conrad/i,ja:/Kyoko|Otoya|Hattori|O-?Ren|Nanami|Keita/i,zh:/Ting-?Ting|Tingting|Li-?mu|Yu-?shu|Xiaoxiao|Yunxi|Lili/i,ko:/Yuna|Sora|Jian|SunHi|InJoon/i,nb:/Nora|Pernille|Finn|Henrik|Iselin/i,nl:/Xander|Ellen|Claire|Fenna|Colette|Maarten/i,pl:/Zosia|Ewa|Marek|Paulina|Agnieszka/i,ru:/Milena|Yuri|Katya|Svetlana|Dmitry|Irina/i,tr:/Yelda|Emel|Ahmet|Filiz/i,id:/Damayanti|Gadis|Ardi/i,ar:/Maged|Laila|Hamed|Zariyah|Majed|Tarik/i,hi:/Lekha|Swara|Madhur|Kalpana|Hemant|Rishi/i};
+const VFUN=/Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Bubbles|Bells|Albert|Zarvox|Whisper|Bahh|Boing|Cellos|Jester|Organ|Superstar|Trinoids|Wobble|Bad News|Good News|Fred|Junior|Ralph|Kathy|eSpeak|espeak|compact/i;
+function voiceScore(x){const LC=LOCALE[LT];let sc=0;const n=x.name||'';
+ if(VFUN.test(n))return -999;
+ if(/Natural|Neural|Wavenet|Studio/i.test(n))sc+=60;if(/Online/i.test(n))sc+=20;if(/Premium/i.test(n))sc+=55;if(/Enhanced|Erweitert|améliorée|mejorada|Siri/i.test(n))sc+=40;if(/^Google/i.test(n))sc+=30;
+ if(VPREF[LT]&&VPREF[LT].test(n))sc+=12;if(new RegExp('^'+LC.replace('-','[-_]'),'i').test(x.lang||''))sc+=8;if(x.localService)sc+=2;return sc}
+function voicesFor(){try{const L2=LOCALE[LT].slice(0,2);return speechSynthesis.getVoices().filter(x=>x.lang&&x.lang.toLowerCase().startsWith(L2)&&!VFUN.test(x.name)).sort((a,b)=>voiceScore(b)-voiceScore(a))}catch(e){return[]}}
+let esVoice=null,voiceBad=false,badVoices=new Set();
+function pickVoice(){try{const vs=voicesFor().filter(x=>!badVoices.has(x.name));const want=(S.voice||{})[LT];
+ esVoice=(want&&vs.find(x=>x.name===want))||vs[0]||null;voiceBad=false}catch(e){}}
 try{speechSynthesis.onvoiceschanged=pickVoice;pickVoice()}catch(e){}
-let spkU=null,spkT=0;
-function speak(text,vol){try{const ss=speechSynthesis;const s=String(text).replace(/<[^>]+>/g,'');if(!s.trim())return;clearTimeout(spkT);
- const busy=ss.speaking||ss.pending;if(busy)ss.cancel();if(ss.paused)ss.resume();
- const go=(useVoice)=>{const u=new SpeechSynthesisUtterance(s);u.lang=LOCALE[LT];if(useVoice&&esVoice&&!voiceBad)u.voice=esVoice;u.rate=0.9;u.volume=vol==null?1:Math.max(0.15,vol);
-  u.onerror=e=>{if(useVoice&&e.error!=='interrupted'&&e.error!=='canceled'){voiceBad=true;go(false)}};spkU=u;ss.speak(u)};
- // Chrome verschluckt manchmal einen Satz, der direkt nach cancel() kommt – daher kurz warten
+let spkU=null,spkT=0,spkId=0;
+function speechText(t){return String(t).replace(/<[^>]+>/g,'').replace(/\([^)]*\)/g,'').replace(/[«»„“”"]/g,'').replace(/\s*[\/|]\s*/g,', ').replace(/[–—]/g,', ').replace(/…/g,'… ').replace(/\s+/g,' ').replace(/\s+([,.!?])/g,'$1').replace(/^[,\s]+/,'').trim()}
+function speechChunks(s){// lange Texte in Sätze teilen: Chrome bricht sonst nach ~15 s ab, und Pausen klingen natürlicher
+ if(s.length<160)return[s];const parts=s.match(/[^.!?。！？]+[.!?。！？…]*\s*/g)||[s];const out=[];let cur='';for(const p of parts){if((cur+p).length>160&&cur){out.push(cur.trim());cur=p}else cur+=p}if(cur.trim())out.push(cur.trim());return out}
+function speak(text,vol){try{const ss=speechSynthesis;const s=speechText(text);if(!s)return;clearTimeout(spkT);
+ const busy=ss.speaking||ss.pending;if(busy)ss.cancel();if(ss.paused)ss.resume();const myId=++spkId;
+ const go=(useVoice)=>{const chunks=speechChunks(s);let started=false;
+  chunks.forEach((c,i)=>{const u=new SpeechSynthesisUtterance(c);u.lang=LOCALE[LT];if(useVoice&&esVoice&&!voiceBad)u.voice=esVoice;u.rate=S.rate||1;u.pitch=1;u.volume=vol==null?1:Math.max(0.15,vol);
+   u.onstart=()=>{started=true};
+   u.onerror=e=>{if(i===0&&useVoice&&e.error!=='interrupted'&&e.error!=='canceled'&&esVoice){badVoices.add(esVoice.name);pickVoice();ss.cancel();go(!!esVoice)}};spkU=u;ss.speak(u)});
+  // manche Online-Stimmen bleiben stumm, ohne einen Fehler zu melden: dann nächstbeste Stimme nehmen
+  if(useVoice&&esVoice)setTimeout(()=>{if(myId===spkId&&!started&&!ss.speaking&&esVoice){badVoices.add(esVoice.name);pickVoice();ss.cancel();go(!!esVoice)}},2500)};
  if(busy)spkT=setTimeout(()=>go(true),80);else go(true)}catch(e){}}
 let speechUnlocked=false;
 function wakeAudio(){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();
@@ -442,7 +454,14 @@ if(S.music==null)S.music=true;
 function toggleMusic(){S.music=!S.music;save();if(S.music){wakeAudio();Music.start()}else Music.stop();renderMusicBtn()}
 function renderMusicBtn(){const b=$('#b-mus');if(b){b.classList.toggle('off',!S.music);b.setAttribute('aria-label',U(S.music?'musicOff':'musicOn'))}}
 
-function openLangModal(){showModal(`<h2>${U('langTitle')}</h2><div class="lrow">${langPick('m')}</div><p class="lhint">${U('langHint')}</p>`,'lang');bindLangPick('m')}
+function voiceBox(){const vs=voicesFor();const cur=esVoice&&esVoice.name;const want=(S.voice||{})[LT]||'';
+ return `<div class="vbox"><h3>${U('voiceT')}</h3><div class="vrow"><select id="vsel"><option value="">${U('voiceAuto')}${cur&&!want?' – '+esc(cur):''}</option>${vs.map(v=>`<option value="${esc(v.name)}" ${v.name===want?'selected':''}>${esc(v.name)}${voiceScore(v)>=40?' ★':''}</option>`).join('')}</select><button class="chipb" id="vtest">▶ ${U('voiceTest')}</button></div>
+ <div class="vrow"><span>${U('speed')}</span>${[[0.85,'slow'],[1,'normalSp']].map(([r,k])=>`<button class="chipb ${(S.rate||1)===r?'on':''}" data-rate="${r}">${U(k)}</button>`).join('')}</div>
+ <p class="lhint">${vs.some(v=>voiceScore(v)>=40)?U('voiceGood'):U('voiceHint')}</p></div>`}
+function bindVoiceBox(){const sel=$('#vsel');if(!sel)return;sel.onchange=()=>{S.voice=S.voice||{};S.voice[LT]=sel.value;badVoices.clear();pickVoice();save();speak(STEP()?STEP().es:TP('hello'))};
+ $('#vtest').onclick=()=>{wakeAudio();speak(STEP()?STEP().es:TP('hello'))};
+ document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{S.rate=+b.dataset.rate;save();document.querySelectorAll('[data-rate]').forEach(x=>x.classList.toggle('on',x===b));speak(STEP()?STEP().es:TP('hello'))})}
+function openLangModal(){showModal(`<h2>${U('langTitle')}</h2><div class="lrow">${langPick('m')}</div><p class="lhint">${U('langHint')}</p>${voiceBox()}`,'lang');bindLangPick('m');bindVoiceBox()}
 // Antippen/Anklicken von Dingen in der Welt: nahe Dinge sofort benutzen, entfernte ansteuern
 let autoWalk=null;
 function pickAt(x,y){if(uiBlock()||modalOpen||ovOpen||dlg)return null;const list=(REGOBJ[curReg.id]||[]).concat(NPCS.filter(n=>n.reg===curReg.id));let best=null,bd=1e9;

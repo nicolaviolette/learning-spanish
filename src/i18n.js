@@ -109,6 +109,7 @@ function formsOf(k){const raw=wordIn(k,LT).w;const alts=[];
   if(SUFX[LT])SUFX[LT].forEach(x=>f.push(base+x));
   else{f.push(base+'s',base+'es');if(LT==='en'){f.push(base+'d',base+'ed',base+'ing',base.replace(/e$/,'')+'ing',base.replace(/y$/,'ies'))}}
   if(LT==='nb'&&/e$/.test(base)&&!/\s/.test(base)){const st=base.slice(0,-1);f.push(st+'a',base+'n',base+'ne',base+'ns',st+'ene')}
+  if(LT==='ru'||LT==='pl'){const st=w=>w.length>=4?w.replace(LT==='ru'?/(ый|ий|ой|ая|яя|ое|ее|ые|ие|ться|ть|ти|[аяоеьйыиу])$/:/(y|i|a|e|o|ą|ę|ć|ać|ić|yć|eć|ować|ywać|ć)$/,'')+'*':w;f.push(base.split(/\s+/).map(st).join(' '))}
   if(LT==='tr'||LT==='id'){if(base.length>=4&&!/\s/.test(base))f.push(base+'*')}
   const parts=base.split(/\s+/);const L=LT==='de'||LT==='nb'||LT==='nl'?2:3;
   if(parts.length===1&&base.length>5)f.push(base.slice(0,Math.max(4,base.length-L))+'*');
