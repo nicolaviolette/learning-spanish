@@ -48,20 +48,20 @@ function updateLabels(){if(!lbl){lbl=document.createElement('button');lbl.classN
  tmpV.copy(ob.anchor);tmpV.project(camera);if(tmpV.z>1){lbl.style.display='none';return}
  lbl.style.display='block';lbl.style.left=((tmpV.x*0.5+0.5)*innerWidth)+'px';lbl.style.top=((-tmpV.y*0.5+0.5)*innerHeight)+'px';
  const sig=ob.id+'|'+S.story.ch+'|'+S.story.step;if(lbl._sig!==sig){lbl._sig=sig;lbl._ob=ob;lbl.innerHTML=labelHTML(ob)}}
-function labelHTML(ob){const key=isTouch?'Tippen':'E';
- if(ob.kind==='npc'){const r=DICT[ob.role];return `<span class="ln">${esc(ob.name)}</span>${r&&AV.has(ob.role)?`<span class="lw">${artHTML(r.es)}</span>`:''}<span class="lk">${key} · hablar</span>`}
+function labelHTML(ob){const key=isTouch?U('tap'):'E';
+ if(ob.kind==='npc'){const r=DICT[ob.role];return `<span class="ln">${esc(ob.name)}</span>${r&&AV.has(ob.role)?`<span class="lw">${artHTML(ob.role)}</span>`:''}<span class="lk">${key} · ${esc(TP('talk'))}</span>`}
  const k=mainKey(ob);if(!k)return `<span class="lk">${key}</span>`;const d=DICT[k];
- return `<span class="lw">${artHTML(k)}</span><span class="ld">${esc(d.de)}</span><span class="lk">${key} · ${ob.kind==='door'?'entrar':'mirar'}</span>`}
-function artHTML(es){const o=DICT[es];const {art,w}=nounSplit(es);const t=o?o.t:'n';if(art){const g=o&&o.fem?'f':(art==='la'||art==='las')?'f':'m';return `<b class="a ${g}">${art}</b> ${esc(w)}`}return `<b class="t-${t}">${esc(es)}</b>`}
+ return `<span class="lw">${artHTML(k)}</span><span class="ld">${esc(d.de)}</span><span class="lk">${key} · ${esc(TP(ob.kind==='door'?'enter':'look'))}</span>`}
+function artHTML(k){const o=DICT[k];const txt=o?o.es:k;const sp=tSplit(o&&o.tg?txt+':'+o.tg:txt);const t=o?o.t:'n';if(sp.art&&LT!=='en'){const g=(LT==='es'&&o&&o.fem)?'f':(sp.g||'m');return `<b class="a ${g}">${esc(sp.art)}</b>${sp.sep}${esc(sp.w)}`}return `<b class="t-${t}">${esc(txt)}</b>`}
 // ---------- Interaktion ----------
-function locked(msg){bubble(msg||'Todavía no…');toast('Das kommt später in der Geschichte.')}
+function locked(msg){bubble(msg||TP('notyet'));toast(U('later'))}
 function interact(ob,fromClick){if(!ob)return;if(dlg){nextLine();return}
  const s=STEP();const isStepObj=s&&s.f&&ob.words.includes(s.f);
  if(ob.kind==='npc'){startDialog(ob);return}
- if(ob.kind==='door'){const [x,z,ry]=ob.o.door.to;const rg=regionAt(x,z).id;if(!regionUnlocked(rg)&&!(s&&s.go===rg)){locked('Está cerrado.');return}fadeTo(()=>teleport(x,z,ry));return}
+ if(ob.kind==='door'){const [x,z,ry]=ob.o.door.to;const rg=regionAt(x,z).id;if(!regionUnlocked(rg)&&!(s&&s.go===rg)){locked(TP('closed'));return}fadeTo(()=>teleport(x,z,ry));return}
  const tr=ob.o.travel;
- if(tr==='bus'){if(ob.reg==='pueblo'&&!regionUnlocked('costa')&&!isStepObj){locked('Todavía no tengo billete.');return}if(isStepObj)completeStep();waitBus(ob);return}
- if(tr==='train'){if(ob.reg==='tren'){openTrain();return}if(!regionUnlocked('tren')&&!isStepObj&&!(s&&s.go==='tren')){locked('Todavía no tengo billete.');return}
+ if(tr==='bus'){if(ob.reg==='pueblo'&&!regionUnlocked('costa')&&!isStepObj){locked(TP('noticket'));return}if(isStepObj)completeStep();waitBus(ob);return}
+ if(tr==='train'){if(ob.reg==='tren'){openTrain();return}if(!regionUnlocked('tren')&&!isStepObj&&!(s&&s.go==='tren')){locked(TP('noticket'));return}
   doAct(ob,null,true);if(isStepObj&&s.f==='la taquilla')openCard(ob,s.f);if(isStepObj)completeStep();boardTrain(ob.reg,isStepObj?900:200);return}
  if(tr==='space'){if(!regionUnlocked('b612')&&!isStepObj){openCard(ob,mainKey(ob));return}if(isStepObj){openCard(ob,s.f);completeStep();setTimeout(openTravel,900);return}openTravel();return}
  const act=ob.o.act&&DICT[ob.o.act]?ob.o.act:null;
@@ -82,13 +82,13 @@ function doAct(ob,act,quiet){const t=clock3.elapsedTime;actT=t+1.3;actKind='act'
  if(ob.o.sprout&&a)a.hideT=t+60;
  if(act==='reparar'){const pl=ANIM.find(x=>x.prop);if(pl)pl.spinT=t+3.5}
  if(ob.o.sunset){S.sunsets=(S.sunsets||0)+1;sunsetT=t+7}
- if(ob.o.echo&&!quiet){['¡Buenos días!','…días…','…días…'].forEach((w,i)=>setTimeout(()=>{bubble(w);if(S.sound)speak(w,1-i*0.3)},i*900))}
+ if(ob.o.echo&&!quiet){[TP('echo'),TP('echo2'),TP('echo2')].forEach((w,i)=>setTimeout(()=>{bubble(w);if(S.sound)speak(w,1-i*0.3)},i*900))}
  save()}
 // ---------- Schritte & Episoden ----------
 function completeStep(){const s=STEP();if(!s)return;S.story.step++;save();refreshTargets();renderObjective(true);
  const last=S.story.step>=CH().steps.length;let delay=0;
  if(s.say){setTimeout(()=>{bubble(s.say);if(S.sound)speak(s.say)},350);delay=2200}
- const after=()=>{if(last)setTimeout(chapterDone,500);else if(!s.draw&&STEP())toast('Neues Ziel: '+esc(STEP().es),STEP().de)};
+ const after=()=>{if(last)setTimeout(chapterDone,500);else if(!s.draw&&STEP())toast(U('newGoal')+esc(STEP().es),STEP().de)};
  if(s.draw){setTimeout(()=>showDrawing(s.draw,after),delay+300)}else setTimeout(after,delay)}
 function startChapter(jump){const c=CH();S.story.max=Math.max(S.story.max||0,S.story.ch);computeAvail();if(c.time!=null)S.time=c.time*60;save();
  const go=()=>{refreshTargets();renderObjective();showIntro()};const p=c.start||(jump?CP[c.id]:null);
@@ -97,84 +97,86 @@ function startChapter(jump){const c=CH();S.story.max=Math.max(S.story.max||0,S.s
 const CP={colegio:[33.5,-12,PI/2],bar:[-33.5,-6,-PI/2],feria:[50,20,PI/2],playa:[614,30.6,PI],puerto:[628,-4,PI/2],faro:[562,-4,-PI/2],tren:[0,523.6,PI],montana:[900,34,PI],cima:[900,-32,PI],plaza:[-18.4,17,PI/2],mercado:[-6,-9,PI],cafe:[12,-8,PI],panaderia:[-14,-4,-PI/2],parque:[-26,-22,PI*0.75],biblioteca:[15.5,17,PI/2],bus:[10,25,PI*0.5],campo:[314,30.6,PI],granja:[290,8,-PI/2],estacion:[300,-34,PI],desierto:[-286,30.6,PI],pozo:[-286,-14,PI],observatorio:[-322,-24,PI],b612:[0,-396.6,PI],rosa:[0,-396.6,PI],rey:[60,-396.6,PI],vanidoso:[120,-396.6,PI],negocios:[240,-396.6,PI],farolero:[300,-396.8,PI],geografo:[360,-396.6,PI]};
 function playFrom(i){if(!(i>=0&&i<STORY.length))return;S.story=Object.assign(S.story||{},{max:REACH(),ch:i,step:0,fin:false});save();closeModal();if(!S.started){S.started=true;$('#start').classList.add('hide');document.body.classList.add('playing');try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}pickVoice()}startChapter(true);updateStats()}
 function openCheckpoints(){const mx=REACH(),cur=S.story?S.story.ch:-1;
- showModal(`<h2>Episode wählen</h2><p class="sub">Jede Episode ist ein Checkpoint. Du kannst jede erreichte Episode von vorn spielen – deine gelernten Wörter und Zeichnungen bleiben erhalten.</p><div class="eps">${STORY.map((c,i)=>i>mx?'':`<button class="ep cp ${i===cur?'now':''}" data-cp="${i}"><span class="epn">${esc(c.num)}</span><span class="ept"><b>${esc(c.t)}</b><small>${esc(c.de)}${i===cur&&S.story&&!S.story.fin&&S.story.step>0?' · du bist gerade hier (Ziel '+(S.story.step+1)+' von '+c.steps.length+')':''}</small></span><span class="go-s">Von hier</span></button>`).join('')}</div>`,'cp');
+ showModal(`<h2>${U('cpTitle')}</h2><p class="sub">${U('cpText')}</p><div class="eps">${STORY.map((c,i)=>i>mx?'':`<button class="ep cp ${i===cur?'now':''}" data-cp="${i}"><span class="epn">${esc(c.num)}</span><span class="ept"><b>${esc(c.t)}</b><small>${esc(c.de)}${i===cur&&S.story&&!S.story.fin&&S.story.step>0?' · '+U('youHere',{a:S.story.step+1,b:c.steps.length}):''}</small></span><span class="go-s">${U('fromHere')}</span></button>`).join('')}</div>`,'cp');
  $('#modal').querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>playFrom(+b.dataset.cp))}
 // Spielstand als Code oder Datei übertragen
 function encodeSave(){const w={};for(const k in S.w)if(DICT[k]){const x=S.w[k];w[k]=[x.b,Math.round(x.d/6e4),x.c,x.x,Math.round(x.s/6e4)]}
- const o={v:2,st:S.story,dr:S.draws||[],w,lk:S.look,p:S.pos,tm:S.time,sn:S.sunsets||0};return 'PE2-'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
-function decodeSave(code){const s=String(code).replace(/\s+/g,'').replace(/^PE2-/,'');const o=JSON.parse(decodeURIComponent(escape(atob(s))));if(o.v!==2||!o.w)throw new Error('kein Spielstand');
+ const o={v:2,lt:LT,st:S.story,dr:S.draws||[],w,lk:S.look,p:S.pos,tm:S.time,sn:S.sunsets||0};return 'PE2-'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+function decodeSave(code){const s=String(code).replace(/\s+/g,'').replace(/^PE2-/,'');const o=JSON.parse(decodeURIComponent(escape(atob(s))));if(o.v!==2||!o.w)throw new Error('no save');
  const w={};for(const k in o.w){const a=o.w[k];w[k]={b:a[0],d:a[1]*6e4,c:a[2],x:a[3],s:a[4]*6e4}}return {w,story:o.st||null,draws:o.dr||[],look:o.lk||null,pos:o.p||null,time:o.tm||9*60,sunsets:o.sn||0}}
 function openSaveModal(){const code=encodeSave();const n=Object.keys(S.w).filter(k=>DICT[k]).length;
- showModal(`<h2>Spielstand</h2><p class="sub">Dein Fortschritt wird automatisch in diesem Browser gespeichert. Um auf einem anderen Gerät oder Browser weiterzuspielen, nimm deinen Spielstand mit – als Code oder als Datei.</p>
-  <h3>Mitnehmen</h3><p class="sub">${S.story?esc(CH().num+' · '+CH().t):'Noch kein Fortschritt'} · ${n} Wörter · ${(S.draws||[]).length} / 7 Zeichnungen</p><textarea id="sv-code" readonly>${esc(code)}</textarea><div class="row left"><button class="go" id="sv-copy">Code kopieren</button><button class="ghost" id="sv-file">Als Datei speichern</button></div>
-  <h3>Laden</h3><p class="sub">Code hier einfügen oder eine Spielstand-Datei wählen. Der Spielstand in diesem Browser wird dabei ersetzt.</p><textarea id="sv-in" placeholder="PE2-…"></textarea><div class="row left"><button class="go" id="sv-load">Code laden</button><label class="ghost filebtn">Datei wählen<input type="file" id="sv-up" accept=".txt,text/plain"></label></div><div id="sv-msg" class="sub"></div>`,'save');
- $('#sv-copy').onclick=async()=>{try{await navigator.clipboard.writeText(code);$('#sv-copy').textContent='Kopiert!'}catch(e){const t=$('#sv-code');t.focus();t.select();$('#sv-copy').textContent='Markiert – jetzt Strg+C'}};
+ showModal(`<h2>${U('saveTitle')}</h2><p class="sub">${U('saveText')}</p>
+  <h3>${U('saveTake')}</h3><p class="sub">${S.story?esc(CH().num+' · '+CH().t):U('noProgress')} · ${n} ${U('words')} · ${(S.draws||[]).length} / 7 ${U('drawings')}</p><textarea id="sv-code" readonly>${esc(code)}</textarea><div class="row left"><button class="go" id="sv-copy">${U('copy')}</button><button class="ghost" id="sv-file">${U('saveFile')}</button></div>
+  <h3>${U('load')}</h3><p class="sub">${U('loadText')}</p><textarea id="sv-in" placeholder="PE2-…"></textarea><div class="row left"><button class="go" id="sv-load">${U('loadCode')}</button><label class="ghost filebtn">${U('chooseFile')}<input type="file" id="sv-up" accept=".txt,text/plain"></label></div><div id="sv-msg" class="sub"></div>`,'save');
+ $('#sv-copy').onclick=async()=>{try{await navigator.clipboard.writeText(code);$('#sv-copy').textContent=U('copied')}catch(e){const t=$('#sv-code');t.focus();t.select();$('#sv-copy').textContent=U('selected')}};
  $('#sv-file').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code],{type:'text/plain'}));a.download='pueblo-estrella-spielstand.txt';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
- const load=txt=>{let d;try{d=decodeSave(txt)}catch(e){$('#sv-msg').textContent='Das ist kein gültiger Spielstand-Code.';return}const b=$('#sv-load');if(!b.dataset.sure){b.dataset.sure=1;b._d=d;b.textContent='Wirklich ersetzen? Nochmal tippen';$('#sv-msg').textContent=`Gefunden: ${d.story?STORY[Math.min(d.story.ch,STORY.length-1)].t:'Anfang'} · ${Object.keys(d.w).length} Wörter`;return}
+ const load=txt=>{let d;try{d=decodeSave(txt)}catch(e){$('#sv-msg').textContent=U('badCode');return}const b=$('#sv-load');if(!b.dataset.sure){b.dataset.sure=1;b._d=d;b.textContent=U('sure');$('#sv-msg').textContent=`${U('found')}: ${d.story?STORY[Math.min(d.story.ch,STORY.length-1)].t:U('start0')} · ${Object.keys(d.w).length} ${U('words')}`;return}
   Object.assign(S,b._d);S.started=false;try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}location.reload()};
  $('#sv-load').onclick=()=>{const b=$('#sv-load');if(b.dataset.sure&&b._d)load($('#sv-in').value||'x');else load($('#sv-in').value)};
  $('#sv-up').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{$('#sv-in').value=t.trim();load(t)})}}
 function showIntro(){const c=CH();const due=dueList().length;
  showOv(`<div class="tc"><div class="tc-num">${esc(c.num)}</div><h2>${esc(c.t)}</h2><div class="tc-de">${esc(c.de)}</div>
   <div class="tc-lines">${c.intro.map(l=>`<p><button class="say" data-say="${esc(l[0])}">${esc(l[0])}</button><small>${esc(l[1])}</small></p>`).join('')}</div>
-  <div class="tc-insp">${esc(c.insp)}</div><div class="tc-n">${c.words.length} neue Wörter in dieser Episode</div>
-  <div class="row">${due>=5?'<button class="ghost" id="ov-rev">Erst 5 Wörter wiederholen</button>':''}<button class="go" id="ov-go">Empezar</button></div></div>`,'intro');
- $('#ov-go').onclick=()=>{closeOv();const s=STEP();if(s)toast('Ziel: '+esc(s.es),s.de)};if($('#ov-rev'))$('#ov-rev').onclick=()=>{closeOv();startReview()};
+  <div class="tc-insp">${esc(c.insp)}</div><div class="tc-n">${U('newWords',{n:c.words.length})}</div>
+  <div class="row">${due>=5?`<button class="ghost" id="ov-rev">${U('rev5first')}</button>`:''}<button class="go" id="ov-go">${esc(TP('start'))}</button></div></div>`,'intro');
+ $('#ov-go').onclick=()=>{closeOv();const s=STEP();if(s)toast(U('goal')+esc(s.es),s.de)};if($('#ov-rev'))$('#ov-rev').onclick=()=>{closeOv();startReview()};
  if(S.sound)speak(c.t)}
 function chapterDone(){const c=CH();c.words.forEach(k=>seen(k,true));updateStats();
- showOv(`<div class="tc done"><div class="tc-num">${esc(c.num)} · completado</div><h2>${esc(c.t)}</h2>
-  <p class="sub">Diese Wörter hast du in dieser Episode gelernt – tippe eins an, um es noch einmal zu hören.</p>
+ showOv(`<div class="tc done"><div class="tc-num">${esc(c.num)} · ${esc(TP('completed'))}</div><h2>${esc(c.t)}</h2>
+  <p class="sub">${U('doneText')}</p>
   <div class="wgrid">${c.words.map(k=>`<button class="wcell" data-k="${esc(k)}"><span>${artHTML(k)}</span><small>${esc(DICT[k].de)}</small></button>`).join('')}</div>
-  <div class="diary-snip"><div class="dl">Mi diario</div><p>${diaryHTML(c)}</p><small>${esc(c.diary[1])}</small></div>
-  <div class="row"><button class="ghost" id="ov-rev">5 Wörter üben</button><button class="go" id="ov-next">${S.story.ch>=STORY.length-1?'Zum Ende':'Weiter'}</button></div></div>`,'done');
- $('#ov-next').onclick=()=>{closeOv();nextChapter()};$('#ov-rev').onclick=()=>{closeOv();startQuiz(shuffle(c.words.slice()).slice(0,5),'Repaso · '+c.t,{after:nextChapter})}}
+  <div class="diary-snip"><div class="dl">${esc(TP('diary'))}</div><p>${diaryHTML(c)}</p><small>${esc(c.diary[1])}</small></div>
+  <div class="row"><button class="ghost" id="ov-rev">${U('practice5')}</button><button class="go" id="ov-next">${S.story.ch>=STORY.length-1?U('toEnd'):U('next')}</button></div></div>`,'done');
+ $('#ov-next').onclick=()=>{closeOv();nextChapter()};$('#ov-rev').onclick=()=>{closeOv();startQuiz(shuffle(c.words.slice()).slice(0,5),TP('review')+' · '+c.t,{after:nextChapter})}}
 function nextChapter(){const wasEp=CH().id==='epilogo';S.story.ch++;S.story.step=0;if(wasEp&&S.story.ch<STORY.length){save();showEnding(true);return}if(S.story.ch>=STORY.length){S.story.fin=true;S.story.ch=STORY.length-1;S.story.step=CH().steps.length;save();computeAvail();refreshTargets();renderObjective();showEnding();return}save();startChapter()}
 function showEnding(s1){const n=Object.keys(S.w).filter(k=>DICT[k]).length;
- if(!s1){showOv(`<div class="tc done"><div class="tc-num">Fin de la temporada 2</div><h2>Mi barrio</h2><div class="tc-de">Ende der zweiten Staffel</div><p>Du kennst jetzt <b>${n}</b> Wörter, davon <b>${Object.keys(S.w).filter(k=>DICT[k]&&DICT[k].lvl).length}</b> aus B1/B2. Schau im Cuaderno unter „Niveau“, wo du stehst.</p><p class="tc-big">¡Lo has conseguido!</p><div class="row"><button class="ghost" id="ov-lv">Niveau ansehen</button><button class="go" id="ov-go">Weiter erkunden</button></div></div>`,'end');$('#ov-go').onclick=closeOv;$('#ov-lv').onclick=()=>{closeOv();openBook('nivel')};return}
- showOv(`<div class="tc done"><div class="tc-num">Fin</div><h2>Has encontrado los siete dibujos</h2><div class="tc-de">Du hast alle sieben Zeichnungen gefunden</div>
+ if(!s1){showOv(`<div class="tc done"><div class="tc-num">${esc(TP('s2end'))}</div><h2>${esc(STORY[STORY.length-1].t)}</h2><div class="tc-de">${U('s2endDe')}</div><p>${U('s2endText',{n,m:Object.keys(S.w).filter(k=>DICT[k]&&DICT[k].lvl).length})}</p><p class="tc-big">${esc(TP('done!'))}</p><div class="row"><button class="ghost" id="ov-lv">${U('seeLevel')}</button><button class="go" id="ov-go">${U('explore')}</button></div></div>`,'end');$('#ov-go').onclick=closeOv;$('#ov-lv').onclick=()=>{closeOv();openBook('nivel')};return}
+ showOv(`<div class="tc done"><div class="tc-num">${esc(TP('fin'))}</div><h2>${esc(TP('found7'))}</h2><div class="tc-de">${esc(TPn('found7'))}</div>
   <div class="draws">${[1,2,3,4,5,6,7].map(i=>`<canvas width="150" height="110" data-draw="${i}"></canvas>`).join('')}</div>
-  <p>Du kennst jetzt <b>${n}</b> Wörter. Ab jetzt ist alles frei: In jedem Ort gibt es noch mehr Dinge zu entdecken – in deinem eigenen Tempo.</p>
-  <p class="tc-big">Ya puedes leer «El principito».</p><p>Und jetzt: <b>Staffel 2</b> – ein neues Leben in der Großstadt, mit über 230 Alltagswörtern auf B1/B2-Niveau.</p><div class="row"><button class="go" id="ov-go">Temporada 2 empezar</button></div></div>`,'end');
+  <p>${U('end1Text',{n})}</p>
+  <p class="tc-big">${esc(TP('canRead'))}</p><p>${U('s2teaser')}</p><div class="row"><button class="go" id="ov-go">${U('s2start')}</button></div></div>`,'end');
  drawAll();$('#ov-go').onclick=()=>{closeOv();startChapter()}}
-function diaryHTML(c){let t=esc(c.diary[0]);const ws=c.words.slice().sort((a,b)=>b.length-a.length);
- for(const k of ws){const {w}=nounSplit(k);const word=w.replace(/\.\.\.$/,'');if(word.length<3)continue;const re=new RegExp('(^|[^\\wáéíóúñü])('+word.replace(/[.*+?^${}()|[\]\\¿?¡]/g,'\\$&')+')(?![\\wáéíóúñü])','i');t=t.replace(re,(m,a,b)=>`${a}<button class="kw" data-k="${esc(k)}">${b}</button>`)}return t}
+function diaryHTML(c){const m=autoMark(c.diary[0],c.words,true);return parseLine(m.t).map(p=>p.k&&DICT[p.k]?`<button class="kw" data-k="${esc(p.k)}">${esc(p.t)}</button>`:esc(p.t)).join('')}
 function renderObjective(flash){const el=$('#obj');if(!S.story||!S.started){el.style.display='none';return}el.style.display='flex';
- if(S.story.fin){$('#obj-ch').textContent='Libre';$('#obj-es').textContent='Explora y descubre más palabras.';$('#obj-de').textContent='Freies Erkunden: In allen Orten gibt es mehr zu entdecken.';$('#obj-dots').innerHTML='';$('#obj-n').textContent='';return}
+ if(S.story.fin){$('#obj-ch').textContent=TP('free');$('#obj-es').textContent=TP('exploreT');$('#obj-de').textContent=U('freeDe');$('#obj-dots').innerHTML='';$('#obj-n').textContent='';return}
  const c=CH(),s=STEP();$('#obj-ch').textContent=c.num+' · '+c.t;$('#obj-es').textContent=s?s.es:'';$('#obj-de').textContent=s?s.de:'';
  $('#obj-dots').innerHTML=c.steps.map((x,i)=>`<i class="${i<S.story.step?'d':i===S.story.step?'c':''}"></i>`).join('');
- const sn=c.words.filter(k=>S.w[k]).length;$('#obj-n').textContent=sn+' / '+c.words.length+' Wörter';
+ const sn=c.words.filter(k=>S.w[k]).length;$('#obj-n').textContent=U('wordsN',{a:sn,b:c.words.length});
  if(flash){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}
 // ---------- Reisen ----------
-const STOPS={pueblo:{x:14,z:30.6,es:'El pueblo',de:'Das Dorf'},costa:{x:614,z:30.6,es:'La costa',de:'Die Küste'},campo:{x:314,z:30.6,es:'El campo',de:'Das Land'},desierto:{x:-286,z:30.6,es:'El desierto',de:'Die Wüste'}};
+const STOPS={pueblo:{x:14,z:30.6,k:'el pueblo'},costa:{x:614,z:30.6,k:'la costa'},campo:{x:314,z:30.6,k:'el campo'},desierto:{x:-286,z:30.6,k:'el desierto'}};
+function stopNm(st){const T=wordIn(st.k,LT),N=wordIn(st.k,NL);return [cap(st.name?TP(st.name):tPlain(T.w)),cap(st.name?TPn(st.name):tPlain(N.w))]}
+for(const k in STOPS){Object.defineProperty(STOPS[k],'es',{get(){return stopNm(this)[0]}});Object.defineProperty(STOPS[k],'de',{get(){return stopNm(this)[1]}})}
 let busFrom='pueblo',busPending=false;
 function canGo(id){const s=STEP();return regionUnlocked(id)||(s&&s.go===id)}
 let busComing=false,trainBoarding=false;
 function waitBus(ob){if(busComing)return;busComing=true;busFrom=ob.reg;doAct(ob,'esperar',true);const st=STOPS[ob.reg];busModel.visible=true;busModel.position.set(st.x-50,0,31.6);
- toast('Esperas el autobús…','Du wartest auf den Bus');const t0=performance.now();
+ toast(esc(TP('waitBus')),TPn('waitBus'));const t0=performance.now();
  (function drive(){const k=Math.min(1,(performance.now()-t0)/2600);const e=1-Math.pow(1-k,3);busModel.position.x=st.x-50+50*e;if(k<1)requestAnimationFrame(drive);else fadeTo(()=>{busComing=false;busModel.visible=false;teleport(0,424,PI);busRide=true;busPending=true})})()}
 function openBusMenu(){const opts=Object.keys(STOPS).filter(k=>k!==busFrom&&canGo(k));
- if(!opts.length){toast('Hier gibt es noch kein Ziel.');return}
- showModal(`<h2>¿Adónde vas?</h2><p class="sub">Wähle die nächste Haltestelle.</p><div class="dest">${opts.map(k=>`<button data-go="${k}"><b>${esc(STOPS[k].es)}</b><span>${esc(STOPS[k].de)}</span></button>`).join('')}<button data-go="stay"><b>Todavía no</b><span>Noch im Bus bleiben</span></button></div>`,'travel');
+ if(!opts.length){toast(U('nowhere'));return}
+ showModal(`<h2>${esc(TP('whereTo'))}</h2><p class="sub">${U('nextStop')}</p><div class="dest">${opts.map(k=>`<button data-go="${k}"><b>${esc(STOPS[k].es)}</b><span>${esc(STOPS[k].de)}</span></button>`).join('')}<button data-go="stay"><b>${esc(TP('notYet'))}</b><span>${U('stayBus')}</span></button></div>`,'travel');
  $('#modal').querySelectorAll('.dest button').forEach(b=>b.onclick=()=>{const k=b.dataset.go;closeModal();if(k==='stay'){busPending=true;return}rideTo(k)})}
-function rideTo(k){busPending=false;const st=STOPS[k];toast('Próxima parada: '+esc(st.es),st.de);if(S.sound)speak('Próxima parada: '+st.es);
+function rideTo(k){busPending=false;const st=STOPS[k];toast(esc(TP('nextStopT'))+esc(st.es),st.de);if(S.sound)speak(TP('nextStopT')+st.es);
  setTimeout(()=>fadeTo(()=>{busRide=false;teleport(st.x,st.z,0)}),3200)}
-const TSTOPS={ciudad:{x:1200,z:35.5,r:PI,es:'La ciudad',de:'Hauptbahnhof der Stadt'},campo:{x:296,z:-46,r:0,es:'El campo',de:'Bahnhof auf dem Land'},montana:{x:900,z:35.5,r:PI,es:'Sierra Nevada',de:'Das Gebirge'},desierto:{x:-258,z:38,r:PI,es:'Tabernas',de:'Die Wüste'}};
+const TSTOPS={ciudad:{x:1200,z:35.5,r:PI,k:'la ciudad'},campo:{x:296,z:-46,r:0,k:'el campo'},montana:{x:900,z:35.5,r:PI,k:'la sierra',name:'st.sierra'},desierto:{x:-258,z:38,r:PI,k:'el desierto'}};
+for(const k in TSTOPS){Object.defineProperty(TSTOPS[k],'es',{get(){return stopNm(this)[0]}});Object.defineProperty(TSTOPS[k],'de',{get(){return stopNm(this)[1]}})}
 let trainFrom='campo';
-function boardTrain(from,delay){if(trainBoarding)return;trainBoarding=true;trainFrom=TSTOPS[from]?from:'campo';setTimeout(()=>{toast('Subes al tren…','Du steigst in den Zug.');fadeTo(()=>{trainBoarding=false;teleport(0,523.6,PI)})},delay||0)}
+function boardTrain(from,delay){if(trainBoarding)return;trainBoarding=true;trainFrom=TSTOPS[from]?from:'campo';setTimeout(()=>{toast(esc(TP('boardT')),TPn('boardT'));fadeTo(()=>{trainBoarding=false;teleport(0,523.6,PI)})},delay||0)}
 function openTrain(){const opts=Object.keys(TSTOPS).filter(k=>k!==trainFrom&&canGo(k));
- if(!opts.length){toast('El tren sigue su viaje…','Der Zug fährt noch weiter – hier gibt es noch kein Ziel.');return}
- showModal(`<h2>¿Dónde bajas?</h2><p class="sub">Wähle den nächsten Halt.</p><div class="dest">${opts.map(k=>`<button data-go="${k}"><b>${esc(TSTOPS[k].es)}</b><span>${esc(TSTOPS[k].de)}</span></button>`).join('')}<button data-go="stay"><b>Todavía no</b><span>Noch im Zug bleiben</span></button></div>`,'travel');
- $('#modal').querySelectorAll('.dest button').forEach(b=>b.onclick=()=>{const k=b.dataset.go;closeModal();if(k==='stay')return;const st=TSTOPS[k];toast('Próxima estación: '+esc(st.es),st.de);if(S.sound)speak('Próxima estación: '+st.es);
+ if(!opts.length){toast(esc(TP('trainOn')),U('trainOnDe'));return}
+ showModal(`<h2>${esc(TP('whereOff'))}</h2><p class="sub">${U('nextHalt')}</p><div class="dest">${opts.map(k=>`<button data-go="${k}"><b>${esc(TSTOPS[k].es)}</b><span>${esc(TSTOPS[k].de)}</span></button>`).join('')}<button data-go="stay"><b>${esc(TP('notYet'))}</b><span>${U('stayTrain')}</span></button></div>`,'travel');
+ $('#modal').querySelectorAll('.dest button').forEach(b=>b.onclick=()=>{const k=b.dataset.go;closeModal();if(k==='stay')return;const st=TSTOPS[k];toast(esc(TP('nextStation'))+esc(st.es),st.de);if(S.sound)speak(TP('nextStation')+st.es);
   setTimeout(()=>fadeTo(()=>teleport(st.x,st.z,st.r)),2000)})}
-function openTravel(){const opts=REGIONS.filter(r=>r.disc&&r.id!==curReg.id&&canGo(r.id)).map(r=>({k:r.id,es:r.es,de:ZONES[r.id]?ZONES[r.id].de:''}));
- if(curReg.env==='space'){[['desierto','La Tierra · el desierto','Zurück zur Erde: Wüste'],['costa','La Tierra · la costa','Zurück zur Erde: Küste'],['campo','La Tierra · el campo','Zurück zur Erde: Land'],['pueblo','La Tierra · el pueblo','Zurück zur Erde: Dorf']].forEach(([k,es,de])=>{if(canGo(k))opts.push({k:'E:'+k,es,de})})}
- if(!opts.length){toast('Noch kein Ziel.');return}
- showModal(`<h2>${curReg.env==='space'?'¿Adónde vuelas?':'Hacia las estrellas'}</h2><p class="sub">${curReg.env==='space'?'Die Vögel tragen dich weiter – wie den kleinen Prinzen.':'Durch das Teleskop zu den Planeten aus dem Buch.'}</p><div class="dest">${opts.map(o=>`<button data-go="${o.k}"><b>${esc(cap(o.es))}</b><span>${esc(o.de)}</span></button>`).join('')}</div>`,'travel');
+function openTravel(){const opts=REGIONS.filter(r=>r.disc&&r.id!==curReg.id&&canGo(r.id)).map(r=>({k:r.id,es:placeName(r),de:TPx('reg.'+r.id,NL)!=='reg.'+r.id?TPx('reg.'+r.id,NL):(ZONES[r.id]?ZONES[r.id].de:'')}));
+ if(curReg.env==='space'){['desierto','costa','campo','pueblo'].forEach(k=>{if(canGo(k)){const st=STOPS[k];opts.push({k:'E:'+k,es:TP('earth')+' · '+st.es,de:U('backEarth')+': '+st.de})}})}
+ if(!opts.length){toast(U('noGoal'));return}
+ showModal(`<h2>${esc(TP(curReg.env==='space'?'flyWhere':'toStars'))}</h2><p class="sub">${U(curReg.env==='space'?'birds':'telescope')}</p><div class="dest">${opts.map(o=>`<button data-go="${o.k}"><b>${esc(cap(o.es))}</b><span>${esc(o.de)}</span></button>`).join('')}</div>`,'travel');
  $('#modal').querySelectorAll('.dest button').forEach(b=>b.onclick=()=>{const k=b.dataset.go;closeModal();
   if(k.startsWith('E:')){const st=STOPS[k.slice(2)];fadeTo(()=>teleport(st.x,st.z-3,0));return}const r=REGIONS.find(x=>x.id===k);fadeTo(()=>teleport(r.disc[0],r.disc[1]+3.4,PI))})}
 // ---------- Lernstand ----------
 const INT=[0,10*60e3,24*3600e3,3*24*3600e3,7*24*3600e3,16*24*3600e3];
-function seen(k,quiet){const d=DICT[k];if(!d||S.w[k])return false;S.w[k]={s:now(),b:0,d:now(),c:0,x:0};if(!quiet){toast(`Neues Wort: ${artHTML(k)}`,d.de,k);chime()}updateStats();save();return true}
+function seen(k,quiet){const d=DICT[k];if(!d||S.w[k])return false;S.w[k]={s:now(),b:0,d:now(),c:0,x:0};if(!quiet){toast(`${U('newWord')}${artHTML(k)}`,d.de,k);chime()}updateStats();save();return true}
 function grade(k,ok){const w=S.w[k]||(S.w[k]={s:now(),b:0,d:now(),c:0,x:0});if(ok){w.b=Math.min(5,w.b+1);w.c++;w.d=now()+INT[w.b]}else{w.b=Math.min(1,w.b);w.x++;w.d=now()+INT[1]/2}save()}
 const learned=k=>S.w[k]&&S.w[k].b>=2;
 function dueList(){return Object.keys(S.w).filter(k=>DICT[k]&&S.w[k].d<=now()).sort((a,b)=>S.w[a].d-S.w[b].d)}
@@ -183,15 +185,16 @@ function updateStats(){const n=Object.keys(S.w).filter(k=>DICT[k]).length;$('#st
  const due=dueList().length;const b=$('#due');b.textContent=due;b.style.display=due?'grid':'none';if(S.story)renderObjective()}
 function updateHUD(){}
 // ---------- Sprache & Klang ----------
-let esVoice=null,voiceBad=false;function pickVoice(){try{const v=speechSynthesis.getVoices();const es=v.filter(x=>/^es/i.test(x.lang));
+let esVoice=null,voiceBad=false;function pickVoice(){try{const v=speechSynthesis.getVoices();const LC=LOCALE[LT],L2=LT;const es=v.filter(x=>x.lang&&x.lang.toLowerCase().startsWith(L2));const reL=new RegExp('^'+LC.replace('-','[-_]'),'i');
  // lokale Stimmen zuerst: Online-Stimmen (z. B. "Google español") verstummen in Chrome manchmal ohne Fehlermeldung
  const fun=/Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Bubbles|Bells|Albert|Zarvox|Whisper/i;const nice=es.filter(x=>!fun.test(x.name));
- esVoice=nice.find(x=>/M[oó]nica|Jorge|Marisol|Luc[ií]a|Helena|Laura|[ÁA]lvaro|Elvira/i.test(x.name)&&/^es[-_]ES/i.test(x.lang))||nice.find(x=>/^es[-_]ES/i.test(x.lang)&&x.localService)||es.find(x=>/^es[-_]ES/i.test(x.lang)&&x.localService)||es.find(x=>x.localService)||es.find(x=>/^es[-_]ES/i.test(x.lang))||es[0]||null}catch(e){}}
+ const pref={es:/M[oó]nica|Jorge|Marisol|Luc[ií]a|Helena|Laura|[ÁA]lvaro|Elvira/i,de:/Anna|Petra|Markus|Helena|Katja|Conrad/i,en:/Daniel|Kate|Serena|Arthur|Martha|Libby|Sonia|Ryan/i,fr:/Thomas|Am[ée]lie|Audrey|Marie|Julie|Denise|Henri/i,pt:/Luciana|Felipe|Fernanda|Francisca|Ant[oô]nio/i,it:/Alice|Federica|Luca|Elsa|Isabella|Diego|Paola/i}[LT];
+ esVoice=nice.find(x=>pref&&pref.test(x.name)&&reL.test(x.lang))||nice.find(x=>reL.test(x.lang)&&x.localService)||es.find(x=>reL.test(x.lang)&&x.localService)||es.find(x=>x.localService)||es.find(x=>reL.test(x.lang))||es[0]||null}catch(e){}}
 try{speechSynthesis.onvoiceschanged=pickVoice;pickVoice()}catch(e){}
 let spkU=null,spkT=0;
 function speak(text,vol){try{const ss=speechSynthesis;const s=String(text).replace(/<[^>]+>/g,'');if(!s.trim())return;clearTimeout(spkT);
  const busy=ss.speaking||ss.pending;if(busy)ss.cancel();if(ss.paused)ss.resume();
- const go=(useVoice)=>{const u=new SpeechSynthesisUtterance(s);u.lang='es-ES';if(useVoice&&esVoice&&!voiceBad)u.voice=esVoice;u.rate=0.9;u.volume=vol==null?1:Math.max(0.15,vol);
+ const go=(useVoice)=>{const u=new SpeechSynthesisUtterance(s);u.lang=LOCALE[LT];if(useVoice&&esVoice&&!voiceBad)u.voice=esVoice;u.rate=0.9;u.volume=vol==null?1:Math.max(0.15,vol);
   u.onerror=e=>{if(useVoice&&e.error!=='interrupted'&&e.error!=='canceled'){voiceBad=true;go(false)}};spkU=u;ss.speak(u)};
  // Chrome verschluckt manchmal einen Satz, der direkt nach cancel() kommt – daher kurz warten
  spkT=setTimeout(()=>go(true),busy?80:0)}catch(e){}}
@@ -209,10 +212,10 @@ function posBubble(){const b=$('#bubble');if(b.style.display!=='block')return;if
 let fading=false;function fadeTo(fn){const f=$('#fade');fading=true;f.classList.add('on');setTimeout(()=>{fn();setTimeout(()=>{f.classList.remove('on');fading=false},250)},420)}
 let ovOpen=null;function showOv(html,kind){const o=$('#ov');o.querySelector('.ovb').innerHTML=html;o.classList.add('show');o.dataset.kind=kind;ovOpen=kind}
 function closeOv(){$('#ov').classList.remove('show');ovOpen=null}
-function showLetter(done){showOv(`<div class="paper"><div class="hand">${esc(LETTER.es).replace(/\n/g,'<br>')}</div><div class="hand-de" id="lde">${esc(LETTER.de).replace(/\n/g,'<br>')}</div><div class="row"><button class="ghost" id="ltog">DE</button><button class="ghost" id="lsay" aria-label="Vorlesen">${SPK}</button><button class="go" id="lok">Weiter</button></div></div>`,'letter');
+function showLetter(done){showOv(`<div class="paper"><div class="hand">${esc(LETTER.es).replace(/\n/g,'<br>')}</div><div class="hand-de" id="lde">${esc(LETTER.de).replace(/\n/g,'<br>')}</div><div class="row"><button class="ghost" id="ltog">${NL.toUpperCase()}</button><button class="ghost" id="lsay" aria-label="${U('listen')}">${SPK}</button><button class="go" id="lok">${U('next')}</button></div></div>`,'letter');
  $('#ltog').onclick=()=>$('#lde').classList.toggle('on');$('#lsay').onclick=()=>speak(LETTER.es);$('#lok').onclick=()=>{closeOv();done&&done()}}
 function showDrawing(n,done){S.draws=S.draws||[];if(!S.draws.includes(n))S.draws.push(n);save();updateStats();const d=DRAWINGS[n];chime();
- showOv(`<div class="paper center"><div class="dl">Dibujo n.º ${n} de 7</div><canvas width="300" height="220" data-draw="${n}"></canvas><h3 class="hand">${esc(d.es)}</h3><small>${esc(d.de)}</small><div class="row"><button class="go" id="dok">Weiter</button></div></div>`,'draw');
+ showOv(`<div class="paper center"><div class="dl">${esc(TP('drawingN').replace('{n}',n))}</div><canvas width="300" height="220" data-draw="${n}"></canvas><h3 class="hand">${esc(d.es)}</h3><small>${esc(d.de)}</small><div class="row"><button class="go" id="dok">${U('next')}</button></div></div>`,'draw');
  drawAll();$('#dok').onclick=()=>{closeOv();done&&done()}}
 function drawAll(){document.querySelectorAll('canvas[data-draw]').forEach(c=>sketch(c.getContext('2d'),+c.dataset.draw,c.width,c.height,(S.draws||[]).includes(+c.dataset.draw)))}
 function sketch(x,n,W,H,have){x.fillStyle='#fffdf6';x.fillRect(0,0,W,H);x.lineWidth=Math.max(2,W/90);x.lineCap='round';x.lineJoin='round';x.strokeStyle='#4a3a2c';const s=Math.min(W,H)/100,cx=W/2,cy=H/2;
@@ -227,29 +230,29 @@ function sketch(x,n,W,H,have){x.fillStyle='#fffdf6';x.fillRect(0,0,W,H);x.lineWi
  if(n===7){x.fillStyle='#ffd23f';for(const [a,b,r] of [[-28,-12,9],[10,-24,6],[26,6,8],[-6,16,5],[-34,22,4]]){x.beginPath();for(let i=0;i<10;i++){const ang=-PI/2+i*PI/5,rr=i%2?r*0.45:r;x.lineTo(...P(a+Math.cos(ang)*rr,b+Math.sin(ang)*rr))}x.closePath();x.fill();x.stroke()}}}
 // ---------- Wortkarte ----------
 let cardOb=null,cardKey=null;
-const TL={n:'Nomen',v:'Verb',a:'Adjektiv',d:'Wendung',f:'Ausdruck'};
+const TL=new Proxy({},{get:(o,k)=>U('pos.'+String(k))});
 function openCard(ob,k){if(!k||!DICT[k])return;cardOb=ob;cardKey=k;seen(k);renderCard();$('#card').classList.add('show');if(S.sound)speak(DICT[k].es)}
 function closeCard(){$('#card').classList.remove('show');cardOb=null}
 function chapterOf(k){for(let i=0;i<STORY.length;i++)if(STORY[i].words.includes(k))return i;return -1}
 function renderCard(){const k=cardKey,d=DICT[k];let h='';
  const chips=cardOb?cardOb.words.filter(x=>DICT[x]&&AV.has(x)):[];
- if(chips.length>1)h+=`<div class="chips">${chips.map(x=>`<button class="chip ${x===k?'on':''} ${stCls(x)}" data-k="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
- h+=`<div class="wh"><span class="ww">${artHTML(k)}</span><button class="spk" data-say="${esc(d.es)}" aria-label="Anhören">${SPK}</button></div><div class="wde">${esc(d.de)}</div>`;
- const g=d.t==='n'?(gender(d)==='f'?' · weiblich':' · männlich'):'';h+=`<div class="meta">${TL[d.t]}${g}${d.fem?' (mit „el" wegen betontem a-)':''}</div>`;
+ if(chips.length>1)h+=`<div class="chips">${chips.map(x=>`<button class="chip ${x===k?'on':''} ${stCls(x)}" data-k="${esc(x)}">${esc(DICT[x].es)}</button>`).join('')}</div>`;
+ h+=`<div class="wh"><span class="ww">${artHTML(k)}</span><button class="spk" data-say="${esc(d.es)}" aria-label="${U('listen')}">${SPK}</button></div><div class="wde">${esc(d.de)}</div>`;
+ const gg=d.tg||tSplit(d.es).g;const g=d.t==='n'&&gg&&LT!=='en'?(gg==='f'?U('fem'):gg==='n'?U('neut'):U('masc')):'';h+=`<div class="meta">${TL[d.t]}${g}${LT==='es'&&d.fem?' '+U('elA'):''}</div>`;
  if(d.ex)h+=`<div class="ex"><button class="say" data-say="${esc(d.ex)}">${SPK}<span>${esc(d.ex)}</span></button><small>${esc(d.exde)}</small></div>`;
- const ci=chapterOf(k);const tags=[];if(ci>=0)tags.push(`<span class="tag ep">${esc(STORY[ci].num)} · ${esc(STORY[ci].t)}</span>`);else tags.push('<span class="tag ep">Extra-Wort</span>');
- if(d.caps.length)tags.push(`<span class="tag pp">El principito · Kap. ${d.caps.map(c=>ROMAN[c-1]).join(', ')}</span>`);h+=`<div class="tags">${tags.join('')}</div>`;
- const w=S.w[k];h+=`<div class="srs"><span class="dot ${stCls(k)}"></span>${!w?'Neu':learned(k)?'Gelernt':'Gesehen'}<button class="mini" data-know="1">Kann ich schon</button></div>`;
+ const ci=chapterOf(k);const tags=[];if(ci>=0)tags.push(`<span class="tag ep">${esc(STORY[ci].num)} · ${esc(STORY[ci].t)}</span>`);else tags.push(`<span class="tag ep">${U('extraWord')}</span>`);
+ if(d.caps.length)tags.push(`<span class="tag pp">${esc(TP('book'))} · ${U('chap')} ${d.caps.map(c=>ROMAN[c-1]).join(', ')}</span>`);h+=`<div class="tags">${tags.join('')}</div>`;
+ const w=S.w[k];h+=`<div class="srs"><span class="dot ${stCls(k)}"></span>${!w?U('new'):learned(k)?U('learned'):U('seen')}<button class="mini" data-know="1">${U('know')}</button></div>`;
  $('#card .in').innerHTML=h}
 function stCls(k){return !S.w[k]?'s0':learned(k)?'s2':'s1'}
 // ---------- Dialog ----------
 let dlg=null;
-function startDialog(n){const s=STEP();let lines,isStep=false;if(s&&s.talk===n.npc){lines=s.lines;isStep=true}else lines=[IDLE[n.npc]||['¡Hola!','Hallo!']];
- dlg={npc:n,i:0,lines:lines.map(l=>({p:parseLine(l[0]),de:l[1]})),de:false,step:isStep};closeCard();$('#dialog').classList.add('show');renderLine()}
-function renderLine(){const n=dlg.npc,l=dlg.lines[dlg.i];let fresh=false;l.p.forEach(s=>{if(s.k&&AV.has(s.k)&&seen(s.k,true))fresh=true});if(fresh)chime();
- $('#dlg-name').textContent=l.n||n.name;$('#dlg-text').innerHTML=l.p.map(s=>s.k&&DICT[s.k]&&AV.has(s.k)?`<button class="kw ${DICT[s.k].t}" data-k="${esc(s.k)}">${esc(s.t)}</button>`:esc(s.t)).join('');
+function startDialog(n){const s=STEP();let lines,isStep=false;if(s&&s.talk===n.npc){lines=s.lines;isStep=true}else lines=[IDLE[n.npc]||[TP('hello'),TPn('hello'),[]]];
+ dlg={npc:n,i:0,lines:lines.map(l=>({p:parseLine(l[0]),de:l[1],x:l[2]||[]})),de:false,step:isStep};closeCard();$('#dialog').classList.add('show');renderLine()}
+function renderLine(){const n=dlg.npc,l=dlg.lines[dlg.i];let fresh=false;l.p.forEach(s=>{if(s.k&&AV.has(s.k)&&seen(s.k,true))fresh=true});(l.x||[]).forEach(k=>{if(AV.has(k)&&seen(k,true))fresh=true});if(fresh)chime();
+ $('#dlg-name').textContent=l.n||n.name;$('#dlg-text').innerHTML=l.p.map(s=>s.k&&DICT[s.k]&&AV.has(s.k)?`<button class="kw ${DICT[s.k].t}" data-k="${esc(s.k)}">${esc(s.t)}</button>`:esc(s.t)).join('')+((l.x||[]).filter(k=>DICT[k]&&AV.has(k)).length?`<span class="dlg-x">${l.x.filter(k=>DICT[k]&&AV.has(k)).map(k=>`<button class="kw ${DICT[k].t}" data-k="${esc(k)}">${esc(DICT[k].es)}</button>`).join('')}</span>`:'');
  $('#dlg-de').textContent=l.de;$('#dlg-de').style.display=dlg.de?'block':'none';const last=dlg.i>=dlg.lines.length-1;
- $('#dlg-next').textContent=last?'Fertig':'Weiter';$('#dlg-prog').textContent=dlg.lines.length>1?(dlg.i+1)+' / '+dlg.lines.length:'';
+ $('#dlg-next').textContent=last?U('done'):U('next');$('#dlg-prog').textContent=dlg.lines.length>1?(dlg.i+1)+' / '+dlg.lines.length:'';
  if(S.sound)speak(l.p.map(s=>s.t).join(''))}
 function nextLine(){if(!dlg)return;if(dlg.i<dlg.lines.length-1){dlg.i++;renderLine()}else endDialog()}
 function endDialog(){if(!dlg)return;const d=dlg;dlg=null;$('#dialog').classList.remove('show');try{speechSynthesis.cancel()}catch(e){}
@@ -257,94 +260,93 @@ function endDialog(){if(!dlg)return;const d=dlg;dlg=null;$('#dialog').classList.
  if(d.step&&STEP()&&STEP().talk===d.npc.npc){const s=STEP();if(s.ask)openAsk(s,d.npc);else completeStep()}}
 // Meinungsfrage: Antwort wählen – so kommen auch abstrakte Wörter in Ruhe dran
 function openAsk(s,npc){const a=s.ask;const kws=t=>parseLine(t).map(p=>p.k&&DICT[p.k]&&AV.has(p.k)?`<b class="kw ${DICT[p.k].t}">${esc(p.t)}</b>`:esc(p.t)).join('');
- showModal(`<h2>${esc(npc.name)}</h2><p class="ask-q">${kws(a.q[0])}</p><p class="sub">${esc(a.q[1])}</p><div class="dest ask">${a.opts.map((o,i)=>`<button data-go="ans${i}"><b>${kws(o[0])}</b><span>${esc(o[1])}</span></button>`).join('')}</div><p class="sub">Jede Antwort passt – wähle, was du sagen würdest.</p>`,'ask');
+ showModal(`<h2>${esc(npc.name)}</h2><p class="ask-q">${kws(a.q[0])}</p><p class="sub">${esc(a.q[1])}</p><div class="dest ask">${a.opts.map((o,i)=>`<button data-go="ans${i}"><b>${kws(o[0])}</b><span>${esc(o[1])}</span></button>`).join('')}</div><p class="sub">${U('anyAnswer')}</p>`,'ask');
  if(S.sound)speak(parseLine(a.q[0]).map(p=>p.t).join(''));
  $('#modal').querySelectorAll('.dest button').forEach(b=>b.onclick=()=>{const o=a.opts[+b.dataset.go.slice(3)];closeModal();
-  let fresh=false;a.opts.forEach(x=>parseLine(x[0]).forEach(p=>{if(p.k&&AV.has(p.k)&&seen(p.k,true))fresh=true}));if(fresh)chime();updateStats();
-  dlg={npc,i:0,lines:[{p:parseLine(o[0]),de:o[1],n:'Tú'},{p:parseLine(a.re[0]),de:a.re[1]}],de:false,step:false,after:()=>completeStep()};$('#dialog').classList.add('show');renderLine()})}
+  let fresh=false;a.opts.forEach(x=>{parseLine(x[0]).forEach(p=>{if(p.k&&AV.has(p.k)&&seen(p.k,true))fresh=true});(x[2]||[]).forEach(k=>{if(AV.has(k)&&seen(k,true))fresh=true})});if(fresh)chime();updateStats();
+  dlg={npc,i:0,lines:[{p:parseLine(o[0]),de:o[1],x:o[2]||[],n:TP('you')},{p:parseLine(a.re[0]),de:a.re[1],x:a.re[2]||[]}],de:false,step:false,after:()=>completeStep()};$('#dialog').classList.add('show');renderLine()})}
 // ---------- Modal ----------
 let modalOpen=null;
-function showModal(html,kind){const m=$('#modal');m.querySelector('.box').innerHTML=`<button class="x" aria-label="Schließen">×</button>`+html;m.classList.add('show');modalOpen=kind||'1';m.querySelector('.x').onclick=closeModal}
+function showModal(html,kind){const m=$('#modal');m.querySelector('.box').innerHTML=`<button class="x" aria-label="${U('close')}">×</button>`+html;m.classList.add('show');modalOpen=kind||'1';m.querySelector('.x').onclick=closeModal}
 function closeModal(){$('#modal').classList.remove('show');modalOpen=null;const q=quiz;quiz=null;if(q&&q.opt.after&&q.finished)q.opt.after()}
 // ---------- Quiz (immer klein: höchstens 5) ----------
 let quiz=null;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const norm=s=>s.toLowerCase().replace(/[¿?¡!.,;:«»"…]/g,'').replace(/\s+/g,' ').trim();
-function startQuiz(list,title,opt){list=list.filter(k=>DICT[k]);if(!list.length){toast('Noch keine Wörter zum Üben.');if(opt&&opt.after)opt.after();return}
+function startQuiz(list,title,opt){list=list.filter(k=>DICT[k]);if(!list.length){toast(U('noWords'));if(opt&&opt.after)opt.after();return}
  const qs=list.slice(0,5).map(makeQ);quiz={qs,i:0,ok:0,title,opt:opt||{},wrong:[]};if(dlg)endDialog();closeCard();showModal('<div id="qz"></div>','quiz');renderQ()}
 function makeQ(k){const d=DICT[k];const types=['de2es','es2de'];if(S.w[k]&&S.w[k].b>=2&&d.t!=='f'&&d.es.split(' ').length<=3)types.push('type');
  const ty=types[Math.random()*types.length|0];const q={k,ty};
  if(ty!=='type'){const pool=DICT_ORDER.filter(x=>x!==k&&DICT[x].t===d.t&&DICT[x].de!==d.de);const pref=shuffle(pool.filter(x=>AV.has(x))).concat(shuffle(pool));const o=[k];for(const x of pref){if(o.length>=4)break;if(!o.includes(x))o.push(x)}q.opts=shuffle(o)}return q}
 function renderQ(){const Q=quiz.qs[quiz.i],d=DICT[Q.k];let h=`<div class="qh"><span>${esc(quiz.title)}</span><span>${quiz.i+1} / ${quiz.qs.length}</span></div><div class="qbar"><i style="width:${quiz.i/quiz.qs.length*100}%"></i></div>`;
- if(Q.ty==='de2es')h+=`<p class="qp">Wie heißt das auf Spanisch?</p><div class="qw">${esc(d.de)}</div><div class="opts">${Q.opts.map(x=>`<button class="opt" data-a="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
- if(Q.ty==='es2de')h+=`<p class="qp">Was bedeutet …</p><div class="qw"><button class="say big" data-say="${esc(d.es)}">${SPK}<span>${esc(d.es)}</span></button></div><div class="opts">${Q.opts.map(x=>`<button class="opt" data-a="${esc(x)}">${esc(DICT[x].de)}</button>`).join('')}</div>`;
- if(Q.ty==='type')h+=`<p class="qp">Schreib es auf Spanisch${d.t==='n'?' (mit Artikel)':''}:</p><div class="qw">${esc(d.de)}</div><form class="tin"><input id="qin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="…"><button class="go">Prüfen</button></form><div class="acc">${['á','é','í','ó','ú','ñ','¿','¡'].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('')}</div>`;
+ if(Q.ty==='de2es')h+=`<p class="qp">${U('qTo',{L:U('ln.'+LT)})}</p><div class="qw">${esc(d.de)}</div><div class="opts">${Q.opts.map(x=>`<button class="opt" data-a="${esc(x)}">${esc(DICT[x].es)}</button>`).join('')}</div>`;
+ if(Q.ty==='es2de')h+=`<p class="qp">${U('qMean')}</p><div class="qw"><button class="say big" data-say="${esc(d.es)}">${SPK}<span>${esc(d.es)}</span></button></div><div class="opts">${Q.opts.map(x=>`<button class="opt" data-a="${esc(x)}">${esc(DICT[x].de)}</button>`).join('')}</div>`;
+ if(Q.ty==='type')h+=`<p class="qp">${U('qWrite',{L:U('ln.'+LT)})}${d.t==='n'&&LT!=='en'?U('withArt'):''}:</p><div class="qw">${esc(d.de)}</div><form class="tin"><input id="qin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="…"><button class="go">${U('check')}</button></form><div class="acc">${({es:['á','é','í','ó','ú','ñ','¿','¡'],de:['ä','ö','ü','ß'],fr:['é','è','ê','à','ç','ô','î','ù'],pt:['ã','õ','á','é','ê','ó','ç','í','ú','â'],it:['à','è','é','ì','ò','ù'],en:[]}[LT]).map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('')}</div>`;
  h+='<div id="fb"></div>';$('#qz').innerHTML=h;const inp=$('#qin');if(inp&&!isTouch)setTimeout(()=>inp.focus(),50);
  $('#qz').querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(b.dataset.a,b));const f=$('#qz form');if(f)f.onsubmit=e=>{e.preventDefault();answer($('#qin').value)};
  $('#qz').querySelectorAll('.acc button').forEach(b=>b.onclick=()=>{const i=$('#qin');const p=i.selectionStart||i.value.length;i.value=i.value.slice(0,p)+b.dataset.c+i.value.slice(p);i.focus();i.setSelectionRange(p+1,p+1)});
  if(Q.ty==='es2de'&&S.sound)speak(d.es)}
 function answer(a,btn){const Q=quiz.qs[quiz.i];if(Q.done)return;Q.done=true;const d=DICT[Q.k];let ok=false,note='';
  if(Q.ty!=='type'){ok=a===Q.k;$('#qz').querySelectorAll('.opt').forEach(b=>{if(b.dataset.a===Q.k)b.classList.add('good');else if(b===btn)b.classList.add('bad');b.disabled=true})}
- else{const A=norm(a),T=norm(d.es),W=norm(nounSplit(d.es).w);if(A===T)ok=true;else if(deAcc(A)===deAcc(T)){ok=true;note='Achte auf die Akzente: '+d.es}else if(A===W||deAcc(A)===deAcc(W)){ok=true;note='Richtig! Mit Artikel: '+d.es}const i=$('#qin');if(i){i.disabled=true;i.classList.add(ok?'good':'bad')}}
+ else{const A=norm(a),T=norm(d.es),W=norm(tSplit(d.es).w);if(A===T)ok=true;else if(deAcc(A)===deAcc(T)){ok=true;note=U('accents')+d.es}else if(A===W||deAcc(A)===deAcc(W)){ok=true;note=U('rightArt')+d.es}const i=$('#qin');if(i){i.disabled=true;i.classList.add(ok?'good':'bad')}}
  grade(Q.k,ok);if(ok)quiz.ok++;else quiz.wrong.push(Q.k);blip(ok);if(S.sound)speak(d.es);
- $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'¡Muy bien!':'Casi…'}</b> ${!ok?esc('Richtig: '+d.es+' – '+d.de):note?esc(note):''}${d.ex?`<div class="fbx">${esc(d.ex)}<small>${esc(d.exde)}</small></div>`:''}<button class="next">${quiz.i<quiz.qs.length-1?'Weiter':'Fertig'}</button></div>`;
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${esc(TP(ok?'great':'almost'))}</b> ${!ok?esc(U('right')+d.es+' – '+d.de):note?esc(note):''}${d.ex?`<div class="fbx">${esc(d.ex)}<small>${esc(d.exde)}</small></div>`:''}<button class="next">${quiz.i<quiz.qs.length-1?U('next'):U('done')}</button></div>`;
  $('#fb .next').onclick=nextQ;setTimeout(()=>{const n=$('#fb .next');if(n)n.focus()},30)}
 function nextQ(){if(!quiz)return;quiz.i++;if(quiz.i<quiz.qs.length){renderQ();return}quiz.finished=true;
- $('#qz').innerHTML=`<div class="res"><div class="big">${quiz.ok} / ${quiz.qs.length}</div><p>${quiz.ok===quiz.qs.length?'¡Perfecto!':'Gut gemacht – die schwierigen kommen bald wieder.'}</p><div class="row"><button class="go" id="qclose">Weiter</button></div></div>`;
+ $('#qz').innerHTML=`<div class="res"><div class="big">${quiz.ok} / ${quiz.qs.length}</div><p>${quiz.ok===quiz.qs.length?esc(TP('perfect')):U('goodJob')}</p><div class="row"><button class="go" id="qclose">${U('next')}</button></div></div>`;
  $('#qclose').onclick=closeModal;updateStats()}
-function startReview(){const due=dueList();if(!due.length){showModal(`<h2>Alles wiederholt</h2><p class="sub">Gerade ist nichts fällig. Spiel einfach weiter – die Wörter melden sich, wenn es Zeit ist.</p>`,'info');return}
- startQuiz(due.slice(0,5),'Repaso')}
+function startReview(){const due=dueList();if(!due.length){showModal(`<h2>${U('allDone')}</h2><p class="sub">${U('nothingDue')}</p>`,'info');return}
+ startQuiz(due.slice(0,5),TP('review'))}
 // ---------- Cuaderno ----------
 let bookTab='historia',bookSearch='';
 function openBook(tab){bookTab=tab||bookTab;closeCard();showModal('<div id="bk"></div>','book');renderBook()}
-function renderBook(){const tabs=[['historia','Historia'],['nivel','Niveau'],['diario','Diario'],['palabras','Palabras'],['pp','El principito'],['help','Hilfe']];const cur=S.story?S.story.ch:0;const fin=S.story&&S.story.fin;
- let h=`<h2>Mi cuaderno</h2><div class="btabs">${tabs.map(([k,l])=>`<button class="${k===bookTab?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div><div class="bbody">`;
- if(bookTab==='historia'){h+=`<p class="sub">Die Geschichte der sieben Zeichnungen – Episode für Episode.</p><div class="row left"><button class="mini" id="bk-cp">Episode wählen</button><button class="mini" id="bk-save">Spielstand mitnehmen / laden</button></div><div class="eps">`;
+function renderBook(){const tabs=[['historia',TP('tab.story')],['nivel',U('tab.level')],['diario',TP('tab.diary')],['palabras',TP('tab.words')],['pp',TP('book')],['help',U('tab.help')]];const cur=S.story?S.story.ch:0;const fin=S.story&&S.story.fin;
+ let h=`<h2>${esc(TP('notebook'))}</h2><div class="btabs">${tabs.map(([k,l])=>`<button class="${k===bookTab?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div><div class="bbody">`;
+ if(bookTab==='historia'){h+=`<p class="sub">${U('histText')}</p><div class="row left"><button class="mini" id="bk-cp">${U('cpTitle')}</button><button class="mini" id="bk-save">${U('saveBtn')}</button></div><div class="eps">`;
   STORY.forEach((c,i)=>{const done=fin||i<cur,now_=!fin&&i===cur,vis=i<=cur+1||fin;
-   h+=`<div class="ep ${done?'done':now_?'now':'lock'}"><span class="epn">${esc(c.num)}</span><div class="ept"><b>${vis?esc(c.t):'· · ·'}</b><small>${vis?esc(c.de):'noch verborgen'}</small></div>${done?`<button class="mini" data-epq="${i}">5 Wörter</button>`:now_?'<em class="stamp blue">jetzt</em>':''}</div>`});h+='</div>'}
+   h+=`<div class="ep ${done?'done':now_?'now':'lock'}"><span class="epn">${esc(c.num)}</span><div class="ept"><b>${vis?esc(c.t):'· · ·'}</b><small>${vis?esc(c.de):U('hidden')}</small></div>${done?`<button class="mini" data-epq="${i}">${U('w5')}</button>`:now_?`<em class="stamp blue">${U('now')}</em>`:''}</div>`});h+='</div>'}
  if(bookTab==='nivel'){const G={base:[],B1:[],B2:[]};DICT_ORDER.forEach(k=>G[DICT[k].lvl||'base'].push(k));
-  const row=(lab,ks,sub)=>{const s=ks.filter(k=>S.w[k]).length,l=ks.filter(learned).length;return `<div class="lv"><div class="lvh"><b>${lab}</b><span>${s} gesehen · ${l} gelernt · ${ks.length} im Spiel</span></div><div class="bar"><i class="s1" style="width:${s/ks.length*100}%"></i><i class="s2" style="width:${l/ks.length*100}%"></i></div><small>${sub}</small></div>`};
+  const row=(lab,ks,sub)=>{const s=ks.filter(k=>S.w[k]).length,l=ks.filter(learned).length;return `<div class="lv"><div class="lvh"><b>${lab}</b><span>${U('lvRow',{s,l,n:ks.length})}</span></div><div class="bar"><i class="s1" style="width:${s/ks.length*100}%"></i><i class="s2" style="width:${l/ks.length*100}%"></i></div><small>${sub}</small></div>`};
   const lb=G.B1.concat(G.B2).filter(k=>S.w[k]).length,lB=G.B1.concat(G.B2).filter(learned).length,la=G.base.filter(learned).length;const est=Math.round((1500+la*0.4+lB)/10)*10;
-  h+=`<p class="sub">Dein Wortschatz-Meter. Gelb = gesehen, grün = gelernt (mindestens zweimal richtig wiederholt). Gelernte Wörter zählen fürs Niveau.</p>
-  ${row('Grundwortschatz &amp; El principito',G.base,'Staffel 1: Alltag (A1–A2) und die Wörter aus dem Buch')}${row('B1',G.B1,'Staffel 2: Wohnen, Arbeit, Behörden, Einkaufen, Gesundheit')}${row('B2',G.B2,'Staffel 2: abstrakte Wörter, Verbindungswörter, feste Wendungen')}
-  <div class="est"><div class="lvh"><b>Geschätzter Wortschatz</b><span>Ziel B2: ca. 4.000–4.500</span></div><div class="big">≈ ${est.toLocaleString('de-DE')}</div><div class="bar"><i class="s2" style="width:${Math.min(100,est/4500*100)}%"></i></div>
-  <small>Grob geschätzt: Ich nehme an, dass du mit A2 schon etwa 1.500 Wörter kennst. Dazu kommen deine hier gelernten B1/B2-Wörter (${lB}) und ein Teil der Grundwörter, die für dich neu waren. Bis B2 fehlen dir noch etwa ${Math.max(0,4000-est).toLocaleString('de-DE')} Wörter.</small></div>`}
+  h+=`<p class="sub">${U('lvIntro')}</p>
+  ${row(U('lvBase',{B:esc(TP('book'))}),G.base,U('lvBaseSub'))}${row('B1',G.B1,U('lvB1Sub'))}${row('B2',G.B2,U('lvB2Sub'))}
+  <div class="est"><div class="lvh"><b>${U('est')}</b><span>${U('goalB2')}</span></div><div class="big">≈ ${est.toLocaleString(LOCALE[NL])}</div><div class="bar"><i class="s2" style="width:${Math.min(100,est/4500*100)}%"></i></div>
+  <small>${U('estText',{b:lB,left:Math.max(0,4000-est).toLocaleString(LOCALE[NL])})}</small></div>`}
  if(bookTab==='diario'){h+=`<div class="draws">${[1,2,3,4,5,6,7].map(i=>`<figure><canvas width="150" height="110" data-draw="${i}"></canvas><figcaption>${(S.draws||[]).includes(i)?esc(DRAWINGS[i].es):'?'}</figcaption></figure>`).join('')}</div>`;
-  const done=STORY.filter((c,i)=>fin||i<cur);if(!done.length)h+=`<p class="sub">Dein Tagebuch füllt sich am Ende jeder Episode.</p>`;
-  done.forEach((c,i)=>{h+=`<div class="page"><div class="dl">${esc(c.num)} · ${esc(c.t)}</div><p class="hand">${diaryHTML(c)}</p><details><summary>Deutsch</summary><p>${esc(c.diary[1])}</p></details></div>`})}
- if(bookTab==='palabras'){h+=`<div class="frow"><input id="bsearch" placeholder="Suchen (Spanisch oder Deutsch) …" value="${esc(bookSearch)}"></div>`;const q=norm(bookSearch);
-  const match=k=>!q||deAcc(norm(k)).includes(deAcc(q))||norm(DICT[k].de).includes(q);
+  const done=STORY.filter((c,i)=>fin||i<cur);if(!done.length)h+=`<p class="sub">${U('diaryEmpty')}</p>`;
+  done.forEach((c,i)=>{h+=`<div class="page"><div class="dl">${esc(c.num)} · ${esc(c.t)}</div><p class="hand">${diaryHTML(c)}</p><details><summary>${esc(LNAME[NL])}</summary><p>${esc(c.diary[1])}</p></details></div>`})}
+ if(bookTab==='palabras'){h+=`<div class="frow"><input id="bsearch" placeholder="${U('search')}" value="${esc(bookSearch)}"></div>`;const q=norm(bookSearch);
+  const match=k=>!q||deAcc(norm(DICT[k].es)).includes(deAcc(q))||deAcc(norm(DICT[k].de)).includes(deAcc(q));
   STORY.forEach((c,i)=>{if(!(fin||i<=cur))return;const ws=c.words.filter(match);if(!ws.length)return;h+=`<h3>${esc(c.num)} · ${esc(c.t)}</h3><div class="wl">${ws.map(rowW).join('')}</div>`});
-  const extra=Object.keys(S.w).filter(k=>DICT[k]&&chapterOf(k)<0&&match(k));if(extra.length)h+=`<h3>Extra-Wörter</h3><div class="wl">${extra.map(rowW).join('')}</div>`}
- if(bookTab==='pp'){const pS=PKEYS.filter(k=>S.w[k]).length;h+=`<p class="sub">Wörter aus dem Buch, die du schon kennst – Kapitel für Kapitel. So siehst du, welche Kapitel du jetzt gut lesen kannst.</p><div class="ppsum"><b>${pS}</b> von ${PKEYS.length} Buchwörtern gefunden</div>`;
+  const extra=Object.keys(S.w).filter(k=>DICT[k]&&chapterOf(k)<0&&match(k));if(extra.length)h+=`<h3>${U('extraWords')}</h3><div class="wl">${extra.map(rowW).join('')}</div>`}
+ if(bookTab==='pp'){const pS=PKEYS.filter(k=>S.w[k]).length;h+=`<p class="sub">${U('ppText')}</p><div class="ppsum">${U('ppSum',{a:pS,b:PKEYS.length})}</div>`;
   CHAPTERS.forEach((c,i)=>{const ws=PKEYS.filter(k=>DICT[k].caps.includes(i+1));if(!ws.length)return;const got=ws.filter(k=>S.w[k]);const pct=got.length/ws.length;
-   h+=`<details class="ch"><summary><span class="rn">${ROMAN[i]}</span><b>${esc(c)}</b><span class="cnt">${got.length}/${ws.length}</span>${pct>=0.8?'<em class="stamp">lesebereit</em>':''}<span class="bar sm"><i class="s2" style="width:${pct*100}%"></i></span></summary><div class="chips">${got.map(k=>`<button class="chip ${stCls(k)}" data-k="${esc(k)}">${esc(k)}</button>`).join('')}${ws.length>got.length?`<span class="more">+${ws.length-got.length} noch zu entdecken</span>`:''}</div></details>`})}
- if(bookTab==='help'){h+=`<div class="help"><h3>Steuerung</h3><p><b>WASD / Pfeiltasten</b> laufen · <b>Shift</b> rennen · <b>Leertaste</b> springen · <b>E / Enter</b> ansehen, sprechen · Maus ziehen oder <b>Z / X</b>: Kamera drehen · <b>B</b> Cuaderno · <b>R</b> Wiederholen · <b>M</b> Ton. Am Handy: Joystick links, Knopf rechts.</p>
-  <h3>So funktioniert's</h3><p>Oben links steht immer dein nächstes Ziel; der gelbe Stern zeigt, wohin. Nur Dinge, die zur Geschichte gehören, leuchten – so kommen die Wörter einzeln, in Ruhe. Nach jeder Episode schreibst du Tagebuch und kannst 5 Wörter üben. Wenn eine Episode fertig ist, gibt es dort Extra-Wörter zu entdecken, wenn du magst.</p>
-  <h3>Wiederholen</h3><p>Der rote Zähler zeigt fällige Wörter. Eine Wiederholung hat höchstens 5 Wörter. Abstände: 10 Minuten, 1, 3, 7 und 16 Tage.</p>
-  <h3>Spielstand</h3><p>Wird in diesem Browser gespeichert.</p><button class="mini danger" id="reset">Spielstand löschen</button></div>`}
+   h+=`<details class="ch"><summary><span class="rn">${ROMAN[i]}</span><b>${esc(c)}</b><span class="cnt">${got.length}/${ws.length}</span>${pct>=0.8?`<em class="stamp">${U('ready')}</em>`:''}<span class="bar sm"><i class="s2" style="width:${pct*100}%"></i></span></summary><div class="chips">${got.map(k=>`<button class="chip ${stCls(k)}" data-k="${esc(k)}">${esc(DICT[k].es)}</button>`).join('')}${ws.length>got.length?`<span class="more">${U('toFind',{n:ws.length-got.length})}</span>`:''}</div></details>`})}
+ if(bookTab==='help'){h+=`<div class="help">${U('helpHtml')}<h3>${U('langTitle')}</h3><p>${U('langText')}</p><div class="row left">${langPick('b')}</div><h3>${U('saveTitle')}</h3><p>${U('saveHere')}</p><button class="mini danger" id="reset">${U('reset')}</button></div>`}
  h+='</div>';$('#bk').innerHTML=h;drawAll();
  $('#bk').querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{bookTab=b.dataset.tab;renderBook()});
  const si=$('#bsearch');if(si)si.oninput=()=>{bookSearch=si.value;const p=si.selectionStart;renderBook();const n=$('#bsearch');n.focus();n.setSelectionRange(p,p)};
- $('#bk').querySelectorAll('[data-epq]').forEach(b=>b.onclick=()=>{const c=STORY[+b.dataset.epq];startQuiz(shuffle(c.words.slice()),'Repaso · '+c.t)});
- if($('#bk-cp'))$('#bk-cp').onclick=openCheckpoints;if($('#bk-save'))$('#bk-save').onclick=openSaveModal;const rs=$('#reset');if(rs)rs.onclick=()=>{if(rs.dataset.sure){try{localStorage.removeItem(SKEY)}catch(e){}location.reload()}else{rs.dataset.sure=1;rs.textContent='Wirklich löschen? Nochmal tippen.'}}}
+ $('#bk').querySelectorAll('[data-epq]').forEach(b=>b.onclick=()=>{const c=STORY[+b.dataset.epq];startQuiz(shuffle(c.words.slice()),TP('review')+' · '+c.t)});
+ if($('#bk-cp'))$('#bk-cp').onclick=openCheckpoints;if($('#bk-save'))$('#bk-save').onclick=openSaveModal;bindLangPick('b');const rs=$('#reset');if(rs)rs.onclick=()=>{if(rs.dataset.sure){try{localStorage.removeItem(SKEY)}catch(e){}location.reload()}else{rs.dataset.sure=1;rs.textContent=U('resetSure')}}}
 function rowW(k){return `<button class="wr" data-k="${esc(k)}"><span class="dot ${stCls(k)}"></span><span class="es">${S.w[k]?artHTML(k):'· · ·'}</span><span class="de">${esc(DICT[k].de)}</span>${DICT[k].caps.length?'<em>P</em>':''}</button>`}
 // ---------- Start / Figur ----------
 const SW={skin:[0xffe0c8,0xffd9b8,0xe8b88f,0xc48a5a,0x8d5a3b,0xf6f0ea,0xf08a3a,0xb8bcc6],hair:[0x2a2230,0x6b4a32,0xc8803a,0xf0c75a,0xe8584a,0x8a5ad6,0xffffff,0x5ab0ea],shirt:[0x7cc6f0,0xff9fc9,0x8fd36a,0xffd54f,0xffffff,0xa97fdb,0xec5b5b,0x3d3d4c],pants:[0x4f6fa8,0x3d3d4c,0x8a6a44,0x5fb062,0xff9fc9,0xffffff]};
-const EARS=[['none','Mensch'],['cat','Katze'],['rabbit','Hase'],['bear','Bär'],['dog','Hund'],['mouse','Maus'],['fox','Fuchs']];
+const EARS=['none','cat','rabbit','bear','dog','mouse','fox'].map(k=>[k,U('ear.'+k)]);
+function langPick(p){const o=(sel)=>LANGS.map(l=>`<option value="${l}" ${l===sel?'selected':''}>${LNAME[l]}</option>`).join('');return `<label class="lsel"><span>${U('iSpeak')}</span><select id="${p}-ln">${o(NL)}</select></label><label class="lsel"><span>${U('iLearn')}</span><select id="${p}-lt">${o(LT)}</select></label>`}
+function bindLangPick(p){const a=$('#'+p+'-ln'),b=$('#'+p+'-lt');if(!a)return;const ch=()=>{let n=a.value,t=b.value;if(n===t){t=LANGS.find(x=>x!==n&&x!==LT)||LANGS.find(x=>x!==n);b.value=t}setLangs(n,t)};a.onchange=ch;b.onchange=ch}
 function renderStart(){const L=lookOf();const sw=(k,lab)=>`<div class="sw"><span>${lab}</span><div>${SW[k].map(c=>`<button class="c ${L[k]===c?'on':''}" data-sw="${k}" data-c="${c}" style="background:#${c.toString(16).padStart(6,'0')}" aria-label="${lab}"></button>`).join('')}</div></div>`;
- $('#start .cr').innerHTML=`${sw('skin','Haut / Fell')}${sw('hair','Haare')}${sw('shirt','Oberteil')}${sw('pants','Hose')}<div class="sw"><span>Ohren</span><div class="ears">${EARS.map(([k,l])=>`<button class="e ${L.ears===k?'on':''}" data-ear="${k}">${l}</button>`).join('')}</div></div><label class="tg"><input type="checkbox" id="scarf" ${L.scarf?'checked':''}> Gelber Schal, wie der kleine Prinz</label>`;
- const has=!!S.story;$('#go').textContent=has?'Weiterspielen':'¡Empezar!';$('#newgame').style.display=has?'block':'none';
- if(has)$('#go-sub').textContent=S.story.fin?'Freies Erkunden':`${CH().num} · ${CH().t}`+(STEP()?` – Ziel ${S.story.step+1} von ${CH().steps.length}: ${STEP().es}`:'');else $('#go-sub').textContent='';$('#b-cp').style.display=has?'':'none';
+ $('#start .cr').innerHTML=`<div class="lrow">${langPick('s')}</div>${sw('skin',U('skin'))}${sw('hair',U('hair'))}${sw('shirt',U('shirt'))}${sw('pants',U('pants'))}<div class="sw"><span>${U('ears')}</span><div class="ears">${EARS.map(([k,l])=>`<button class="e ${L.ears===k?'on':''}" data-ear="${k}">${l}</button>`).join('')}</div></div><label class="tg"><input type="checkbox" id="scarf" ${L.scarf?'checked':''}> ${U('scarf')}</label>`;bindLangPick('s');
+ const has=!!S.story;$('#go').textContent=has?U('continue'):TP('begin');$('#newgame').style.display=has?'block':'none';
+ if(has)$('#go-sub').textContent=S.story.fin?U('freeExplore'):`${CH().num} · ${CH().t}`+(STEP()?` – ${U('goalOf',{a:S.story.step+1,b:CH().steps.length})}: ${STEP().es}`:'');else $('#go-sub').textContent='';$('#b-cp').style.display=has?'':'none';
  $('#start').querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{const L=lookOf();L[b.dataset.sw]=+b.dataset.c;S.look=L;rebuildPlayer();renderStart();save()});
  $('#start').querySelectorAll('[data-ear]').forEach(b=>b.onclick=()=>{const L=lookOf();L.ears=b.dataset.ear;L.tail=b.dataset.ear==='fox'?'fox':b.dataset.ear==='cat'?'cat':null;S.look=L;rebuildPlayer();renderStart();save()});
  $('#scarf').onchange=e=>{const L=lookOf();L.scarf=e.target.checked?0xffd23f:null;S.look=L;rebuildPlayer();save()}}
 const isTouch=matchMedia('(pointer: coarse)').matches;
 function beginPlay(){if(S.story&&S.story.max==null)S.story.max=S.story.ch;if(S.story&&S.story.needStart){delete S.story.needStart;save();try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}pickVoice();S.started=true;$('#start').classList.add('hide');document.body.classList.add('playing');camSnap=true;startChapter();updateStats();return}try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}pickVoice();S.started=true;$('#start').classList.add('hide');document.body.classList.add('playing');camSnap=true;
- if(!S.story){S.story={ch:0,step:0};S.draws=[];save();startChapter()}else{computeAvail();refreshTargets();renderObjective();if(CH().time!=null&&!S.story.fin)S.time=CH().time*60;toast('Ziel: '+esc(STEP()?STEP().es:'Explora'),STEP()?STEP().de:'')}updateStats()}
+ if(!S.story){S.story={ch:0,step:0};S.draws=[];save();startChapter()}else{computeAvail();refreshTargets();renderObjective();if(CH().time!=null&&!S.story.fin)S.time=CH().time*60;toast(U('goal')+esc(STEP()?STEP().es:TP('exploreT')),STEP()?STEP().de:'')}updateStats()}
 function bindUI(){if(S.story)computeAvail();renderStart();updateStats();
- $('#pts').innerHTML=`<li>2 Staffeln · ${STORY.length} Episoden</li><li>~10 Wörter pro Episode</li><li>Staffel 2: B1/B2-Alltag</li><li>echte Orte als Vorbild</li>`;
- $('#go').onclick=beginPlay;$('#b-cp').onclick=openCheckpoints;$('#b-save').onclick=openSaveModal;$('#newgame').onclick=()=>{if($('#newgame').dataset.sure){S.story=null;S.w={};S.draws=[];S.pos=null;save();const p=STORY[0].start;teleport(p[0],p[1],p[2]);beginPlay()}else{$('#newgame').dataset.sure=1;$('#newgame').textContent='Sicher? Fortschritt wird gelöscht – nochmal tippen'}};
+ $('#pts').innerHTML=U('pts',{n:STORY.length});applyTemplateText();
+ $('#go').onclick=beginPlay;$('#b-cp').onclick=openCheckpoints;$('#b-save').onclick=openSaveModal;$('#newgame').onclick=()=>{if($('#newgame').dataset.sure){S.story=null;S.w={};S.draws=[];S.pos=null;save();const p=STORY[0].start;teleport(p[0],p[1],p[2]);beginPlay()}else{$('#newgame').dataset.sure=1;$('#newgame').textContent=U('newSure')}};
  addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys[e.code]=true;if(!S.started)return;
   if(e.code==='Escape'){if(modalOpen)closeModal();else if(dlg)endDialog();else closeCard();return}
   if(ovOpen){if(e.code==='Enter'||e.code==='KeyE'){const b=$('#ov .go');if(b){b.click();e.preventDefault()}}return}
@@ -371,7 +373,7 @@ function bindUI(){if(S.story)computeAvail();renderStart();updateStats();
   if(e.target.closest('[data-know]')){const k=cardKey;const w=S.w[k]||(S.w[k]={s:now(),b:0,d:now(),c:0,x:0});w.b=Math.max(w.b,3);w.d=now()+INT[3];save();updateStats();renderCard()}});
  $('#card .x').onclick=closeCard;if(isTouch)document.body.classList.add('touch');renderSoundBtn()}
 function toggleSound(){S.sound=!S.sound;save();renderSoundBtn();if(!S.sound)try{speechSynthesis.cancel()}catch(e){}}
-function renderSoundBtn(){$('#b-snd').classList.toggle('off',!S.sound);$('#b-snd').setAttribute('aria-label',S.sound?'Ton aus':'Ton an')}
+function renderSoundBtn(){$('#b-snd').classList.toggle('off',!S.sound);$('#b-snd').setAttribute('aria-label',S.sound?U('soundOff'):U('soundOn'))}
 // ---------- Datenprüfung ----------
 function validate(){const miss=[];const kOK=k=>DICT[k];
  STORY.forEach((c,i)=>{c.words.forEach(k=>{if(!kOK(k))miss.push(c.id+' word '+k)});c.steps.forEach((s,j)=>{
@@ -383,4 +385,8 @@ function validate(){const miss=[];const kOK=k=>DICT[k];
   if(s.at){if(s.at[0]==='#'?!OBJS.some(o=>o.o.tag===s.at.slice(1)):!OBJS.some(o=>o.words.includes(s.at)))miss.push(c.id+' at '+s.at)}})});
  const core=new Set();STORY.forEach(c=>c.words.forEach(k=>core.add(k)));
  return {missing:miss,core:core.size,chapters:STORY.length,objs:OBJS.length}}
-window.addEventListener('load',()=>{try{init();window.__ok=validate();$('#loading').remove()}catch(e){console.error(e);$('#loading').textContent='Fehler beim Laden: '+e.message}});
+window.addEventListener('load',()=>{try{init();window.__ok=validate();$('#loading').remove()}catch(e){console.error(e);$('#loading').textContent=U('loadErr')+': '+e.message}});
+
+// Feste Texte im HTML in die Muttersprache bringen
+function applyTemplateText(){document.documentElement.lang=NL;document.querySelectorAll('[data-u]').forEach(e=>{e.textContent=U(e.dataset.u)});document.querySelectorAll('[data-ua]').forEach(e=>{const v=U(e.dataset.ua);e.setAttribute('aria-label',v);e.setAttribute('title',v)});
+ const tg=document.querySelector('#start .tag');if(tg)tg.innerHTML=U('tagline',{B:'<i>'+esc(TP('book'))+'</i>',L:U('ln.'+LT)});const j=$('#btnJ');if(j)j.textContent=TP('jump');$('#dlg-detog').textContent=NL.toUpperCase()}

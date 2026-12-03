@@ -23,7 +23,7 @@ function part(g,t,a,col,p,r,s,o){const m=new THREE.Mesh(geo(t,a),typeof col==='o
 const grp=()=>new THREE.Group();
 const PI=Math.PI;
 function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');draw(x,w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t}
-function sign(g,text,w,h,bg,fg,p,r,fs){const tex=canvasTex(Math.round(w*128),Math.round(h*128),(x,W,H)=>{x.fillStyle=bg;const R=Math.min(W,H)*0.25;x.beginPath();x.moveTo(R,0);x.arcTo(W,0,W,H,R);x.arcTo(W,H,0,H,R);x.arcTo(0,H,0,0,R);x.arcTo(0,0,W,0,R);x.fill();
+function sign(g,text,w,h,bg,fg,p,r,fs){text=typeof SG==='function'?SG(text):text;if(typeof SIGNLOG!=='undefined')SIGNLOG.add(text);const tex=canvasTex(Math.round(w*128),Math.round(h*128),(x,W,H)=>{x.fillStyle=bg;const R=Math.min(W,H)*0.25;x.beginPath();x.moveTo(R,0);x.arcTo(W,0,W,H,R);x.arcTo(W,H,0,H,R);x.arcTo(0,H,0,0,R);x.arcTo(0,0,W,0,R);x.fill();
  x.fillStyle=fg;x.font='800 '+Math.round(H*(fs||0.55))+'px "Baloo 2", "Nunito", sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(text,W/2,H*0.54)});
  const m=new THREE.Mesh(geo('p',[w,h]),new THREE.MeshBasicMaterial({map:tex,transparent:true}));if(p)m.position.set(...p);if(r)m.rotation.set(...r);g.add(m);return m}
 function picture(g,w,h,draw,p,r){const tex=canvasTex(256,Math.round(256*h/w),draw);const m=new THREE.Mesh(geo('p',[w,h]),new THREE.MeshBasicMaterial({map:tex}));if(p)m.position.set(...p);if(r)m.rotation.set(...r);g.add(m);return m}

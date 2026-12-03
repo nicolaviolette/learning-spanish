@@ -101,6 +101,8 @@ b.a.m,.a.m{color:var(--m)}b.a.f,.a.f{color:var(--f)}.t-v{color:var(--v)}.t-a{col
 .zt b{font:800 16px/1.2 "Baloo 2";display:block}.zt span{font-size:12.5px;color:var(--sub)}.zn{font-size:12.5px;color:var(--sub);font-weight:700}
 .bar{height:9px;border-radius:5px;background:#e6e0d4;position:relative;overflow:hidden}.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}.bar i.s1{background:#f6d36a}
 .lv,.est{background:var(--soft);border-radius:14px;padding:12px 14px;margin:10px 0}.lvh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:6px;font-size:14px}.lvh span{color:#8a7d6b;font-size:12.5px}.lv small,.est small{display:block;margin-top:6px;color:#8a7d6b;font-size:12.5px;line-height:1.4}.est .big{font:800 30px 'Baloo 2',Nunito;margin:2px 0 6px}
+.lrow{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 10px}.lsel{display:flex;flex-direction:column;gap:3px;font:700 12.5px Nunito;color:#8a7d6b;flex:1;min-width:130px}.lsel select{font:700 15px Nunito;padding:8px 10px;border-radius:10px;border:2px solid #e6dccb;background:#fff;color:var(--ink)}
+.dlg-x{display:block;margin-top:6px}.dlg-x .kw{margin-right:6px}.a.n{color:#3f8e6a}
 .ask-q{font:700 18px Nunito;margin:4px 0}.dest.ask button b{font-weight:700}.dest.ask .kw{background:#fff1bf;border-radius:6px;padding:0 4px}.bar i.s2{background:var(--leaf)}
 .stamp{font:800 11px/1 Nunito;color:#fff;background:#e85a5a;padding:4px 7px;border-radius:6px;transform:rotate(-4deg);display:inline-block;margin-left:6px;font-style:normal}
 details.ch{background:var(--soft);border-radius:14px;padding:10px 12px;margin:8px 0}details.ch summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;flex-wrap:wrap}details.ch summary::-webkit-details-marker{display:none}
@@ -183,27 +185,27 @@ details.ch .chips{margin:10px 0}.ppsum{font:700 15px Nunito;margin-bottom:6px}.p
 </head>
 <body>
 <div id="stage"></div>
-<div id="loading">Das Dorf wird gebaut …</div>
+<div id="loading" data-u="loading">…</div>
 <div id="labels"></div>
 <div id="bubble"></div>
-<div id="hud"><div id="place">El pueblo</div><button id="obj" type="button" aria-label="Aktuelles Ziel"><span id="obj-ch"></span><b id="obj-es"></b><span id="obj-de"></span><span class="orow"><span id="obj-dots"></span><span id="obj-n"></span></span></button></div><div id="arrow"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2l7 18-7-4-7 4z" fill="currentColor"/></svg><span></span></div>
+<div id="hud"><div id="place">El pueblo</div><button id="obj" type="button" data-ua="curGoal"><span id="obj-ch"></span><b id="obj-es"></b><span id="obj-de"></span><span class="orow"><span id="obj-dots"></span><span id="obj-n"></span></span></button></div><div id="arrow"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2l7 18-7-4-7 4z" fill="currentColor"/></svg><span></span></div>
 <div id="tr">
- <button class="rb" id="b-book" aria-label="Cuaderno (B)" title="Cuaderno (B)"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 4.5C4 3.7 4.7 3 5.5 3H11v17H5.5C4.7 20 4 19.3 4 18.5z" fill="#3fa66b"/><path d="M13 3h5.5c.8 0 1.5.7 1.5 1.5v14c0 .8-.7 1.5-1.5 1.5H13z" fill="#5ab0ea"/><path d="M6.5 7h2.5M6.5 10h2.5M15.5 7h2M15.5 10h2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></button>
- <button class="rb" id="b-rev" aria-label="Wiederholen (R)" title="Wiederholen (R)"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="15" rx="3" fill="#ffd54f"/><rect x="8" y="3" width="13" height="15" rx="3" fill="#ff9fc9" stroke="#fff" stroke-width="1.5"/><path d="M12 10.5l2 2 3.5-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span id="due">0</span></button>
- <button class="rb" id="b-snd" aria-label="Ton" title="Ton (M)"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
- <button class="rb" id="b-help" aria-label="Hilfe" title="Hilfe"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#5ab0ea"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="#fff"/></svg></button>
+ <button class="rb" id="b-book" data-ua="bookBtn"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 4.5C4 3.7 4.7 3 5.5 3H11v17H5.5C4.7 20 4 19.3 4 18.5z" fill="#3fa66b"/><path d="M13 3h5.5c.8 0 1.5.7 1.5 1.5v14c0 .8-.7 1.5-1.5 1.5H13z" fill="#5ab0ea"/><path d="M6.5 7h2.5M6.5 10h2.5M15.5 7h2M15.5 10h2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+ <button class="rb" id="b-rev" data-ua="revBtn"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="15" rx="3" fill="#ffd54f"/><rect x="8" y="3" width="13" height="15" rx="3" fill="#ff9fc9" stroke="#fff" stroke-width="1.5"/><path d="M12 10.5l2 2 3.5-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span id="due">0</span></button>
+ <button class="rb" id="b-snd" data-ua="sndBtn"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+ <button class="rb" id="b-help" data-ua="tab.help"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#5ab0ea"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="#fff"/></svg></button>
 </div>
-<div id="stats"><div><b id="st-seen">0</b><span class="hide-t">Wörter</span></div><div><b id="st-learn">0</b><span class="hide-t">gelernt</span></div><div><b id="st-draw">0 / 7</b><span class="hide-t">Zeichnungen</span></div></div>
+<div id="stats"><div><b id="st-seen">0</b><span class="hide-t" data-u="words">Wörter</span></div><div><b id="st-learn">0</b><span class="hide-t" data-u="learnedS">gelernt</span></div><div><b id="st-draw">0 / 7</b><span class="hide-t" data-u="drawings">Zeichnungen</span></div></div>
 <div id="toasts"></div>
-<aside id="card" aria-label="Wortkarte"><button class="x" aria-label="Schließen">×</button><div class="in"></div></aside>
-<div id="dialog" role="dialog" aria-label="Gespräch"><div id="dlg-name"></div><div id="dlg-text"></div><div id="dlg-de"></div>
- <div class="drow"><button class="pill" id="dlg-say" aria-label="Vorlesen"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><button class="pill" id="dlg-detog">DE</button><span id="dlg-prog"></span><span class="sp"></span><button class="pill go" id="dlg-next">Weiter</button></div></div>
+<aside id="card" data-ua="wordCard"><button class="x" data-ua="close">×</button><div class="in"></div></aside>
+<div id="dialog" role="dialog" data-ua="talkBox"><div id="dlg-name"></div><div id="dlg-text"></div><div id="dlg-de"></div>
+ <div class="drow"><button class="pill" id="dlg-say" data-ua="listen"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><button class="pill" id="dlg-detog">DE</button><span id="dlg-prog"></span><span class="sp"></span><button class="pill go" id="dlg-next">Weiter</button></div></div>
 <div id="modal"><div class="box"></div></div>
-<div id="touch"><div id="joy" aria-label="Joystick"><i></i></div><button class="tbtn" id="btnA" aria-label="Aktion">E</button><button class="tbtn" id="btnJ" aria-label="Springen">Salto</button></div>
+<div id="touch"><div id="joy" aria-label="Joystick"><i></i></div><button class="tbtn" id="btnA" data-ua="action">E</button><button class="tbtn" id="btnJ" data-ua="jumpA">Salto</button></div>
 <div id="start"><div class="sc">
  <h1>Pueblo Estrella</h1><p class="tag">Deine Oma hat dir ein Haus in einem weißen Dorf in Spanien hinterlassen – und ein Buch, dem sieben Zeichnungen fehlen. Finde sie, Ort für Ort, Wort für Wort. Am Ende kannst du <i>El principito</i> auf Spanisch lesen.</p>
  <ul class="pts" id="pts"></ul>
- <div class="cr"></div><button class="go" id="go">¡Empezar!</button><div id="go-sub"></div><div class="srow"><button class="ghost" id="b-cp">Episode wählen</button><button class="ghost" id="b-save">Spielstand laden</button></div><button class="linkbtn" id="newgame">Neu beginnen</button></div></div><div id="ov"><div class="ovb"></div></div>
+ <div class="cr"></div><button class="go" id="go">¡Empezar!</button><div id="go-sub"></div><div class="srow"><button class="ghost" id="b-cp" data-u="cpTitle">Episode wählen</button><button class="ghost" id="b-save" data-u="saveLoad">Spielstand laden</button></div><button class="linkbtn" id="newgame" data-u="newGame">Neu beginnen</button></div></div><div id="ov"><div class="ovb"></div></div>
 <div id="fade"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>

@@ -1,5 +1,5 @@
 // ===== Staffel 2: Die Stadt am Fluss + 12 Innenräume =====
-const TXT=(lines,bg,fg,fs)=>(x,W,H)=>{x.fillStyle=bg;x.fillRect(0,0,W,H);x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';const n=lines.length;
+const TXT=(lines,bg,fg,fs)=>(x,W,H)=>{lines=lines.map(l=>typeof SG==='function'?SG(l):l);if(typeof SIGNLOG!=='undefined')lines.forEach(l=>SIGNLOG.add(l));x.fillStyle=bg;x.fillRect(0,0,W,H);x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';const n=lines.length;
  lines.forEach((l,i)=>{x.font=`700 ${Math.round((fs||0.3)*H/Math.max(1,n*0.6))}px Nunito, sans-serif`;x.fillText(l,W/2,H*(i+0.5)/n)})};
 Object.assign(MD,{
  standing:o=>{const g=grp();g.add(chibi(o.look||{}));return g},

@@ -1,6 +1,8 @@
 # Pueblo Estrella
 
-Ein kleines 3D-Dorf im Browser, in dem jedes Ding sein spanisches Wort trägt. Ziel: von A2 zu B2 – und *El principito* auf Spanisch verstehen.
+Ein kleines 3D-Dorf im Browser, in dem jedes Ding sein Wort in der Sprache trägt, die du lernst. Ziel: von A2 zu B2 – und *Der kleine Prinz* in der neuen Sprache verstehen.
+
+**Sprachen:** Am Anfang wählst du, welche Sprache du sprichst und welche du lernen willst – jede Kombination aus Deutsch, Español, English, Français, Português und Italiano. Die ganze Geschichte, alle Wörter, Beispielsätze, Schilder und Tagebücher gibt es in allen sechs Sprachen; jede Lernsprache hat ihren eigenen Spielstand. Wechseln kannst du jederzeit im Cuaderno unter „Hilfe“.
 
 **Spielen:** https://nicolaviolette.github.io/learning-spanish/
 
@@ -34,6 +36,11 @@ Die Website ist eine einzige Datei: `index.html`. Sie wird aus den Quellen in `s
 | `src/world2.js` | Erweiterung: Schule, Tapas-Bar, Feria, Küste, Zug, Sierra Nevada |
 | `src/engine.js` | 3D-Engine: Szene, Bewegung, Kamera |
 | `src/ui.js` | Story-Ablauf, Lernsystem, Oberfläche |
+| `src/i18n.js` | Sprachwahl, Übersetzungslogik, automatisches Markieren der Lernwörter |
+| `src/lang_words.js` | Wörter und Beispielsätze auf Englisch, Französisch, Portugiesisch, Italienisch |
+| `src/lang_story.js` | Die Geschichte in den weiteren Sprachen |
+| `src/lang_ui.js` | Oberfläche, Spielsätze und Schilder in allen Sprachen |
+| `src/lang_alias.js` | Zusatzformen, damit Lernwörter auch in gebeugter Form markiert werden |
 | `src/template.html` | HTML und CSS |
 
 Nach Änderungen in `src/`:

@@ -6,7 +6,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const now=()=>Date.now();
 // ---------- Speicher ----------
-const SKEY='pueblo-estrella-v2';
+const SKEY=LT==='es'?'pueblo-estrella-v2':'pueblo-estrella-v2-'+LT;
 let S={w:{},sound:true,look:null,pos:null,time:9*60,yaw:0,sunsets:0,started:false,story:null,draws:[]};
 try{const raw=localStorage.getItem(SKEY);if(raw)Object.assign(S,JSON.parse(raw))}catch(e){}S.started=false;
 let saveT=0;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}},400)}
@@ -72,7 +72,7 @@ function animate(t,dt){const night=isNight();
   if(a.o.sprout)g.visible=!(a.hideT>t);
   if(a.o.dog&&a.wag)a.wag.rotation.z=Math.sin(t*(a.happyT>t?26:8))*0.6}
  // Zug
- if(train){const c=(t%32);train.visible=c<10&&curReg.id==='campo';train.position.x=420-c*26;if(c<0.05&&curReg.id==='campo'&&Math.abs(player.position.z+48)<20&&AV.has('el tren'))toast('¡Viene un <b>tren</b>!','Ein Zug kommt!')}
+ if(train){const c=(t%32);train.visible=c<10&&curReg.id==='campo';train.position.x=420-c*26;if(c<0.05&&curReg.id==='campo'&&Math.abs(player.position.z+48)<20&&AV.has('el tren'))toast(TP('trainComes'),TPn('trainComes'))}
  // Busszene
  if(curReg.id==='bus'&&busScenery)busScenery.children.forEach(o=>{o.position.z+=dt*(busRide?14:0);if(o.position.z>445)o.position.z-=50});
  if(typeof animate2==='function')animate2(t,dt);
@@ -163,7 +163,7 @@ function collide(x,z){const pr=0.38;for(const c of COLL){if(Math.abs(c.x-x)>16||
  return [x,z]}
 function teleport(x,z,ry,snap){player.position.set(x,0,z);player.userData.head=ry||0;curReg=regionAt(x,z);onRegion();player.position.y=groundY(x,z,curReg);
  if(curReg.env==='in'||curReg.env==='bus')S.yaw=0;camSnap=true;S.pos=[x,z,ry||0];save()}
-function onRegion(){const z=$('#place');if(z)z.textContent=cap(curReg.es);if(typeof storyRegion==='function')storyRegion();const id=curReg.id,inn=curReg.env==='in';for(const c of scene.children){const r=c.userData.reg;if(!r)continue;c.visible=r==='__in'?inn:r===id}}
+function onRegion(){const z=$('#place');if(z)z.textContent=cap(placeName(curReg));if(typeof storyRegion==='function')storyRegion();const id=curReg.id,inn=curReg.env==='in';for(const c of scene.children){const r=c.userData.reg;if(!r)continue;c.visible=r==='__in'?inn:r===id}}
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 // ---------- Kamera ----------
 let camSnap=true,camDist=null;const camT=new THREE.Vector3();
