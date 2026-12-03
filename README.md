@@ -38,6 +38,7 @@ Die Website ist eine einzige Datei: `index.html`. Sie wird aus den Quellen in `s
 | `src/world2.js` | Erweiterung: Schule, Tapas-Bar, Feria, Küste, Zug, Sierra Nevada |
 | `src/engine.js` | 3D-Engine: Szene, Bewegung, Kamera |
 | `src/ui.js` | Story-Ablauf, Lernsystem, Oberfläche |
+| `src/actions.js` | Aktionen: passende Pose für jede Aufgabe, Gegenstand in der Hand, kleine Effekte und Nahkamera |
 | `src/i18n.js` | Sprachwahl, Übersetzungslogik, automatisches Markieren der Lernwörter |
 | `src/lang_words.js` | Wörter und Beispielsätze auf Englisch, Französisch, Portugiesisch, Italienisch |
 | `src/lang_words2.js` | Wörter und Beispielsätze auf Plattdeutsch, Japanisch, Chinesisch, Koreanisch (mit Umschrift) |

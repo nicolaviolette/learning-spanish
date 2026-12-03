@@ -111,6 +111,7 @@ function formsOf(k){const raw=wordIn(k,LT).w;const alts=[];
   if(LT==='nb'&&/e$/.test(base)&&!/\s/.test(base)){const st=base.slice(0,-1);f.push(st+'a',base+'n',base+'ne',base+'ns',st+'ene')}
   if(LT==='ru'||LT==='pl'){const st=w=>w.length>=4?w.replace(LT==='ru'?/(ый|ий|ой|ая|яя|ое|ее|ые|ие|ться|ть|ти|[аяоеьйыиу])$/:/(y|i|a|e|o|ą|ę|ć|ać|ić|yć|eć|ować|ywać|ć)$/,'')+'*':w;f.push(base.split(/\s+/).map(st).join(' '))}
   if(LT==='tr'||LT==='id'){if(base.length>=(LT==='tr'?3:4)&&!/\s/.test(base))f.push(base+'*')}
+  if(LT==='hi'){const st=w=>/ना$/.test(w)&&w.length>=3?w.slice(0,-2)+'*':/[ाेीं]$/.test(w)&&w.length>=3?w.slice(0,-1)+'*':w;const v=base.split(/\s+/).map(st).join(' ');if(v!==base)f.push(v)}
   if(LT==='tr'){const SOFT={k:'ğ',p:'b',t:'d',ç:'c'};const st=w=>{if(/m[ae]k$/.test(w)&&w.length>=5){const s=w.slice(0,-3);return (SOFT[s.slice(-1)]&&s.length<=3?s.slice(0,-1)+'['+s.slice(-1)+SOFT[s.slice(-1)]+']':s)+'*'}return w};
    const v=base.split(/\s+/).map(st).join(' ');if(v!==base)f.push(v.replace(/\[(.)(.)\]/,'$1'),v.replace(/\[(.)(.)\]/,'$2'));
    if(!/\s/.test(base)&&base.length>=3&&SOFT[base.slice(-1)])f.push(base.slice(0,-1)+SOFT[base.slice(-1)]+'*')}

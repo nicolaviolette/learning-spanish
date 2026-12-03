@@ -63,17 +63,14 @@ function interact(ob,fromClick){if(!ob)return;if(dlg){nextLine();return}
  const tr=ob.o.travel;
  if(tr==='bus'){if(ob.reg==='pueblo'&&!regionUnlocked('costa')&&!isStepObj){locked(TP('noticket'));return}if(isStepObj)completeStep();waitBus(ob);return}
  if(tr==='train'){if(ob.reg==='tren'){openTrain();return}if(!regionUnlocked('tren')&&!isStepObj&&!(s&&s.go==='tren')){locked(TP('noticket'));return}
-  doAct(ob,null,true);if(isStepObj&&s.f==='la taquilla')openCard(ob,s.f);if(isStepObj)completeStep();boardTrain(ob.reg,isStepObj?900:200);return}
+  doAct(ob,null,true,isStepObj?s.f:null);if(isStepObj&&s.f==='la taquilla')openCard(ob,s.f);if(isStepObj)completeStep();boardTrain(ob.reg,isStepObj?900:200);return}
  if(tr==='space'){if(!regionUnlocked('b612')&&!isStepObj){openCard(ob,mainKey(ob));return}if(isStepObj){openCard(ob,s.f);completeStep();const r0=curReg;setTimeout(()=>{if(curReg===r0&&!modalOpen&&!dlg)openTravel()},900);return}if(!modalOpen)openTravel();return}
  const act=ob.o.act&&DICT[ob.o.act]?ob.o.act:null;
- if(act&&!fromClick)doAct(ob,act,isStepObj&&s.say);
+ doAct(ob,act,isStepObj&&s.say,isStepObj?s.f:null);
  const key=isStepObj?s.f:mainKey(ob);if(key)openCard(ob,key);
  if(isStepObj){if(s.note){closeCard();showLetter(()=>completeStep())}else completeStep()}
  if(ob.o.tag==='bell'&&curReg.id==='bus')setTimeout(()=>{if(curReg.id==='bus'&&!modalOpen&&busPending)openBusMenu()},isStepObj?700:0)}
-function doAct(ob,act,quiet){const t=clock3.elapsedTime;actT=t+1.3;actKind='act';sitting=false;lying=false;
- if(['sentarse','descansar'].includes(act)){sitting=true;actT=0}
- if(['tumbarse','dormir'].includes(act)){lying=true;actT=0}
- if(['saludar','aplaudir','volar'].includes(act))actKind='wave';
+function doAct(ob,act,quiet,stepKey){const t=clock3.elapsedTime;startAction(ob,act,stepKey);
  if(!quiet&&act&&AV.has(act)){const d=DICT[act];const say=ob.o.say||(d&&d.ex);if(say){bubble(say);if(S.sound)speak(say)}}
  const a=ANIM.find(x=>x.g===ob.g);
  if(ob.o.lamp&&a){a.forceOn=t+12}
