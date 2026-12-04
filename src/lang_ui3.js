@@ -48,3 +48,4 @@ Object.assign(TPH,{
  'reg.casamer':['Das Haus der Tante','La casa de la tía','Auntie’s house','La maison de la tante','A casa da tia','La casa della zia'],
  'reg.atacama':['Die Atacama-Wüste','El desierto de Atacama','The Atacama Desert','Le désert d’Atacama','O deserto do Atacama','Il deserto di Atacama'],
 });
+Object.assign(UI,{backHere:['zurück, wo du eingestiegen bist','volver a donde subiste','back to where you got on','retour là où tu es monté','voltar para onde você embarcou','torna dove sei salito']});

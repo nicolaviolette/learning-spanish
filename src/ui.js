@@ -61,8 +61,9 @@ function interact(ob,fromClick){if(!ob)return;if(dlg){nextLine();return}
  if(ob.kind==='npc'){startDialog(ob);return}
  if(ob.kind==='door'){const [x,z,ry]=ob.o.door.to;const rg=regionAt(x,z).id;if(!regionUnlocked(rg)&&!(s&&s.go===rg)){locked(TP('closed'));return}fadeTo(()=>teleport(x,z,ry));return}
  const tr=ob.o.travel;
- if(tr==='bus'){if(ob.reg==='pueblo'&&!regionUnlocked('costa')&&!isStepObj){locked(TP('noticket'));return}if(isStepObj)completeStep();waitBus(ob);return}
+ if(tr==='bus'){if(!isStepObj&&!(s&&s.go&&STOPS[s.go])&&!busDests(ob.reg).length){locked(TP(ob.reg==='pueblo'?'noticket':'notyet'));return}if(isStepObj)completeStep();waitBus(ob);return}
  if(tr==='train'){if(ob.reg==='tren'){openTrain();return}if(!regionUnlocked('tren')&&!isStepObj&&!(s&&s.go==='tren')){locked(TP('noticket'));return}
+  if(!isStepObj&&!(s&&s.go==='tren')&&!trainDests(ob.reg).length){locked(TP('notyet'));return}
   doAct(ob,null,true,isStepObj?s.f:null);if(isStepObj&&s.f==='la taquilla')openCard(ob,s.f);if(isStepObj)completeStep();boardTrain(ob.reg,isStepObj?900:200);return}
  if(tr==='space'){if(!regionUnlocked('b612')&&!isStepObj){openCard(ob,mainKey(ob));return}if(isStepObj){openCard(ob,s.f);completeStep();const r0=curReg;setTimeout(()=>{if(curReg===r0&&!modalOpen&&!dlg)openTravel()},900);return}if(!modalOpen)openTravel();return}
  if(tr==='plane'){if(isStepObj)completeStep();if(!modalOpen)openPlane();return}
@@ -162,12 +163,13 @@ for(const k in STOPS){Object.defineProperty(STOPS[k],'es',{get(){return stopNm(t
 let busFrom=(S.busFrom&&STOPS[S.busFrom])?S.busFrom:'pueblo',busPending=false,busLeaving=false;
 function canGo(id){const s=STEP();return regionUnlocked(id)||(s&&s.go===id)}
 let busComing=false,trainBoarding=false;
+// Wohin man von hier aus gerade fahren darf – Einsteigen nur, wenn es ein Ziel gibt (sonst säße man im Fahrzeug fest)
+const busDests=from=>Object.keys(STOPS).filter(k=>k!==from&&canGo(k)),trainDests=from=>Object.keys(TSTOPS).filter(k=>k!==from&&canGo(k));
 function waitBus(ob){if(busComing)return;busComing=true;busFrom=ob.reg;S.busFrom=busFrom;doAct(ob,'esperar',true);const st=STOPS[ob.reg];busModel.visible=true;busModel.position.set(st.x-50,0,31.6);
  toast(esc(TP('waitBus')),TPn('waitBus'));const t0=performance.now();
  (function drive(){const k=Math.min(1,(performance.now()-t0)/2600);const e=1-Math.pow(1-k,3);busModel.position.x=st.x-50+50*e;if(k<1)requestAnimationFrame(drive);else fadeTo(()=>{busComing=false;busModel.visible=false;teleport(0,424,PI);busRide=true;busPending=true})})()}
-function openBusMenu(){const opts=Object.keys(STOPS).filter(k=>k!==busFrom&&canGo(k));
- if(!opts.length){toast(U('nowhere'));return}
- showModal(`<h2>${esc(TP('whereTo'))}</h2><p class="sub">${U('nextStop')}</p><div class="dest">${opts.map(k=>`<button data-go="${k}"><b>${esc(STOPS[k].es)}</b><span>${esc(STOPS[k].de)}</span></button>`).join('')}<button data-go="stay"><b>${esc(TP('notYet'))}</b><span>${U('stayBus')}</span></button></div>`,'travel');
+function openBusMenu(){const opts=busDests(busFrom);
+ showModal(`<h2>${esc(TP('whereTo'))}</h2><p class="sub">${U('nextStop')}</p><div class="dest">${opts.map(k=>`<button data-go="${k}"><b>${esc(STOPS[k].es)}</b><span>${esc(STOPS[k].de)}</span></button>`).join('')}${STOPS[busFrom]?`<button data-go="${busFrom}" class="back"><b>${esc(STOPS[busFrom].es)}</b><span>${U('backHere')}</span></button>`:''}<button data-go="stay"><b>${esc(TP('notYet'))}</b><span>${U('stayBus')}</span></button></div>`,'travel');
  $('#modal').querySelectorAll('.dest button').forEach(b=>b.onclick=()=>{const k=b.dataset.go;closeModal();if(k==='stay'){busPending=true;return}rideTo(k)})}
 function rideTo(k){busPending=false;busLeaving=true;const st=STOPS[k];toast(esc(TP('nextStopT'))+esc(st.es),st.de);if(S.sound)speak(TP('nextStopT')+st.es);
  setTimeout(()=>fadeTo(()=>{busRide=false;busLeaving=false;teleport(st.x,st.z,0)}),3200)}
@@ -175,9 +177,8 @@ const TSTOPS={ciudad:{x:1200,z:35.5,r:PI,k:'la ciudad'},campo:{x:296,z:-46,r:0,k
 for(const k in TSTOPS){Object.defineProperty(TSTOPS[k],'es',{get(){return stopNm(this)[0]}});Object.defineProperty(TSTOPS[k],'de',{get(){return stopNm(this)[1]}})}
 let trainFrom='campo';
 function boardTrain(from,delay){if(trainBoarding)return;trainBoarding=true;trainFrom=TSTOPS[from]?from:'campo';setTimeout(()=>{toast(esc(TP('boardT')),TPn('boardT'));fadeTo(()=>{trainBoarding=false;teleport(0,523.6,PI)})},delay||0)}
-let trainLeaving=false;function openTrain(){if(trainLeaving)return;const opts=Object.keys(TSTOPS).filter(k=>k!==trainFrom&&canGo(k));
- if(!opts.length){toast(esc(TP('trainOn')),U('trainOnDe'));return}
- showModal(`<h2>${esc(TP('whereOff'))}</h2><p class="sub">${U('nextHalt')}</p><div class="dest">${opts.map(k=>`<button data-go="${k}"><b>${esc(TSTOPS[k].es)}</b><span>${esc(TSTOPS[k].de)}</span></button>`).join('')}<button data-go="stay"><b>${esc(TP('notYet'))}</b><span>${U('stayTrain')}</span></button></div>`,'travel');
+let trainLeaving=false;function openTrain(){if(trainLeaving)return;const opts=trainDests(trainFrom);
+ showModal(`<h2>${esc(TP('whereOff'))}</h2><p class="sub">${U('nextHalt')}</p><div class="dest">${opts.map(k=>`<button data-go="${k}"><b>${esc(TSTOPS[k].es)}</b><span>${esc(TSTOPS[k].de)}</span></button>`).join('')}${TSTOPS[trainFrom]?`<button data-go="${trainFrom}" class="back"><b>${esc(TSTOPS[trainFrom].es)}</b><span>${U('backHere')}</span></button>`:''}<button data-go="stay"><b>${esc(TP('notYet'))}</b><span>${U('stayTrain')}</span></button></div>`,'travel');
  $('#modal').querySelectorAll('.dest button').forEach(b=>b.onclick=()=>{const k=b.dataset.go;closeModal();if(k==='stay')return;const st=TSTOPS[k];toast(esc(TP('nextStation'))+esc(st.es),st.de);if(S.sound)speak(TP('nextStation')+st.es);
   trainLeaving=true;setTimeout(()=>fadeTo(()=>{trainLeaving=false;teleport(st.x,st.z,st.r)}),2000)})}
 // Flugzeug zwischen Stadt, Valparaíso und Atacama (Staffel 3)

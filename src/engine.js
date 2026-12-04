@@ -77,7 +77,7 @@ function animate(t,dt){const night=isNight();
  // Zug
  if(train){const c=(t%32);train.visible=c<10&&curReg.id==='campo';train.position.x=420-c*26;if(c<0.05&&curReg.id==='campo'&&Math.abs(player.position.z+48)<20&&AV.has('el tren'))toast(TP('trainComes'),TPn('trainComes'))}
  // Busszene
- if(curReg.id==='bus'&&busScenery)busScenery.children.forEach(o=>{o.position.z+=dt*(busRide?14:0);if(o.position.z>445)o.position.z-=50});
+ if(curReg.id==='bus'&&busScenery)busScenery.children.forEach(o=>{o.position.z+=dt*(busRide?6:0);if(o.position.z>445)o.position.z-=50});
  if(typeof animate2==='function')animate2(t,dt);if(typeof actUpdate==='function')actUpdate(t,dt);
  if(farolPlanet&&curReg.id==='farolero'){const on=Math.floor(t/2.5)%2===0;bgTarget=on?0x1a1f4a:0x6a8fd0}
 }

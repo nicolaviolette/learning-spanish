@@ -246,10 +246,11 @@ function buildWorld2(){
  part(sh,'b',[3,2.5,0.15],0xf2ede4,[0,1.25,6.05]);sign(sh,'RENFE · 612',1.6,0.35,'#7a2a5a','#ffffff',[0.3,2.15,-5.95],null,0.6);
  const fl=part(sh,'b',[2.9,0.06,12],0x5a5f6e,[0,0.01,0]);fl.castShadow=false;
  trainScenery=grp();scene.add(trainScenery);trainScenery.userData.reg='tren';
- for(let i=0;i<22;i++){const s=i%2?1:-1;let t;if(i%11===5)t=MD.tunnel({});else if(i%4===0)t=MD.building({w:5,d:4,h:3.6,wall:C.white,roof:0xd9774f});else t=MD.olive({});
-  t.position.set(i%11===5?0:s*(5+(i%5)*1.6),0,495+i*2.4);if(i%4===0)t.rotation.y=s>0?-PI/2:PI/2;trainScenery.add(t)}
+ // ruhig vorbeiziehend: wenige Dinge, weit weg vom Fenster, langsam (weniger als 1 pro Sekunde je Seite – kein Flackern)
+ for(let i=0;i<12;i++){const s=i%2?1:-1;let t;if(i===5)t=MD.tunnel({});else if(i%4===0)t=MD.building({w:5,d:4,h:3.6,wall:C.white,roof:0xd9774f});else t=MD.olive({});
+  t.position.set(i===5?0:s*(9+(i%3)*2.5),0,495+i*4.4);if(i%4===0)t.rotation.y=s>0?-PI/2:PI/2;trainScenery.add(t)}
  [[-26,488,22,30],[24,470,18,26],[-10,455,26,40]].forEach(([x,z,r,h])=>{const m=MD.peak({r,h});m.position.set(x,0,z);trainScenery.add(m);m.userData.fixed=true});
  ground(0,520,80,80,0xc9b37a,'tren');rect(0,520,3,80,0x8a7a6a,0.01).userData.reg='tren';
 }
 let trainScenery=null;
-function animate2(t,dt){if(curReg.id==='tren'&&trainScenery)trainScenery.children.forEach(o=>{if(o.userData.fixed)return;o.position.z+=dt*16;if(o.position.z>548)o.position.z-=52.8})}
+function animate2(t,dt){if(curReg.id==='tren'&&trainScenery)trainScenery.children.forEach(o=>{if(o.userData.fixed)return;o.position.z+=dt*5;if(o.position.z>548)o.position.z-=52.8})}
