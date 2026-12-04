@@ -2310,6 +2310,382 @@ function buildWorld3(){
  O('standing',x-5.6,301,'discutir',{ry:PI/2,mo:{look:{ears:'dog',skin:0xd9a066,shirt:0xe8394a,pants:0x4a4a6a}},r:0.35,h:1.9});D('standing',x-4.6,301.3,{ry:-PI/2,mo:{look:{ears:'cat',skin:0xf6f0ea,shirt:0x5ab0ea,pants:0x3d3d4c}},r:0.35});
 }
 
+// ===== Staffel 3: „Al otro lado del mundo“ – Chile (nur wenn man Spanisch lernt) =====
+// Valparaíso (Hügel, Fischerhafen, Fiestas Patrias) und die Atacama-Wüste mit den Sternen des Südens.
+const CL_ON=((window.LCFG0||{}).t||'es')==='es';
+// Wörter: chilenisches Spanisch – in der Übersetzung steht, wie man es in Spanien sagt
+const DICT_CL=`
+# --- Valparaíso ---
+el cerro|der Hügel, der Berg (in der Stadt)|n:B1||Mi casa está en lo alto del cerro.|Mein Haus liegt oben auf dem Hügel.
+el mural|das Wandbild|n:B1||En Valparaíso hay murales en casi todas las paredes.|In Valparaíso gibt es auf fast jeder Wand Wandbilder.
+la micro|der Stadtbus (Chile; Spanien: el autobús)|n:B1||Tomo la micro para ir al centro.|Ich nehme den Bus, um ins Zentrum zu fahren.
+el pasaje|der Fahrschein (Chile; Spanien: el billete)|n:B1||¿Cuánto cuesta el pasaje a Santiago?|Wie viel kostet der Fahrschein nach Santiago?
+el celular|das Handy (Lateinamerika; Spanien: el móvil)|n:B1||Se me quedó el celular en la casa.|Ich habe mein Handy zu Hause liegen lassen.
+cachai|verstehst du? (Chile, umgangssprachlich)|f:B1||Mañana no hay clases, ¿cachai?|Morgen ist keine Schule, verstehst du?
+al tiro|sofort (Chile; Spanien: enseguida)|f:B1||Espérame, vuelvo al tiro.|Warte auf mich, ich bin sofort zurück.
+harto|viel, sehr (Chile)|d:B1||Hoy hace harto frío.|Heute ist es sehr kalt.
+bacán|toll, super (Chile, umgangssprachlich)|a:B1||¡Qué bacán tu polera!|Wie toll dein T-Shirt ist!
+la polera|das T-Shirt (Chile; Spanien: la camiseta)|n:B1||Me compré una polera azul.|Ich habe mir ein blaues T-Shirt gekauft.
+# --- La once ---
+la once|die „Once“, Teezeit am frühen Abend (Chile)|n:B1:pl=-||A las seis tomamos once con pan y palta.|Um sechs gibt es „Once“ mit Brot und Avocado.
+la palta|die Avocado (Chile; Spanien: el aguacate)|n:B1||Me encanta el pan con palta.|Ich liebe Brot mit Avocado.
+la marraqueta|das knusprige Brötchen (Chile)|n:B1||Compro marraquetas calentitas en la panadería.|Ich kaufe warme Brötchen in der Bäckerei.
+la frutilla|die Erdbeere (Chile; Spanien: la fresa)|n:B1||En diciembre las frutillas están dulcísimas.|Im Dezember sind die Erdbeeren besonders süß.
+el durazno|der Pfirsich (Lateinamerika; Spanien: el melocotón)|n:B1||Este durazno está muy jugoso.|Dieser Pfirsich ist sehr saftig.
+la guagua|das Baby (Chile; Spanien: el bebé)|n:B1||La guagua duerme en su cuna.|Das Baby schläft in seiner Wiege.
+el living|das Wohnzimmer (Chile; Spanien: el salón)|n:B1||Vemos la tele en el living.|Wir sehen im Wohnzimmer fern.
+el refrigerador|der Kühlschrank (Lateinamerika; Spanien: la nevera)|n:B1||La leche está en el refrigerador.|Die Milch ist im Kühlschrank.
+el quiltro|der Mischlingshund (Chile)|n:B1||El quiltro del barrio duerme al sol.|Der Mischlingshund aus dem Viertel schläft in der Sonne.
+el hervidor|der Wasserkocher|n:B1||Pon agua en el hervidor para el té.|Füll Wasser in den Wasserkocher für den Tee.
+la postal|die Postkarte|n:B1||Te mandé una postal desde Chile.|Ich habe dir eine Postkarte aus Chile geschickt.
+# --- La caleta ---
+la caleta|der kleine Fischerhafen (Chile)|n:B1||Los pescadores vuelven a la caleta al amanecer.|Die Fischer kehren bei Tagesanbruch in den kleinen Hafen zurück.
+el lobo marino|der Seelöwe|n:B1||Un lobo marino duerme sobre las rocas.|Ein Seelöwe schläft auf den Felsen.
+la cocinería|die Garküche, das einfache Lokal (Chile)|n:B1||En la cocinería del mercado se come barato.|In der Garküche auf dem Markt isst man günstig.
+la empanada de pino|die Empanada mit Hackfleischfüllung (Chile)|n:B1||El domingo comemos empanadas de pino.|Am Sonntag essen wir Empanadas „de pino“.
+el pebre|das Pebre, scharfe Tomaten-Koriander-Soße (Chile)|n:B1:pl=-||El pan con pebre es mi entrada favorita.|Brot mit Pebre ist meine liebste Vorspeise.
+la sopaipilla|die Sopaipilla, frittiertes Kürbisgebäck (Chile)|n:B1||Cuando llueve, comemos sopaipillas.|Wenn es regnet, essen wir Sopaipillas.
+el choclo|der Maiskolben, der Mais (Südamerika; Spanien: la mazorca)|n:B1||El pastel de choclo es un plato típico.|Der Maisauflauf ist ein typisches Gericht.
+la jaiba|die Krabbe (Lateinamerika; Spanien: el cangrejo)|n:B1||En la caja hay una jaiba enorme.|In der Kiste ist eine riesige Krabbe.
+el mote con huesillo|Mote con huesillo, Getränk aus Weizen und Trockenpfirsichen (Chile)|n:B1:pl=-||En verano tomo mote con huesillo.|Im Sommer trinke ich Mote con huesillo.
+la luca|tausend Pesos (Chile, umgangssprachlich)|n:B1||La empanada cuesta dos lucas.|Die Empanada kostet zweitausend Pesos.
+# --- Fiestas Patrias ---
+las fiestas patrias|die Nationalfeiertage (Chile, 18. September)|n:B1:pl=-||En las fiestas patrias todos bailan cueca.|An den Nationalfeiertagen tanzen alle Cueca.
+la fonda|das Festzelt (zu den Fiestas Patrias)|n:B1||Vamos a la fonda a comer empanadas.|Wir gehen ins Festzelt, Empanadas essen.
+la cueca|die Cueca, chilenischer Nationaltanz|n:B1||Mi abuelo baila la cueca con un pañuelo.|Mein Opa tanzt die Cueca mit einem Taschentuch.
+el huaso|der Huaso, chilenischer Landmann und Reiter|n:B1||El huaso lleva poncho y sombrero.|Der Huaso trägt Poncho und Hut.
+la chupalla|der Strohhut des Huaso (Chile)|n:B1||Con la chupalla no me da el sol.|Mit dem Strohhut bekomme ich keine Sonne ab.
+el volantín|der Drachen zum Steigenlassen (Chile; Spanien: la cometa)|n:B1||En septiembre los niños vuelan volantines.|Im September lassen die Kinder Drachen steigen.
+el pololo|der feste Freund (Chile; Spanien: el novio)|n:B1||Mi hermana viene con su pololo.|Meine Schwester kommt mit ihrem Freund.
+la polola|die feste Freundin (Chile; Spanien: la novia)|n:B1||Javi y su polola bailan juntos.|Javi und seine Freundin tanzen zusammen.
+el carrete|die Party, das Feiern (Chile; Spanien: la fiesta, la juerga)|n:B1||El carrete terminó a las cuatro de la mañana.|Die Party war um vier Uhr morgens zu Ende.
+fome|langweilig (Chile)|a:B1||La película fue súper fome.|Der Film war total langweilig.
+# --- Atacama ---
+la cordillera|die Bergkette (die Anden)|n:B1||Desde Santiago se ve la cordillera nevada.|Von Santiago aus sieht man die verschneite Andenkette.
+el salar|der Salzsee|n:B1||El salar brilla como la nieve.|Der Salzsee glänzt wie Schnee.
+el géiser|der Geysir|n:B1||El géiser echa vapor al amanecer.|Der Geysir stößt bei Tagesanbruch Dampf aus.
+la vicuña|das Vikunja|n:B1||La vicuña vive en el altiplano.|Das Vikunja lebt im Hochland.
+la llama|das Lama|n:B1||La llama lleva una cinta de colores.|Das Lama trägt ein buntes Band.
+el temblor|das leichte Erdbeben|n:B1||Anoche hubo un temblor, pero nadie se asustó.|Letzte Nacht gab es ein leichtes Erdbeben, aber niemand hat sich erschreckt.
+la quebrada|die Schlucht|n:B1||Caminamos por la quebrada hasta el río.|Wir sind durch die Schlucht bis zum Fluss gewandert.
+el bloqueador|die Sonnencreme (Chile; Spanien: la crema solar)|n:B1||Ponte bloqueador: el sol quema.|Creme dich ein: Die Sonne brennt.
+el altiplano|das Hochland (der Anden)|n:B1||En el altiplano el aire es muy fino.|Im Hochland ist die Luft sehr dünn.
+la pega|die Arbeit, der Job (Chile; Spanien: el curro)|n:B1||Mañana empiezo una pega nueva.|Morgen fange ich einen neuen Job an.
+# --- Las estrellas del sur ---
+la antena|die Antenne|n:B1||Las antenas del observatorio giran juntas.|Die Antennen der Sternwarte drehen sich gemeinsam.
+despejado|wolkenlos, klar|a:B1||Hoy el cielo está despejado.|Heute ist der Himmel wolkenlos.
+la Vía Láctea|die Milchstraße|n:B1:pl=-||En el desierto se ve la Vía Láctea.|In der Wüste sieht man die Milchstraße.
+la Cruz del Sur|das Kreuz des Südens (Sternbild)|n:B1:pl=-||La Cruz del Sur está en la bandera de varios países.|Das Kreuz des Südens ist auf der Flagge mehrerer Länder.
+la constelación|das Sternbild|n:B1||Orión es una constelación muy conocida.|Orion ist ein sehr bekanntes Sternbild.
+el hemisferio|die Erdhalbkugel|n:B1||Chile está en el hemisferio sur.|Chile liegt auf der Südhalbkugel.
+austral|südlich (Süd-…)|a:B1||El cielo austral tiene estrellas distintas.|Der Südhimmel hat andere Sterne.
+`;
+if(CL_ON)for(const raw of DICT_CL.split('\n')){const l=raw.trim();if(!l||l[0]==='#')continue;const f=l.split('|');if(f.length<3)continue;
+ const [es,de,tp,cap,ex,exde]=f;const tt=tp.split(':');const o={es,de,t:tt[0],caps:[],ex:ex||'',exde:exde||'',zones:new Set(),cl:true};
+ for(const x of tt.slice(1)){if(x.startsWith('pl='))o.pl=x.slice(3);if(x==='B1'||x==='B2')o.lvl=x}if(DICT[es])console.warn('dup',es);DICT[es]=o;DICT_ORDER.push(es)}
+
+const STORY3=!CL_ON?[]:[
+ {id:'s3valpo',season:3,num:'',t:'Valparaíso',de:'Valparaíso',time:11,start:[1548,30,-PI/2],zones:['valpo'],
+  insp:'Staffel 3 – Vorbild: Valparaíso in Chile, die Hafenstadt mit ihren bunten Hügeln (cerros), den über hundert Jahre alten Schrägaufzügen und unzähligen Wandbildern. Seit 2003 UNESCO-Welterbe.',
+  intro:[['Medio año después llega una carta a la librería. Es de Valparaíso, en Chile: la tía Mercedes, la hermana pequeña de tu abuela, te invita a visitarla.','Ein halbes Jahr später kommt ein Brief in die Buchhandlung. Er ist aus Valparaíso in Chile: Tante Mercedes, die kleine Schwester deiner Oma, lädt dich ein.'],
+   ['Después de un vuelo larguísimo, bajas de la micro junto al puerto. Aquí el español suena distinto…','Nach einem endlos langen Flug steigst du am Hafen aus dem Bus. Hier klingt das Spanisch anders …']],
+  words:['la micro','el pasaje','el cerro','el mural','el celular','la polera','cachai','al tiro','harto','bacán'],
+  steps:[{f:'la micro',es:'Baja de la micro.',de:'Steig aus dem Bus (der „micro“).',say:'En Chile, el autobús de la ciudad se llama «la micro».'},
+   {f:'el pasaje',es:'Guarda tu pasaje.',de:'Steck deinen Fahrschein ein.',say:'En España decía «el billete». Aquí dicen «el pasaje».'},
+   {talk:'javi',es:'Alguien te saluda: habla con él.',de:'Jemand winkt dir: Sprich mit ihm.',lines:[
+    ['¡Hola! Soy Javi, el vecino de tu tía Mercedes. Me pidió que te viniera a buscar.','Hallo! Ich bin Javi, der Nachbar deiner Tante Mercedes. Sie hat mich gebeten, dich abzuholen.'],
+    ['Aquí en Valparaíso hay [harto] que ver: cuarenta y dos [cerros=el cerro], miles de [murales=el mural]… ¡Es [bacán]!','Hier in Valparaíso gibt es viel zu sehen: zweiundvierzig Hügel, Tausende Wandbilder … Es ist großartig!'],
+    ['¿[Cachai]? «[Al tiro]» significa «enseguida». Te muestro el barrio y [al tiro] vamos donde tu tía.','Verstehst du? „Al tiro“ heißt „sofort“. Ich zeige dir das Viertel, und dann gehen wir sofort zu deiner Tante.']]},
+   {f:'el mural',es:'Mira el mural grande.',de:'Schau dir das große Wandbild an.',say:'Un zorro entre estrellas… ¡como en el libro de la abuela!'},
+   {f:'el cerro',es:'Lee el letrero del cerro.',de:'Lies das Schild am Hügel.',say:'«Cerro Alegre». Las casas suben por el cerro como una escalera de colores.'},
+   {f:'el ascensor',es:'Mira el ascensor del cerro.',de:'Schau dir den Schrägaufzug am Hügel an.',say:'Aquí los ascensores son funiculares de más de cien años. ¡Sube y baja!'},
+   {f:'el celular',es:'Saca una foto con el celular.',de:'Mach ein Foto mit dem Handy.',say:'En España decía «el móvil». Aquí todos dicen «el celular».'},
+   {f:'la polera',es:'Compra una polera de recuerdo.',de:'Kauf ein T-Shirt als Andenken.',say:'«Polera» es la camiseta. ¡Me encanta esta!'},
+   {talk:'javi',es:'Habla otra vez con Javi.',de:'Sprich noch einmal mit Javi.',lines:[
+    ['¡Te queda [bacán] la [polera]! Ya, vamos: tu tía nos espera para tomar once.','Das T-Shirt steht dir super! So, los: Deine Tante wartet mit der „Once“ auf uns.']]}],
+  diary:['Hoy llegué a Valparaíso, en Chile. Bajé de la micro con mi pasaje y conocí a Javi, el vecino de la tía Mercedes. Aquí hay harto que ver: cerros de colores, murales por todas partes y ascensores muy antiguos. Saqué fotos con el celular y me compré una polera. Javi siempre dice «¿cachai?» y «al tiro». ¡Es bacán!',
+   'Heute bin ich in Valparaíso in Chile angekommen. Ich bin mit meinem Fahrschein aus dem Bus gestiegen und habe Javi kennengelernt, den Nachbarn von Tante Mercedes. Hier gibt es viel zu sehen: bunte Hügel, überall Wandbilder und sehr alte Schrägaufzüge. Ich habe mit dem Handy Fotos gemacht und mir ein T-Shirt gekauft. Javi sagt immer „cachai?“ und „al tiro“. Es ist großartig!']},
+ {id:'s3once',season:3,num:'',t:'La once',de:'Die „Once“',time:17.5,zones:['once'],
+  insp:'Vorbild: die chilenische „once“ – eine Teestunde am frühen Abend mit Brot, Avocado und Marmelade, die oft das Abendessen ersetzt.',
+  intro:[['La casa de la tía Mercedes es azul y tiene vista al mar.','Das Haus von Tante Mercedes ist blau und hat Meerblick.'],['Huele a pan recién hecho.','Es riecht nach frischem Brot.']],
+  words:['el quiltro','el living','la guagua','el hervidor','el refrigerador','la frutilla','la marraqueta','la palta','el durazno','la once','la postal'],
+  steps:[{f:'el quiltro',es:'Saluda al perro de la puerta.',de:'Begrüß den Hund an der Tür.',say:'Un quiltro: un perro sin raza. ¡Mueve la cola!'},
+   {go:'casamer',at:'#door-casamer',es:'Entra en la casa de la tía.',de:'Geh ins Haus der Tante.'},
+   {talk:'mercedes',es:'Habla con la tía Mercedes.',de:'Sprich mit Tante Mercedes.',lines:[
+    ['¡Por fin llegas! Soy Mercedes, la hermana chica de Carmen. Tienes sus mismos ojos.','Endlich bist du da! Ich bin Mercedes, Carmens kleine Schwester. Du hast genau ihre Augen.'],
+    ['Me vine a Chile hace cincuenta años y me quedé. Siéntate en el [living]; ahora tomamos [once=la once].','Ich bin vor fünfzig Jahren nach Chile gekommen und geblieben. Setz dich ins Wohnzimmer; gleich gibt es „Once“.'],
+    ['La [once=la once] es la merienda-cena chilena: té, pan, [palta=la palta]… ¿Me ayudas?','Die „Once“ ist die chilenische Teezeit am Abend: Tee, Brot, Avocado … Hilfst du mir?']]},
+   {f:'el living',es:'Siéntate en el sofá del living.',de:'Setz dich aufs Sofa im Wohnzimmer.',say:'En Chile, el salón se llama «el living».'},
+   {f:'la guagua',es:'Mira la cuna.',de:'Schau in die Wiege.',say:'Una guagua duerme. ¡Chis! «Guagua» quiere decir «bebé».'},
+   {f:'el hervidor',es:'Pon agua en el hervidor.',de:'Füll Wasser in den Wasserkocher.',say:'Para el té. En la once nunca falta el té.'},
+   {f:'el refrigerador',es:'Abre el refrigerador.',de:'Mach den Kühlschrank auf.',say:'Leche, mantequilla… ¡y frutillas!'},
+   {f:'la frutilla',es:'Pon las frutillas en la mesa.',de:'Stell die Erdbeeren auf den Tisch.',say:'¡Frutillas! En España las llamaba «fresas».'},
+   {f:'la marraqueta',es:'Corta la marraqueta.',de:'Schneid das Brötchen auf.',say:'Crujiente por fuera, blandita por dentro.'},
+   {f:'la palta',es:'Unta la palta en el pan.',de:'Streich die Avocado aufs Brot.',say:'«Palta» es «aguacate». ¡Con sal, buenísima!'},
+   {f:'el durazno',es:'Prueba un durazno.',de:'Probier einen Pfirsich.',say:'«Durazno» es «melocotón». ¡Qué dulce!'},
+   {talk:'mercedes',es:'Habla otra vez con la tía.',de:'Sprich noch einmal mit der Tante.',lines:[
+    ['Carmen y yo nos escribíamos cada mes. Mira: esta [postal=la postal] es la última que me mandó.','Carmen und ich haben uns jeden Monat geschrieben. Schau: Diese Postkarte ist die letzte, die sie mir geschickt hat.'],
+    ['Dice: «Algún día vendrá a verte alguien de mi familia. Llévalo al desierto, a mirar las estrellas del sur».','Darauf steht: „Eines Tages wird dich jemand aus meiner Familie besuchen. Bring ihn in die Wüste, die Sterne des Südens anschauen.“']]},
+   {f:'la postal',es:'Guarda la postal de la abuela.',de:'Steck die Postkarte der Oma ein.',say:'La guardo dentro de «El principito». Ahí estará segura.'}],
+  diary:['La tía Mercedes vive en una casa azul con vista al mar. En la puerta me saludó un quiltro. Tomamos once en el living: té del hervidor, marraqueta con palta, frutillas del refrigerador y duraznos. Una guagua dormía en su cuna. La tía me dio la última postal de la abuela: quiere que mire las estrellas del sur.',
+   'Tante Mercedes wohnt in einem blauen Haus mit Meerblick. An der Tür hat mich ein Mischlingshund begrüßt. Wir haben im Wohnzimmer „Once“ gegessen: Tee aus dem Wasserkocher, Brötchen mit Avocado, Erdbeeren aus dem Kühlschrank und Pfirsiche. In einer Wiege schlief ein Baby. Die Tante hat mir Omas letzte Postkarte gegeben: Ich soll mir die Sterne des Südens ansehen.']},
+ {id:'s3caleta',season:3,num:'',t:'La caleta',de:'Der Fischerhafen',time:13,zones:['caleta'],
+  insp:'Vorbild: die Caletas, kleine Fischerhäfen an der chilenischen Küste, wo Seelöwen auf Fischreste warten und es in einfachen Garküchen Empanadas gibt.',
+  intro:[['Al día siguiente, Javi te lleva a la caleta, el pequeño puerto de los pescadores.','Am nächsten Tag nimmt Javi dich mit zur Caleta, dem kleinen Hafen der Fischer.'],['Huele a mar y a empanadas.','Es riecht nach Meer und Empanadas.']],
+  words:['la caleta','el lobo marino','la cocinería','la empanada de pino','el pebre','la sopaipilla','el choclo','la jaiba','el mote con huesillo','la luca'],
+  steps:[{f:'la caleta',es:'Lee el letrero de la caleta.',de:'Lies das Schild des Fischerhafens.',say:'«Caleta Portales». Botes de todos los colores.'},
+   {f:'el lobo marino',es:'Mira el lobo marino en la roca.',de:'Schau dir den Seelöwen auf dem Felsen an.',say:'¡Qué grande! Y qué ruidoso: ¡ouh, ouh!'},
+   {talk:'lucho',es:'Habla con don Lucho en la cocinería.',de:'Sprich mit Don Lucho in der Garküche.',lines:[
+    ['¡Buenas, buenas! Soy Lucho. Mi [cocinería=la cocinería] es la más rica de la [caleta=la caleta].','Hallo, hallo! Ich bin Lucho. Meine Garküche ist die leckerste im ganzen Fischerhafen.'],
+    ['Tengo [empanadas de pino=la empanada de pino]: carne, cebolla, huevo y una aceituna. Y [sopaipillas=la sopaipilla] con [pebre=el pebre].','Ich habe Empanadas „de pino“: Fleisch, Zwiebeln, Ei und eine Olive. Und Sopaipillas mit Pebre.'],
+    ['Cada cosa cuesta dos [lucas=la luca]. Una [luca=la luca] son mil pesos, ¿ya?','Alles kostet zwei „Lucas“. Eine Luca sind tausend Pesos, ja?']],
+    ask:{q:['¿Qué pides?','Was bestellst du?'],opts:[['Una [empanada de pino=la empanada de pino], por favor.','Eine Empanada de pino, bitte.'],['Dos [sopaipillas=la sopaipilla] con [pebre=el pebre], porfa.','Zwei Sopaipillas mit Pebre, bitte.'],['¿Qué me recomienda, don Lucho?','Was empfehlen Sie mir, Don Lucho?']],
+     re:['¡Buena elección! Y de postre, un [mote con huesillo=el mote con huesillo]. Invita la casa.','Gute Wahl! Und als Nachtisch einen Mote con huesillo. Geht aufs Haus.']}},
+   {f:'la empanada de pino',es:'Come la empanada.',de:'Iss die Empanada.',say:'¡Calentita y riquísima!'},
+   {f:'el pebre',es:'Prueba el pebre.',de:'Probier das Pebre.',say:'Tomate, cebolla, cilantro y ají. ¡Pica un poquito!'},
+   {f:'la sopaipilla',es:'Come una sopaipilla.',de:'Iss eine Sopaipilla.',say:'Masa frita de zapallo. ¡Crujiente!'},
+   {f:'el choclo',es:'Mira el canasto de choclos.',de:'Schau dir den Korb mit Maiskolben an.',say:'«Choclo» es la mazorca de maíz. ¡Son enormes!'},
+   {f:'la jaiba',es:'Mira la jaiba en la caja.',de:'Schau dir die Krabbe in der Kiste an.',say:'¡Se mueve! Mejor no la toco.'},
+   {f:'el mote con huesillo',es:'Tómate el mote con huesillo.',de:'Trink den Mote con huesillo.',say:'Trigo y duraznos secos en jugo dulce. ¡Muy refrescante!'},
+   {f:'la luca',es:'Paga con lucas.',de:'Bezahl mit „Lucas“.',say:'Cuatro lucas. ¡Gracias, don Lucho!'}],
+  diary:['Hoy fuimos a la caleta. En una roca dormía un lobo marino enorme. En la cocinería de don Lucho comí una empanada de pino y sopaipillas con pebre. Vi un canasto de choclos y una jaiba que se movía en su caja. De postre, un mote con huesillo. Pagué con lucas: una luca son mil pesos.',
+   'Heute waren wir am Fischerhafen. Auf einem Felsen schlief ein riesiger Seelöwe. In Don Luchos Garküche habe ich eine Empanada de pino und Sopaipillas mit Pebre gegessen. Ich habe einen Korb mit Maiskolben gesehen und eine Krabbe, die sich in ihrer Kiste bewegte. Als Nachtisch gab es Mote con huesillo. Ich habe mit „Lucas“ bezahlt: Eine Luca sind tausend Pesos.']},
+ {id:'s3fonda',season:3,num:'',t:'Fiestas Patrias',de:'Die Nationalfeiertage',time:16,zones:['fonda'],
+  insp:'Vorbild: die Fiestas Patrias am 18. September – mit Fondas (Festzelten), dem Cueca-Tanz, Huasos mit Strohhut und bunten Drachen über den Hügeln.',
+  intro:[['Es 18 de septiembre: ¡Fiestas Patrias! Todo Chile está de fiesta.','Es ist der 18. September: Fiestas Patrias! Ganz Chile feiert.'],['En la plaza hay fondas, música y banderas por todas partes.','Auf dem Platz gibt es Festzelte, Musik und überall Fahnen.']],
+  words:['las fiestas patrias','la fonda','la cueca','el huaso','la chupalla','el pololo','la polola','el carrete','fome','el volantín'],
+  steps:[{f:'las fiestas patrias',es:'Mira las banderas de las Fiestas Patrias.',de:'Schau dir die Fahnen der Fiestas Patrias an.',say:'Rojo, blanco y azul, con una estrella blanca. ¡Otra estrella!'},
+   {f:'la fonda',es:'Ve a la fonda.',de:'Geh zum Festzelt.',say:'Música, empanadas y harta gente.'},
+   {talk:'cata',es:'Habla con la chica del pañuelo.',de:'Sprich mit dem Mädchen mit dem Taschentuch.',lines:[
+    ['¡Hola! Soy Cata, la [polola=la polola] de Javi. ¡Por fin te conozco!','Hallo! Ich bin Cata, Javis Freundin. Endlich lerne ich dich kennen!'],
+    ['La [cueca=la cueca] es nuestro baile nacional. Se baila con un [pañuelo=el pañuelo], como un gallo y una gallina.','Die Cueca ist unser Nationaltanz. Man tanzt sie mit einem Taschentuch, wie ein Hahn und eine Henne.'],
+    ['¿Bailas conmigo? ¡No seas [fome=fome]!','Tanzt du mit mir? Sei keine Spaßbremse!']]},
+   {f:'el pañuelo',es:'Toma un pañuelo.',de:'Nimm ein Taschentuch.',say:'Un pañuelo blanco. ¡Listo para bailar!'},
+   {f:'la cueca',es:'Baila la cueca en el escenario.',de:'Tanz die Cueca auf der Bühne.',say:'¡Vuelta, pañuelo arriba… y zapateo!'},
+   {f:'el huaso',es:'Mira al huaso.',de:'Schau dir den Huaso an.',say:'El huaso es el hombre del campo chileno: poncho, botas y espuelas.'},
+   {f:'la chupalla',es:'Pruébate una chupalla.',de:'Probier einen Strohhut auf.',say:'El sombrero de paja del huaso. ¡Me queda grande!'},
+   {talk:'javi2',es:'Habla con Javi.',de:'Sprich mit Javi.',lines:[
+    ['¡Bailaste harto bien! Cata es mi [polola=la polola] hace dos años. Yo soy su [pololo=el pololo].','Du hast echt gut getanzt! Cata ist seit zwei Jahren meine Freundin. Ich bin ihr Freund.'],
+    ['Esta noche hay [carrete=el carrete] en el cerro. ¡Vente!','Heute Abend gibt es eine Party auf dem Hügel. Komm mit!']],
+    ask:{q:['¿Qué le contestas a Javi?','Was antwortest du Javi?'],opts:[['¡Ya, po! Me encanta el [carrete=el carrete].','Klar! Ich liebe Partys.'],['Hoy no, necesito dormir. ¿Mañana?','Heute nicht, ich muss schlafen. Morgen?'],['¿Y qué es «[fome=fome]»? Para no decirlo mal…','Und was heißt „fome“? Damit ich es nicht falsch sage …']],
+     re:['Jaja, «[fome=fome]» es aburrido. ¡Como esa charla de allá! Y mañana volamos [volantín=el volantín] en el cerro.','Haha, „fome“ heißt langweilig. Wie der Vortrag da drüben! Und morgen lassen wir auf dem Hügel Drachen steigen.']}},
+   {f:'fome',es:'Mira el cartel de la charla.',de:'Schau dir das Plakat des Vortrags an.',say:'«Charla: historia de los impuestos». Sí… bastante fome.'},
+   {f:'el volantín',es:'Mira los volantines sobre el cerro.',de:'Schau dir die Drachen über dem Hügel an.',say:'En septiembre, el cielo se llena de volantines.'}],
+  diary:['Hoy fueron las Fiestas Patrias. En la plaza había fondas y banderas por todas partes. Cata, la polola de Javi, me enseñó a bailar la cueca con un pañuelo. Vi a un huaso y me probé su chupalla. Javi es el pololo de Cata. Esta noche hay carrete en el cerro, y mañana volamos volantín. ¡Nada de fome!',
+   'Heute waren die Fiestas Patrias. Auf dem Platz gab es überall Festzelte und Fahnen. Cata, Javis Freundin, hat mir beigebracht, die Cueca mit einem Taschentuch zu tanzen. Ich habe einen Huaso gesehen und seinen Strohhut aufprobiert. Javi ist Catas Freund. Heute Abend gibt es eine Party auf dem Hügel, und morgen lassen wir Drachen steigen. Überhaupt nicht langweilig!']},
+ {id:'s3atacama',season:3,num:'',t:'El desierto de Atacama',de:'Die Atacama-Wüste',time:9,start:[1846,32,-PI/2],zones:['atacama'],
+  insp:'Vorbild: die Atacama-Wüste im Norden Chiles, die trockenste Wüste der Welt – mit Salzseen, Geysiren auf über 4000 Metern, Vikunjas und den Vulkanen der Anden.',
+  intro:[['La tía Mercedes cumple la promesa de Carmen: te manda al norte, al desierto de Atacama.','Tante Mercedes hält Carmens Versprechen: Sie schickt dich in den Norden, in die Atacama-Wüste.'],
+   ['Después de una noche en bus, llegas a San Pedro de Atacama. El aire es seco y el cielo, enorme.','Nach einer Nacht im Bus kommst du in San Pedro de Atacama an. Die Luft ist trocken und der Himmel riesig.']],
+  words:['la pega','la cordillera','el altiplano','el bloqueador','el salar','la vicuña','la llama','el géiser','el temblor','la quebrada'],
+  steps:[{talk:'amaru',es:'Habla con Amaru, el guía.',de:'Sprich mit Amaru, dem Reiseführer.',lines:[
+    ['¡Bienvenido al desierto más seco del mundo! Soy Amaru. Mi [pega=la pega] es mostrar este lugar.','Willkommen in der trockensten Wüste der Welt! Ich bin Amaru. Mein Job ist es, diesen Ort zu zeigen.'],
+    ['Allá está la [cordillera=la cordillera] de los Andes, con sus volcanes. Más arriba está el [altiplano=el altiplano].','Dort ist die Andenkette mit ihren Vulkanen. Weiter oben liegt das Hochland.'],
+    ['El sol aquí es muy fuerte. ¿Trajiste [bloqueador=el bloqueador]?','Die Sonne ist hier sehr stark. Hast du Sonnencreme dabei?']]},
+   {f:'el bloqueador',es:'Ponte bloqueador.',de:'Creme dich mit Sonnencreme ein.',say:'«Bloqueador» es la crema solar. ¡Factor 50!'},
+   {f:'la cordillera',es:'Mira la cordillera.',de:'Schau dir die Bergkette an.',say:'Volcanes con nieve, en pleno desierto.'},
+   {f:'el salar',es:'Camina hasta el salar.',de:'Geh bis zum Salzsee.',say:'Todo es blanco: sal y más sal.'},
+   {f:'la vicuña',es:'Busca la vicuña.',de:'Such das Vikunja.',say:'Es pariente salvaje de la llama, y muy tímida.'},
+   {f:'la llama',es:'Saluda a la llama.',de:'Begrüß das Lama.',say:'¡Me mira raro! Mejor no la molesto.'},
+   {f:'el géiser',es:'Mira el géiser.',de:'Schau dir den Geysir an.',say:'¡Fsss! El vapor sale de la tierra.'},
+   {f:'el temblor',es:'¿Qué pasa? Quédate quieto junto a la roca.',de:'Was ist los? Bleib ruhig am Felsen stehen.',say:'Un temblor… la tierra se mueve un poquito. Aquí es normal.'},
+   {f:'la quebrada',es:'Entra en la quebrada.',de:'Geh in die Schlucht.',say:'Paredes rojas y un río pequeño. ¡Qué silencio!'},
+   {talk:'amaru',es:'Habla otra vez con Amaru.',de:'Sprich noch einmal mit Amaru.',lines:[
+    ['Esta noche no habrá ni una nube. Te llevo al observatorio: allá trabaja mi hermana.','Heute Nacht wird es keine einzige Wolke geben. Ich bringe dich zur Sternwarte: Dort arbeitet meine Schwester.']]}],
+  diary:['Llegué al desierto de Atacama. Amaru, el guía, me enseñó la cordillera de los Andes y me habló del altiplano. Me puse bloqueador, porque el sol quema. Caminé hasta el salar, vi una vicuña tímida y una llama curiosa. El géiser echaba vapor y de repente hubo un temblor. Terminamos en una quebrada roja. La pega de Amaru es la más bonita del mundo.',
+   'Ich bin in der Atacama-Wüste angekommen. Amaru, der Reiseführer, hat mir die Andenkette gezeigt und mir vom Hochland erzählt. Ich habe mich mit Sonnencreme eingecremt, weil die Sonne brennt. Ich bin bis zum Salzsee gewandert, habe ein scheues Vikunja und ein neugieriges Lama gesehen. Der Geysir stieß Dampf aus, und plötzlich gab es ein leichtes Erdbeben. Zum Schluss waren wir in einer roten Schlucht. Amarus Job ist der schönste der Welt.']},
+ {id:'s3cielo',season:3,num:'',t:'Las estrellas del sur',de:'Die Sterne des Südens',time:22,zones:['cielo'],
+  insp:'Vorbild: die Sternwarten in der Atacama – etwa ALMA mit seinen 66 Antennen –, wo der Nachthimmel so klar ist wie fast nirgends sonst auf der Welt.',
+  intro:[['Es de noche. Nunca has visto un cielo así: parece que hay más estrellas que oscuridad.','Es ist Nacht. Einen solchen Himmel hast du noch nie gesehen: Es scheint mehr Sterne als Dunkelheit zu geben.'],['Unas antenas gigantes miran al cielo en silencio.','Riesige Antennen schauen still in den Himmel.']],
+  words:['la antena','despejado','el hemisferio','la Vía Láctea','la Cruz del Sur','la constelación','austral'],
+  steps:[{f:'la antena',es:'Mira las antenas del observatorio.',de:'Schau dir die Antennen der Sternwarte an.',say:'Escuchan la luz de estrellas lejanísimas.'},
+   {talk:'carolina',es:'Habla con Carolina, la astrónoma.',de:'Sprich mit Carolina, der Astronomin.',lines:[
+    ['Hola, soy Carolina, la hermana de Amaru. Esta noche el cielo está [despejado]: ni una nube.','Hallo, ich bin Carolina, Amarus Schwester. Heute Nacht ist der Himmel klar: keine einzige Wolke.'],
+    ['Estamos en el [hemisferio=el hemisferio] sur. Aquí se ven estrellas que en Europa nunca verás.','Wir sind auf der Südhalbkugel. Hier sieht man Sterne, die du in Europa nie sehen wirst.'],
+    ['Mira esa franja blanca: es la [Vía Láctea=la Vía Láctea], nuestra galaxia.','Schau diesen weißen Streifen: Das ist die Milchstraße, unsere Galaxie.']]},
+   {f:'la Vía Láctea',es:'Mira la Vía Láctea desde el mirador.',de:'Schau dir vom Aussichtspunkt aus die Milchstraße an.',say:'Un río de luz que cruza todo el cielo.'},
+   {f:'la Cruz del Sur',es:'Busca la Cruz del Sur con el telescopio.',de:'Such das Kreuz des Südens mit dem Teleskop.',say:'Cuatro estrellas en forma de cruz. ¡Ahí está!'},
+   {talk:'carolina',es:'Habla otra vez con Carolina.',de:'Sprich noch einmal mit Carolina.',lines:[
+    ['La Cruz del Sur es la [constelación=la constelación] más famosa del cielo [austral]. Los marineros la usaban para orientarse.','Das Kreuz des Südens ist das berühmteste Sternbild des Südhimmels. Seeleute haben sich daran orientiert.'],
+    ['¿Sabías que el autor de «El principito» fue piloto aquí, en Sudamérica? Volaba de noche sobre los Andes.','Wusstest du, dass der Autor von „Der kleine Prinz“ hier in Südamerika Pilot war? Er flog nachts über die Anden.']],
+    ask:{q:['¿Qué sientes bajo este cielo?','Was fühlst du unter diesem Himmel?'],opts:[['Me siento muy poca cosa… pero feliz.','Ich fühle mich ganz klein … aber glücklich.'],['Pienso en la abuela: seguro que una estrella se ríe por ella.','Ich denke an Oma: Bestimmt lacht ein Stern für sie.'],['Quiero volver a Valparaíso y contárselo todo a la tía.','Ich will nach Valparaíso zurück und der Tante alles erzählen.']],
+     re:['Las estrellas son las mismas para todos… pero cada uno tiene la suya.','Die Sterne sind für alle dieselben … aber jeder hat seinen eigenen.']}},
+   {f:'la postal',es:'Lee la postal de la abuela bajo las estrellas.',de:'Lies Omas Postkarte unter den Sternen.',say:'«Cuando mires el cielo del sur, piensa en mí. Yo estaré riendo en alguna estrella.»'}],
+  diary:['Esta noche el cielo estaba despejado. Las antenas del observatorio miraban las estrellas. Carolina me explicó que estamos en el hemisferio sur. Vi la Vía Láctea y, con el telescopio, la Cruz del Sur, la constelación más famosa del cielo austral. Al final leí la postal de la abuela. Una estrella se reía. Creo que era ella.',
+   'Heute Nacht war der Himmel klar. Die Antennen der Sternwarte schauten zu den Sternen. Carolina hat mir erklärt, dass wir auf der Südhalbkugel sind. Ich habe die Milchstraße gesehen und mit dem Teleskop das Kreuz des Südens, das berühmteste Sternbild des Südhimmels. Zum Schluss habe ich Omas Postkarte gelesen. Ein Stern lachte. Ich glaube, das war sie.']}
+];
+const IDLE3={javi:['¿Cachai el cerro? ¡Es bacán!','Siehst du den Hügel? Großartig!'],javi2:['¡Viva Chile!','Es lebe Chile!'],mercedes:['¿Otra tacita de té?','Noch ein Tässchen Tee?'],
+ lucho:['¡Empanadas calentitas!','Warme Empanadas!'],cata:['¡Pañuelo arriba!','Taschentuch hoch!'],amaru:['Toma harta agua: aquí el aire es muy seco.','Trink viel Wasser: Hier ist die Luft sehr trocken.'],carolina:['Mira hacia el sur.','Schau nach Süden.']};
+// passende Bewegungen zu den Aufgaben
+const KEYPOSE3={'la micro':['stroll'],'el pasaje':['take','card',0,0],'el mural':['look'],'el cerro':['lookup'],'el celular':['phonetype','phone','sparkle'],'la polera':['dress',0,'sparkle'],
+ 'el quiltro':['pet',0,'hearts'],'el living':['sit'],'la guagua':['crouch',0,'hearts'],'el hervidor':['water','cup','drops'],'el refrigerador':['open',0,0,'shake'],'la frutilla':['place','bowl'],'la marraqueta':['cut','knife'],'la palta':['stir','knife'],'el durazno':['eat','obj',0,'hide'],'la postal':['read','paper'],
+ 'la caleta':['look'],'el lobo marino':['point'],'la empanada de pino':['eat','obj',0,'hide'],'el pebre':['eat','spoon'],'la sopaipilla':['eat','obj',0,'hide'],'el choclo':['lift','obj'],'la jaiba':['surprised'],'el mote con huesillo':['drink','glass'],'la luca':['pay','coin','sparkle'],
+ 'las fiestas patrias':['cheer',0,'sparkle'],'la fonda':['stroll'],'el pañuelo':['take','paper'],'la cueca':['dance',0,'notes'],'el huaso':['tiphat'],'la chupalla':['dress',0,'sparkle'],'fome':['think'],'el volantín':['lookup',0,'sparkle'],
+ 'el bloqueador':['wash',0,'sparkle'],'la cordillera':['look'],'el salar':['stroll'],'la vicuña':['crouch'],'la llama':['wave'],'el géiser':['surprised',0,'drops'],'el temblor':['surprised',0,'dust','shake'],'la quebrada':['stroll'],
+ 'la antena':['lookup'],'la Vía Láctea':['lookup',0,'sparkle'],'la Cruz del Sur':['scope',0,'sparkle']};
+
+// ===== Staffel 3: Valparaíso, Haus der Tante, Atacama-Wüste (nur wenn man Spanisch lernt) =====
+if(CL_ON){
+Object.assign(MD,{
+ // Schrägaufzug von Valparaíso: Schienen den Hügel hinauf, Kabine fährt auf und ab
+ funicular:()=>{const g=grp();const L=16,a=0.62;const rail=grp();rail.rotation.x=a;g.add(rail);
+  [-0.6,0.6].forEach(x=>part(rail,'b',[0.12,0.12,L],0x6a6f7a,[x,0.1,-L/2]));for(let i=0;i<14;i++)part(rail,'b',[1.6,0.08,0.18],C.woodD,[0,0.02,-0.6-i*1.1]);
+  const cab=grp();cab.name='funcab';rail.add(cab);part(cab,'b',[1.5,1.6,2.2],0xd8282f,[0,1,0],[-a,0,0]);part(cab,'b',[1.52,0.5,1.6],0xfff3c0,[0,1.35,0],[-a,0,0]);part(cab,'b',[1.6,0.12,2.3],C.white,[0,1.85,0],[-a,0,0]);
+  part(g,'b',[3.2,2.6,2.6],0xf4e6c8,[0,1.3,1.2]);part(g,'b',[3.4,0.25,2.8],0x8a5a3a,[0,2.7,1.2]);sign(g,'ASCENSOR',2.4,0.5,'#2f3e6a','#ffffff',[0,2.2,2.52],null,0.62);return g},
+ // Wandbild: Fuchs unter Sternen, in bunten Farben
+ mural:o=>{const g=grp();part(g,'b',[9,4.6,0.5],0xf2e6d4,[0,2.3,0]);picture(g,8.6,4.2,(x,W,H)=>{const gr=x.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#2a3a8a');gr.addColorStop(0.55,'#7a3aa8');gr.addColorStop(1,'#e8394a');x.fillStyle=gr;x.fillRect(0,0,W,H);
+   x.fillStyle='#ffd23f';for(let i=0;i<24;i++){const sx=(i*53)%W,sy=(i*37)%(H*0.6);x.beginPath();x.arc(sx,sy,2+(i%3),0,7);x.fill()}
+   x.fillStyle='#ff8a3a';x.beginPath();x.moveTo(W*0.5,H*0.95);x.quadraticCurveTo(W*0.3,H*0.6,W*0.42,H*0.45);x.lineTo(W*0.38,H*0.28);x.lineTo(W*0.47,H*0.38);x.lineTo(W*0.53,H*0.38);x.lineTo(W*0.62,H*0.28);x.lineTo(W*0.58,H*0.45);x.quadraticCurveTo(W*0.7,H*0.6,W*0.5,H*0.95);x.fill();
+   x.fillStyle='#fff';x.beginPath();x.moveTo(W*0.46,H*0.55);x.lineTo(W*0.5,H*0.62);x.lineTo(W*0.54,H*0.55);x.fill();x.fillStyle='#26262e';[0.46,0.54].forEach(e=>{x.beginPath();x.arc(W*e,H*0.48,3,0,7);x.fill()});
+   x.fillStyle='#3fd0a8';x.beginPath();x.moveTo(W*0.62,H*0.9);x.quadraticCurveTo(W*0.9,H*0.95,W*0.85,H*0.6);x.quadraticCurveTo(W*0.78,H*0.85,W*0.6,H*0.82);x.fill();
+   x.fillStyle='#ffd23f';x.font='bold '+Math.round(H*0.09)+'px Nunito, sans-serif';x.textAlign='left';x.fillText('VALPO',W*0.05,H*0.92)},[0,2.3,0.26]);return g},
+ sealion:()=>{const g=grp();const c=0x5a4a3e;part(g,'s',[0.45,12,10],c,[0,0.35,0],null,[0.8,0.65,1.5]);part(g,'s',[0.25,10,8],c,[0,0.75,0.55]);part(g,'s',[0.1,8,6],0x3a2e26,[0,0.72,0.8],null,[1.2,0.8,1]);
+  [-1,1].forEach(s=>{part(g,'b',[0.35,0.05,0.2],c,[s*0.38,0.1,0.25],[0,s*0.5,0]);part(g,'s',[0.035],C.black,[s*0.09,0.82,0.74])});part(g,'b',[0.5,0.05,0.18],c,[0,0.06,-0.65]);return g},
+ micro:()=>{const g=grp();part(g,'b',[2.5,2.3,8.6],0xf2e6b0,[0,1.5,0]);part(g,'b',[2.54,0.5,8.62],0x2f8a5a,[0,0.6,0]);part(g,'b',[2.56,0.75,7.6],0xbfe6ff,[0,2.05,-0.2]);part(g,'b',[2.2,0.9,0.06],0xbfe6ff,[0,2,4.31]);
+  [[-1.1,-2.8],[1.1,-2.8],[-1.1,2.8],[1.1,2.8]].forEach(([x,z])=>part(g,'c',[0.45,0.45,0.3,14],C.dark,[x,0.45,z],[0,0,PI/2]));sign(g,'612 · PLAN',1.6,0.32,'#26262e','#ffd23f',[0,2.75,4.32],null,0.7);return g},
+ clflag:o=>{const g=grp();part(g,'c',[0.04,0.04,3.4,6],C.white,[0,1.7,0]);const f=grp();f.name='flagcloth';f.position.set(0.55,3,0);g.add(f);
+  part(f,'b',[1.1,0.36,0.02],C.white,[0,0.18,0]);part(f,'b',[1.1,0.36,0.02],0xd8282f,[0,-0.18,0]);part(f,'b',[0.37,0.36,0.03],0x2f4fb8,[-0.37,0.18,0]);
+  picture(f,0.2,0.2,(x,W,H)=>{x.fillStyle='#2f4fb8';x.fillRect(0,0,W,H);x.fillStyle='#fff';x.beginPath();for(let i=0;i<10;i++){const r=i%2?W*0.18:W*0.45,a=-PI/2+i*PI/5;x.lineTo(W/2+Math.cos(a)*r,H/2+Math.sin(a)*r)}x.fill()},[-0.37,0.18,0.02]);return g},
+ kite:o=>{const g=grp();const c=o.c||0xe8394a;part(g,'c',[0.01,0.01,6,4],0x666666,[0,3,0.8],[0.25,0,0]);const k=part(g,'b',[0.9,0.9,0.02],c,[0,6.2,2.3],[0,0,PI/4]);part(g,'b',[0.5,0.5,0.03],C.yellow,[0,6.2,2.32],[0,0,PI/4]);
+  part(g,'c',[0.01,0.01,1.2,4],c,[0,5.3,2.3]);k.name='bob2';return g},
+ crib:()=>{const g=grp();part(g,'b',[1,0.5,0.6],C.white,[0,0.55,0]);part(g,'b',[0.9,0.1,0.5],0xffe0ec,[0,0.82,0]);part(g,'s',[0.12,10,8],0xf6d6c0,[-0.25,0.88,0]);part(g,'b',[0.5,0.1,0.42],0xbfe0ff,[0.1,0.86,0]);
+  [[-0.45,-0.25],[0.45,-0.25],[-0.45,0.25],[0.45,0.25]].forEach(([x,z])=>part(g,'c',[0.03,0.03,0.6,6],C.white,[x,0.3,z]));return g},
+ kettle:()=>{const g=grp();part(g,'c',[0.11,0.13,0.22,14],0xe8394a,[0,0.11,0]);part(g,'c',[0.05,0.05,0.03,10],C.dark,[0,0.235,0]);part(g,'t',[0.08,0.015,6,12,PI],C.dark,[-0.12,0.15,0],[0,0,PI/2]);part(g,'c',[0.02,0.03,0.12,6],0xe8394a,[0.14,0.16,0],[0,0,-0.9]);return g},
+ bowl:o=>{const g=grp();part(g,'h',[0.18,PI/2],o.b||C.white,[0,0.18,0],[PI,0,0]);for(let i=0;i<(o.n||5);i++)part(g,'s',[o.r||0.07,8,6],o.c||C.red,[Math.cos(i*1.3)*0.08,0.15+(i%2)*0.04,Math.sin(i*1.3)*0.08],null,o.sc||null);return g},
+ breadbasket:()=>{const g=grp();part(g,'c',[0.25,0.2,0.12,14],0xc9965a,[0,0.06,0]);for(let i=0;i<3;i++)part(g,'s',[0.09,10,8],0xe0b066,[-0.1+i*0.1,0.14,0],[0,i,0],[1.4,0.8,1]);return g},
+ corn:()=>{const g=grp();part(g,'c',[0.4,0.35,0.35,14],0xc9965a,[0,0.17,0]);for(let i=0;i<6;i++){part(g,'c',[0.06,0.05,0.42,8],0xf6d04a,[Math.cos(i)*0.2,0.42,Math.sin(i)*0.2],[0.3*Math.cos(i*2),0,0.3*Math.sin(i*2)]);part(g,'k',[0.07,0.2,6],0x8fc05a,[Math.cos(i)*0.2,0.25,Math.sin(i)*0.2])}return g},
+ crabbox:()=>{const g=grp();part(g,'b',[0.75,0.25,0.55],0x5ab0ea,[0,0.12,0]);const c=grp();c.name='rotz';c.position.set(0,0.3,0);g.add(c);part(c,'s',[0.14,10,8],0xd8402a,[0,0,0],null,[1.3,0.6,1]);
+  [-1,1].forEach(s=>{part(c,'s',[0.06,8,6],0xd8402a,[s*0.2,0.02,0.12]);for(let i=0;i<3;i++)part(c,'c',[0.012,0.012,0.14,4],0xd8402a,[s*0.17,-0.02,-0.06+i*0.06],[0,0,s*1.2])});return g},
+ mobile:()=>{const g=grp();part(g,'b',[0.08,0.012,0.16],0x26262e,[0,0.006,0]);part(g,'b',[0.07,0.002,0.14],0x5ab0ea,[0,0.013,0],null,null,{emissive:0x1a3a5a});return g},
+ sunscreen:()=>{const g=grp();part(g,'c',[0.05,0.05,0.2,10],0xffd54f,[0,0.1,0]);part(g,'c',[0.03,0.03,0.05,10],0xff8a3a,[0,0.22,0]);return g},
+ tees:()=>{const g=grp();part(g,'c',[0.03,0.03,1.8,6],C.metal,[0,0.9,0]);part(g,'c',[0.02,0.02,1.8,6],C.metal,[0,1.75,0],[0,0,PI/2]);
+  [0xe8394a,0x2f6fd6,0xffd54f,0x3fae5b].forEach((c,i)=>{part(g,'b',[0.36,0.46,0.04],c,[-0.6+i*0.4,1.45,0]);part(g,'b',[0.56,0.12,0.04],c,[-0.6+i*0.4,1.62,0])});return g},
+ antenna:()=>{const g=grp();part(g,'c',[0.35,0.5,2.2,10],C.white,[0,1.1,0]);part(g,'b',[0.9,0.5,0.9],0xe6e9ef,[0,2.4,0]);const d=part(g,'h',[2.1,PI/2.4],C.white,[0,3.6,0.4],[-1.1,0,0]);
+  part(g,'c',[0.04,0.04,1.4,6],C.metal,[0,4,1.1],[-1.1,0,0]);return g},
+ vicuna:o=>{const g=grp();const c=o.c||0xc98a4a,b=o.b||0xfff3e0;part(g,'s',[0.32,10,8],c,[0,0.95,0],null,[0.75,0.7,1.35]);part(g,'s',[0.25,10,8],b,[0,0.82,0],null,[0.7,0.5,1.2]);
+  part(g,'c',[0.08,0.1,0.75,8],c,[0,1.35,0.38],[0.45,0,0]);part(g,'s',[0.13,10,8],c,[0,1.72,0.55],null,[0.8,0.8,1.3]);[-1,1].forEach(s=>{part(g,'k',[0.04,0.16,6],c,[s*0.07,1.88,0.5]);part(g,'s',[0.025],C.black,[s*0.07,1.76,0.66])});
+  [[-0.14,-0.3],[0.14,-0.3],[-0.14,0.3],[0.14,0.3]].forEach(([x,z])=>part(g,'c',[0.035,0.03,0.7,6],c,[x,0.35,z]));if(o.wool)part(g,'s',[0.36,10,8],b,[0,1.02,-0.05],null,[0.8,0.75,1.3]);if(o.ribbon)part(g,'b',[0.2,0.08,0.05],0xe8394a,[0,1.9,0.55]);return g},
+ geyser:()=>{const g=grp();part(g,'c',[1.2,1.5,0.35,12],0xb8a48a,[0,0.17,0]);part(g,'c',[0.6,0.6,0.37,12],0x7ab8c8,[0,0.18,0]);const s=grp();s.name='smoke';g.add(s);
+  for(let i=0;i<6;i++)part(s,'s',[0.4+i*0.12,10,8],C.white,[Math.sin(i)*0.2,0.6+i*0.7,Math.cos(i)*0.2],null,null,{transparent:true,opacity:0.55-i*0.07});return g},
+ snowpeak:o=>{const g=grp();const r=o.r||14,h=o.h||22;part(g,'k',[r,h,10],o.c||0x8a6a5a,[0,h/2,0]);part(g,'k',[r*0.34,h*0.34,10],C.white,[0,h*0.83,0]);return g},
+ talksign:()=>{const g=grp();[-0.85,0.85].forEach(x=>part(g,'c',[0.06,0.06,2.2,8],C.woodD,[x,1.1,0]));part(g,'b',[2,1.4,0.1],C.white,[0,1.6,0]);
+  picture(g,1.8,1.2,TXT(['CHARLA','Historia de','los impuestos','19:00 h'],'#f4f1ea','#5a6070',0.3),[0,1.6,0.06]);return g},
+ saltflat:o=>{const g=grp();part(g,'c',[o.r||14,o.r||14,0.04,28],0xf6f3ec,[0,0.03,0],null,[1,1,0.6]);part(g,'c',[(o.r||14)*0.35,(o.r||14)*0.35,0.05,24],0x9fd8e8,[3,0.05,-1],null,[1.4,1,0.7]);return g}
+});
+REGIONS.push({id:'valpo',es:'Valparaíso',env:'out',b:[1440,1560,-58,44]},
+ {id:'casamer',es:'la casa de la tía',env:'in',b:[1073.4,1086.6,295.4,304.8]},
+ {id:'atacama',es:'el desierto de Atacama',env:'desert',b:[1740,1860,-58,44],ground:0xd9a074});
+[['valpo','Valparaíso','Valparaíso','valpo'],['once','La once','Die „Once“','casamer'],['caleta','La caleta','Der Fischerhafen','valpo'],['fonda','Fiestas Patrias','Die Nationalfeiertage','valpo'],
+ ['atacama','El desierto de Atacama','Die Atacama-Wüste','atacama'],['cielo','Las estrellas del sur','Die Sterne des Südens','atacama']].forEach(a=>Z(...a));
+const JAVI={ears:'dog',skin:0xc48a5a,hair:0x2a2230,shirt:0x2f6fd6,pants:0x4a4a6a,hat:'cap',hatc:0xe8394a};
+NPCDEF.push(
+ {id:'javi',name:'Javi',role:'el vecino',zone:'valpo',at:[1532,26,-PI/2],look:JAVI,lines:[['¡Hola!','Hallo!']]},
+ {id:'mercedes',name:'Tía Mercedes',role:'la tía',zone:'once',at:[1083.6,297.6,0],look:{ears:'cat',skin:0xf2dcc8,hair:0xeeeeee,long:true,shirt:0x2f6fd6,pants:0x5a3a2a,glasses:true,scarf:0xffd23f},lines:[['¡Hola!','Hallo!']]},
+ {id:'lucho',name:'Don Lucho',role:'el cocinero',zone:'caleta',at:[1488,31.4,PI],look:{ears:'bear',skin:0xa8784e,shirt:0xffffff,pants:0x2e3440,apron:0x2f6fd6,hat:'cap',hatc:0x2f6fd6},lines:[['¡Hola!','Hallo!']]},
+ {id:'cata',name:'Cata',role:'la bailarina',zone:'fonda',at:[1536,-21.5,-PI/2],look:{ears:'rabbit',skin:0xe8b88f,hair:0x3a2020,long:true,shirt:0xffffff,pants:0xd8282f,skirt:0xd8282f,sleeve:0xffffff,scarf:0xd8282f},lines:[['¡Hola!','Hallo!']]},
+ {id:'javi2',name:'Javi',role:'el vecino',zone:'fonda',at:[1530,-8,PI/2],look:JAVI,lines:[['¡Hola!','Hallo!']]},
+ {id:'amaru',name:'Amaru',role:'el guía',zone:'atacama',at:[1838,26,-PI/2],look:{ears:'none',skin:0xa8724a,hair:0x1a1420,shirt:0xe8a33a,pants:0x5a4a3a,hat:'flat',hatc:0x8a5a3a,scarf:0xe8394a},lines:[['¡Hola!','Hallo!']]},
+ {id:'carolina',name:'Carolina',role:'la astrónoma',zone:'cielo',at:[1792,-26,0],look:{ears:'fox',skin:0xa8724a,hair:0x1a1420,long:true,shirt:0x3f5e9e,pants:0x2e3440,glasses:true},lines:[['¡Hola!','Hallo!']]});
+// Flugziele (nach der Geschichte frei wählbar)
+var FLY={ciudad:{x:1250,z:28,r:PI,k:'la ciudad'},valpo:{x:1552,z:31,r:-PI/2,k:'Valparaíso'},atacama:{x:1850,z:26,r:-PI/2,k:'el desierto de Atacama'}};
+function buildWorld4(){
+ const P=(t,bg,fg)=>({t,bg:bg||'#2f3e6a',fg:fg||'#ffffff'});
+ // Flughafen-Schild in der Stadt
+ Z('ciudad','La ciudad','Die Stadt','ciudad');
+ O('post',1252,31.5,'el avión',{travel:'plane',mo:P('AEROPUERTO ✈','#2f6fd6'),r:0.25,h:2.6});
+ // ===== Valparaíso =====
+ Z('valpo','Valparaíso','Valparaíso','valpo');
+ ground(1500,-7,130,110,0xd6cfc2);rect(1500,22,124,7,0x7a7f8c,0.03);rect(1500,17.6,124,1.6,0xece6da,0.035);rect(1500,26.4,124,1.6,0xece6da,0.035);
+ rect(1500,37,124,13,0xbfc2c8,0.025);D('sea',1500,150,{mo:{w:420,d:210},raw:true});
+ // Hügel mit bunten Häusern
+ const HC=[0xffd23f,0xe8394a,0x5ab0ea,0x8fd36a,0xff9f40,0xb07ad8,0x3fc0b0,0xff8ab8,0xfdfdf8];
+ for(let r=0;r<7;r++)for(let i=0;i<16;i++){const x=1438+i*8.2+(r%2)*4,z=-52-r*8.5,y=r*3.4,h=4+((i*7+r*3)%3);if(r===0&&(i===3||i===4))continue;
+  D('building',x,z,{y,ry:0,mo:{w:6.6,d:6,h,wall:HC[(i*5+r*3)%HC.length],roof:[0xd9774f,0x8a8f9a,0x5f93dc][(i+r)%3],pots:false},rect:r===0?[6.6,6]:null,solid:r===0})}
+ D('hill',1500,-120,{mo:{r:90,c:0x9a8a6a,f:0.5},raw:true});
+ O('funicular',1466,-46,'el ascensor',{act:'subir',rect:[3.2,2.6],h:3,tag:'funicular'});
+ O('post',1478,-42,'el cerro',{mo:P('CERRO ALEGRE','#e8394a'),r:0.2,h:2.6});
+ O('mural',1500,-36,'el mural',{rect:[9,0.6],h:4.8});D('mural',1530,-40,{ry:-0.3,rect:[9,0.6]});
+ // Straße + Bus
+ O('micro',1548,22,'la micro,el pasaje',{ry:PI/2,rect:[8.6,2.5],h:3});D('micro',1472,22.6,{ry:-PI/2,rect:[8.6,2.5]});
+ O('post',1556,28.5,'el avión',{travel:'plane',mo:P('AEROPUERTO ✈','#2f6fd6'),r:0.25,h:2.6});
+ [[1448,16.6],[1490,16.6],[1520,16.6],[1458,-28],[1540,-30]].forEach(([x,z])=>D('farola',x,z,{r:0.3,lamp:true}));
+ [[1510,15.6],[1462,15.6]].forEach(([x,z])=>D('tree',x,z,{r:0.5,tree:true,mo:{c:0x5fb87a}}));
+ // Platz
+ D('fountain',1500,-14,{r:2.9});[[1492,-6],[1508,-6]].forEach(([x,z])=>D('bench',x,z,{ry:PI,rect:[1.8,0.6]}));
+ O('mobile',1508,-6.1,'el celular',{y:0.5,r:0.15,solid:false,h:1.2});
+ O('tees',1486,6,'la polera',{rect:[1.8,0.4],h:2.2});D('foldtable',1486,7.4,{mo:{cols:[0xe8394a,0x2f6fd6,0xffd54f]},rect:[1.6,0.9]});O('post',1481.5,7,'',{mo:P('POLERAS','#3fae5b'),r:0.2,h:2.6});
+ // Haus der Tante (blau) + Hund
+ Z('once','La once','Die „Once“','casamer');
+ O('building',1452,-20,'la casa',{mo:{w:9,d:7,h:6,wall:0x5ab0ea,roof:0xd9774f,door:0xffd23f,pots:true},rect:[9,7],h:7,front:true});
+ O('none',1452,-15.9,'la puerta,entrar',{door:{to:[1080,303.8,PI]},r:0.6,solid:false,h:2.6,tag:'door-casamer'});
+ O('dog',1455.6,-14.6,'el quiltro',{ry:-0.6,mo:{c:0x9a7a5a},r:0.4,h:1.2});
+ // Fischerhafen
+ Z('caleta','La caleta','Der Fischerhafen','valpo');
+ O('post',1462,32,'la caleta',{mo:P('CALETA PORTALES','#3f5e9e'),r:0.2,h:2.6});
+ D('pier',1456,44,{mo:{l:14},pad:[3,14,0.21]});
+ [[1466,52,0xe8394a],[1474,55,0xffd54f],[1448,56,0x3fae5b],[1482,51,0x2f6fd6],[1440,51,0xff9f40]].forEach(([x,z,c],i)=>D('boat',x,z,{ry:0.3*i,mo:{c},raw:true}));
+ D('rock',1478,41.6,{mo:{r:1.3,c:0x6a6460},r:1});O('sealion',1478,41.4,'el lobo marino',{y:0.75,ry:-0.4,r:0.2,solid:false,h:1.7});D('sealion',1471,42.4,{ry:0.6});
+ O('stall',1490,30,'la cocinería',{ry:PI,rect:[2.6,1.2],h:2.8});O('post',1494.2,29.6,'',{mo:P('COCINERÍA DON LUCHO','#d8282f'),r:0.2,h:2.6});
+ O('plate',1489.1,30.05,'la empanada de pino',{y:0.96,mo:{food:0xd9a35a},r:0.15,solid:false,h:1.3});
+ O('plate',1489.9,30.05,'la sopaipilla',{y:0.96,mo:{food:0xe8a33a},r:0.15,solid:false,h:1.3});
+ O('bowl',1490.6,30.05,'el pebre',{y:0.96,mo:{c:0xd8402a,n:6,r:0.05},r:0.15,solid:false,h:1.3});
+ O('glass',1491.2,30.1,'el mote con huesillo',{y:0.96,mo:{fill:0xe8b060},r:0.12,solid:false,h:1.3});
+ O('coins',1488.4,30.1,'la luca,pagar',{y:0.96,r:0.12,solid:false,h:1.2});
+ O('corn',1484.6,29.6,'el choclo',{r:0.4,h:1});O('crabbox',1495.8,32.8,'la jaiba',{r:0.4,h:0.9});
+ for(let i=0;i<3;i++){D('table',1486+i*3,26.4,{mo:{sq:true,w:1.2,d:0.8},rect:[1.2,0.8]});D('chair',1486+i*3,25.6,{r:0.2})}
+ // Fiestas Patrias
+ Z('fonda','Fiestas Patrias','Die Nationalfeiertage','valpo');
+ O('clflag',1524,-2,'las fiestas patrias',{r:0.15,h:3.6});[[1532,-2],[1540,-2],[1548,-2],[1556,-30],[1520,-30]].forEach(([x,z])=>D('clflag',x,z,{r:0.15}));
+ O('caseta',1551,-12,'la fonda',{ry:-PI/2,mo:{c:0xd8282f},rect:[5,6],h:3.6,front:true});D('caseta',1551,-22,{ry:-PI/2,mo:{c:0x2f4fb8},rect:[5,6]});D('caseta',1551,-2,{ry:-PI/2,mo:{c:0xfdfdf8},rect:[5,6]});
+ D('lanterns',1538,-12,{ry:PI/2,mo:{l:22}});
+ O('tablao',1532,-30,'la cueca,bailar',{act:'bailar',solid:false,r:2.5,h:1.4,pad:[8,5,0.4]});
+ O('basket',1539.4,-24.6,'el pañuelo',{y:0,mo:{},r:0.3,h:0.9});
+ O('standing',1544,-6,'el huaso',{ry:PI/2,mo:{look:{ears:'none',skin:0xd9a066,hair:0x2a2230,shirt:0xd8282f,pants:0x2e3440,hat:'flat',hatc:0xe8c88a,scarf:0xffffff}},r:0.4,h:2});
+ O('hatstand',1546,-3.6,'la chupalla',{r:0.3,h:2.2});
+ O('talksign',1520,-12,'fome',{rect:[2,0.3],h:2.6,ry:PI/2});
+ [[1490,-50,0xe8394a],[1510,-56,0x2f6fd6],[1526,-48,0xffd54f],[1470,-58,0x3fae5b]].forEach(([x,z,c],i)=>{if(i===0)O('kite',x,z,'el volantín',{y:6,mo:{c},r:0.2,solid:false,h:12});else D('kite',x,z,{y:6+i*2,mo:{c}})});
+ // ===== Haus der Tante (innen) =====
+ Z('once','La once','Die „Once“','casamer');
+ D('room',1080,300,{mo:{w:14,d:10,wall:0xe6f2ff,floor:0xc89a6a}});
+ O('none',1080,304.5,'la puerta',{door:{to:[1452,-14.2,0]},r:0.6,solid:false,h:2.4});
+ O('sofa',1075,297.4,'el living',{act:'sentarse',mo:{c:0x8a5ad6},rect:[2.2,0.9],h:1.3,face:[1075,300]});D('rug',1075,299.2,{});
+ O('crib',1074.6,301.8,'la guagua',{ry:PI/2,rect:[0.6,1],h:1.1});
+ O('fridge',1086,296.4,'el refrigerador',{rect:[0.85,0.7],h:2.1});
+ D('table',1081,300.6,{mo:{sq:true,w:1.6,d:1},rect:[1.6,1]});[[1080.3,299.7],[1081.7,299.7]].forEach(([x,z])=>D('chair',x,z,{r:0.2}));
+ O('kettle',1080.4,300.5,'el hervidor',{y:0.8,r:0.15,solid:false,h:1.2});
+ O('bowl',1081.4,300.4,'la frutilla',{y:0.8,mo:{c:0xe8394a,n:6,r:0.05},r:0.15,solid:false,h:1.2});
+ O('breadbasket',1080.9,301,'la marraqueta',{y:0.8,r:0.15,solid:false,h:1.2});
+ O('bowl',1081.6,300.95,'la palta',{y:0.8,mo:{c:0x7ab84a,n:3,r:0.08,sc:[1,0.8,1.3]},r:0.15,solid:false,h:1.2});
+ O('bowl',1080.2,301.1,'el durazno',{y:0.8,mo:{c:0xffa050,n:3,r:0.08},r:0.15,solid:false,h:1.2});
+ O('none',1081,300.6,'la once',{r:0.8,solid:false,h:1.4});
+ O('letter',1084,297.6,'la postal',{y:0.78,r:0.12,solid:false,h:1.2});D('table',1084,297.6,{mo:{w:0.7,d:0.5},r:0.3});
+ D('window',1079,295.6,{y:1.8});D('lamp',1086.4,302.8,{});D('plant',1073.6,296,{});
+ // ===== Atacama =====
+ Z('atacama','El desierto de Atacama','Die Atacama-Wüste','atacama');
+ ground(1800,-7,130,110,0xd9a074);rect(1800,32,124,5,0xc89a6a,0.03);
+ O('post',1846,29,'',{mo:P('SAN PEDRO DE ATACAMA','#8a5a3a'),r:0.2,h:2.6});
+ O('post',1855,30,'el avión',{travel:'plane',mo:P('AEROPUERTO ✈','#2f6fd6'),r:0.25,h:2.6});
+ D('snowpeak',1800,-110,{mo:{r:26,h:34},raw:true});
+ [[1752,-100,18,26,0x9a6a5a],[1850,-104,22,30,0x8a5a4a],[1772,-130,30,42,0x7a5a4e],[1830,-140,26,36,0x8a6a5a]].forEach(([x,z,r,h,c])=>D('snowpeak',x,z,{mo:{r,h,c},raw:true}));
+ O('none',1800,-54,'la cordillera',{r:1,solid:false,h:2});
+ O('sunscreen',1832,27.4,'el bloqueador',{y:0.02,r:0.12,solid:false,h:0.8});D('backpack',1832.6,27.8,{});
+ O('saltflat',1770,-14,'el salar',{mo:{r:16},solid:false,r:0,h:0.6});
+ O('vicuna',1786,6,'la vicuña',{ry:0.8,r:0.5,h:2.1});D('vicuna',1790,9,{ry:2.2,s:0.8});
+ O('vicuna',1812,14,'la llama',{ry:-1.2,mo:{c:0xf2ead8,b:0xffffff,wool:true,ribbon:true},r:0.5,h:2.2});
+ O('geyser',1760,-34,'el géiser',{r:1.4,h:4.2});D('geyser',1752,-26,{s:0.7,r:1});
+ O('rock',1806,-12,'el temblor',{mo:{r:1.2,c:0xa8704a},r:1,h:1.6});
+ for(let i=0;i<6;i++){D('cliff',1846+(i%2)*3,-40+i*6,{ry:-PI/2+(i%2)*0.2,rect:[6,2.5]})}O('none',1838,-22,'la quebrada',{r:1.5,solid:false,h:1.6});
+ [[1764,20],[1822,-2],[1778,30],[1840,8],[1760,0]].forEach(([x,z],i)=>D(i%2?'rock':'cactus',x,z,{r:0.5,mo:{r:0.9}}));
+ // Sternwarte
+ Z('cielo','Las estrellas del sur','Die Sterne des Südens','atacama');
+ O('antenna',1800,-36,'la antena',{r:1,h:4.8});[[1810,-40],[1790,-42],[1820,-30],[1780,-32],[1830,-44]].forEach(([x,z])=>D('antenna',x,z,{r:1,ry:0.3}));
+ D('observatory',1770,-46,{r:3.2});
+ O('viewpoint',1790,-16,'la Vía Láctea,el hemisferio,austral,despejado',{rect:[4,2.5],h:1.6,pad:[4,2.5,0.3]});
+ O('telescope',1796,-22,'la Cruz del Sur,la constelación',{r:0.4,h:1.8});
+ O('letter',1786.4,-19.6,'la postal',{y:0.32,r:0.12,solid:false,h:1});
+}
+}
+
 // ===== Staffel 2: „La ciudad del río“ – Alltagswortschatz B1/B2 =====
 // Neue Schrittart: {talk:'npc',lines:[…],ask:{q:[es,de],opts:[[es,de],…],re:[es,de]}} – nach dem Gespräch wählst du eine Antwort.
 const STORY2=[
@@ -3149,7 +3525,7 @@ const STORY=[
     ['Ahora entiendes el [misterio]. Al [amanecer] volveré a volar.','Jetzt verstehst du das Geheimnis. Bei Tagesanbruch fliege ich wieder los.'],
     ['Y tú… ya puedes leer «El [principito=el principito]» en español.','Und du … kannst jetzt „Der kleine Prinz" auf Spanisch lesen.']]}],
   diary:['He vuelto al desierto. Esta noche las estrellas suenan como un cascabel, como una risa. Una de ellas ríe para mí. El último regalo de la abuela era el séptimo dibujo. Ahora entiendo el misterio… y ya puedo leer «El principito».','Ich bin in die Wüste zurückgekehrt. Heute Nacht klingen die Sterne wie ein Glöckchen, wie ein Lachen. Einer von ihnen lacht für mich. Omas letztes Geschenk war die siebte Zeichnung. Jetzt verstehe ich das Geheimnis … und ich kann „Der kleine Prinz" lesen.']},
-].concat(STORY2);
+].concat(STORY2,STORY3);
 // Kurze Sätze
 // Kurze Sätze, wenn eine Figur gerade nichts mit der Geschichte zu tun hat
 const IDLE={gomez:['¡Buenos días! Toby y yo paseamos por la plaza.','Guten Morgen! Toby und ich gehen über den Platz.'],rosa:['¡Fruta fresca del día!','Frisches Obst vom Tag!'],tomas:['¿Un café? Hoy hace un día precioso.','Einen Kaffee? Heute ist ein herrlicher Tag.'],
@@ -3161,17 +3537,20 @@ const IDLE={gomez:['¡Buenos días! Toby y yo paseamos por la plaza.','Guten Mor
  pablo:['Hoy la bandera está verde.','Heute ist die Flagge grün.'],ramon:['El mar da y el mar quita.','Das Meer gibt, und das Meer nimmt.'],faustino:['La luz del faro nunca duerme.','Das Licht des Leuchtturms schläft nie.'],
  ernesto:['Próxima estación… ¡ya lo verá!','Nächster Halt … Sie werden schon sehen!'],nuria:['El sendero empieza aquí. ¡Buen camino!','Der Wanderweg beginnt hier. Gute Wanderung!'],andres:['Aquí arriba se respira mejor.','Hier oben atmet man besser.']};
 // Episoden automatisch nummerieren
-{let n=1,m=1;STORY.forEach(c=>{if(c.season===2)c.num='Temporada 2 · Episodio '+(m++);else if(c.id!=='prologo'&&c.id!=='epilogo')c.num='Episodio '+(n++)})}
-Object.assign(IDLE,IDLE2);
+{let n=1,m=1,o=1;STORY.forEach(c=>{if(c.season===3)c.num='Temporada 3 · Episodio '+(o++);else if(c.season===2)c.num='Temporada 2 · Episodio '+(m++);else if(c.id!=='prologo'&&c.id!=='epilogo')c.num='Episodio '+(n++)})}
+Object.assign(IDLE,IDLE2,IDLE3);
 const IX=id=>STORY.findIndex(c=>c.id===id);
 // Wann welche Region / Tür offen ist (Index der Episode, in der man zum ersten Mal hinkommt)
 const UNLOCK={pueblo:IX('plaza'),panaderia:IX('panaderia'),farmacia:IX('panaderia')+1,biblioteca:IX('biblioteca'),colegio:IX('colegio'),bar:IX('bar'),feria:IX('feria'),costa:IX('bus'),campo:IX('campo'),tren:IX('estacion'),montana:IX('tren'),desierto:IX('cima'),b612:IX('observatorio'),rey:IX('rosa'),vanidoso:IX('rey'),bebedor:IX('vanidoso'),negocios:IX('vanidoso'),farolero:IX('negocios'),geografo:IX('farolero'),
  ciudad:IX('s2llegada'),piso:IX('s2piso'),super:IX('s2super'),ayto:IX('s2ayto'),banco:IX('s2banco'),libreria:IX('s2entrevista'),metro:IX('s2metro'),salud:IX('s2salud'),ropa:IX('s2ropa'),gym:IX('s2gym'),radio:IX('s2radio'),comisaria:IX('s2comisaria'),civico:IX('s2reunion')};
+if(CL_ON)Object.assign(UNLOCK,{valpo:IX('s3valpo'),casamer:IX('s3once'),atacama:IX('s3atacama')});
 // Alte Spielstände (vor der Erweiterung) auf die neuen Episoden umrechnen
 const OLD_IDS=['prologo','plaza','mercado','cafe','panaderia','parque','biblioteca','bus','campo','granja','zorro','estacion','desierto','pozo','observatorio','b612','rosa','rey','vanidoso','negocios','farolero','geografo','epilogo'];
-function migrateStory(st){if(!st)return st;if(st.v!==3&&st.v!==4){const id=OLD_IDS[Math.min(st.ch||0,OLD_IDS.length-1)];const mid=OLD_IDS[Math.min(st.max==null?st.ch||0:st.max,OLD_IDS.length-1)];
+function migrateStory(st){if(!st)return st;if(st.v!==3&&st.v!==4&&st.v!==5){const id=OLD_IDS[Math.min(st.ch||0,OLD_IDS.length-1)];const mid=OLD_IDS[Math.min(st.max==null?st.ch||0:st.max,OLD_IDS.length-1)];
  st.ch=IX(id);st.max=IX(mid);if(id==='campo'&&st.step>0)st.step++;st.v=3}
- if(st.v===3){if(st.fin){st.fin=false;st.ch=IX('s2llegada');st.step=0;st.max=st.ch;st.needStart=true}st.v=4}return st}
+ if(st.v===3){if(st.fin){st.fin=false;st.ch=IX('s2llegada');st.step=0;st.max=st.ch;st.needStart=true}st.v=4}
+ // Staffel 3 (Chile): wer Staffel 2 schon beendet hat, macht dort weiter
+ if(st.v===4&&CL_ON){if(st.fin){st.fin=false;st.ch=IX('s3valpo');st.step=0;st.max=st.ch;st.needStart=true}st.v=5}return st}
 
 // Oberfläche in der Muttersprache: [de, es, en, fr, pt, it]
 const UI={
@@ -3398,6 +3777,57 @@ const SIGNS={
 // Deutsche Grundform, wenn die erste Bedeutung im Glossar nicht passt
 const DEFIX={};
 
+// Tägliche Wiederholung: Serie, Tagesziel, Statistik  [de, es, en, fr, pt, it]
+Object.assign(UI,{
+ srsTab:['Wiederholen','Repasar','Review','Réviser','Revisar','Ripassare'],
+ dailyT:['Tägliche Runde','Repaso diario','Daily review','Révision du jour','Revisão diária','Ripasso quotidiano'],
+ streak:['{n} Tage in Folge','{n} días seguidos','{n}-day streak','{n} jours d’affilée','{n} dias seguidos','{n} giorni di fila'],
+ streak1:['1 Tag','1 día','1 day','1 jour','1 dia','1 giorno'],
+ today:['heute {a} / {b} Wörter','hoy {a} / {b} palabras','today {a} / {b} words','aujourd’hui {a} / {b} mots','hoje {a} / {b} palavras','oggi {a} / {b} parole'],
+ dueNow:['{n} fällig','{n} pendientes','{n} due','{n} à revoir','{n} para revisar','{n} da ripassare'],
+ dueTom:['morgen fällig: {n}','para mañana: {n}','due tomorrow: {n}','pour demain : {n}','para amanhã: {n}','per domani: {n}'],
+ streakL:['Tage in Folge','días seguidos','day streak','jours d’affilée','dias seguidos','giorni di fila'],
+ todayL:['heute geübt','repasadas hoy','reviewed today','révisés aujourd’hui','revisadas hoje','ripassate oggi'],
+ dueL:['jetzt fällig','pendientes ahora','due now','à revoir','para revisar','da ripassare'],
+ more5:['Noch 5 Wörter','5 palabras más','5 more words','Encore 5 mots','Mais 5 palavras','Altre 5 parole'],
+ last14:['Letzte 14 Tage','Últimos 14 días','Last 14 days','14 derniers jours','Últimos 14 dias','Ultimi 14 giorni'],
+ boxesT:['Wie gut sitzen deine Wörter?','¿Qué tal te sabes las palabras?','How well do you know your words?','Tes mots sont-ils bien ancrés ?','Quão bem você sabe as palavras?','Quanto bene conosci le parole?'],
+ bx0:['neu','nuevas','new','nouveaux','novas','nuove'],
+ bx1:['am Lernen','aprendiendo','learning','en cours','aprendendo','in corso'],
+ bx2:['sicher','seguras','solid','acquis','firmes','sicure'],
+ bx3:['gemeistert','dominadas','mastered','maîtrisés','dominadas','padroneggiate'],
+ hard:['Schwierige Wörter','Palabras difíciles','Tricky words','Mots difficiles','Palavras difíceis','Parole difficili'],
+ hardBtn:['Üben','Practicar','Practise','S’entraîner','Praticar','Esercitati'],
+ goalDone:['Tagesziel geschafft! 🔥','¡Objetivo del día cumplido! 🔥','Daily goal reached! 🔥','Objectif du jour atteint ! 🔥','Meta do dia cumprida! 🔥','Obiettivo del giorno raggiunto! 🔥'],
+ srsIntro:['Jedes Wort kommt in wachsenden Abständen wieder: nach 10 Minuten, dann nach 1, 3, 7, 16, 35 und 90 Tagen. Ein paar Minuten am Tag reichen – das Tagesziel sind 15 Wörter.',
+  'Cada palabra vuelve en intervalos crecientes: a los 10 minutos y luego a 1, 3, 7, 16, 35 y 90 días. Bastan unos minutos al día: el objetivo diario son 15 palabras.',
+  'Each word comes back at growing intervals: after 10 minutes, then after 1, 3, 7, 16, 35 and 90 days. A few minutes a day is enough – the daily goal is 15 words.',
+  'Chaque mot revient à intervalles croissants : après 10 minutes, puis après 1, 3, 7, 16, 35 et 90 jours. Quelques minutes par jour suffisent – l’objectif quotidien est de 15 mots.',
+  'Cada palavra volta em intervalos crescentes: depois de 10 minutos e depois de 1, 3, 7, 16, 35 e 90 dias. Alguns minutos por dia bastam – a meta diária é de 15 palavras.',
+  'Ogni parola torna a intervalli crescenti: dopo 10 minuti, poi dopo 1, 3, 7, 16, 35 e 90 giorni. Bastano pochi minuti al giorno: l’obiettivo quotidiano è di 15 parole.'],
+});
+Object.assign(UI,{
+ linkCopy:['Link fürs andere Gerät kopieren','Copiar enlace para otro dispositivo','Copy link for another device','Copier le lien pour un autre appareil','Copiar link para outro dispositivo','Copia il link per un altro dispositivo'],
+ linkText:['Schick dir den Link (z. B. per Nachricht) und öffne ihn auf dem Handy oder Laptop – dort geht es genau an dieser Stelle weiter.','Envíate el enlace (por ejemplo, por mensaje) y ábrelo en el móvil o el portátil: seguirás justo aquí.','Send yourself the link (e.g. by message) and open it on your phone or laptop – you’ll continue right here.','Envoie-toi le lien (par message, par exemple) et ouvre-le sur ton téléphone ou ton ordinateur : tu reprendras exactement ici.','Envie o link para você (por mensagem, por exemplo) e abra no celular ou no notebook: você continua exatamente daqui.','Mandati il link (per esempio via messaggio) e aprilo sul telefono o sul portatile: riprenderai esattamente da qui.'],
+ linkFound:['Spielstand aus dem Link','Partida del enlace','Saved game from the link','Partie depuis le lien','Jogo salvo do link','Partita dal link'],
+ linkAsk:['Willst du damit weiterspielen? Dein bisheriger Spielstand in dieser Sprache auf diesem Gerät wird ersetzt.','¿Quieres seguir con ella? Tu partida actual en este idioma en este dispositivo se sustituirá.','Do you want to continue with it? Your current game in this language on this device will be replaced.','Veux-tu continuer avec elle ? Ta partie actuelle dans cette langue sur cet appareil sera remplacée.','Quer continuar com ele? Seu jogo atual neste idioma neste dispositivo será substituído.','Vuoi continuare con questa? La tua partita attuale in questa lingua su questo dispositivo verrà sostituita.'],
+ linkYes:['Ja, weiterspielen','Sí, seguir','Yes, continue','Oui, continuer','Sim, continuar','Sì, continua'],
+ linkNo:['Nein, danke','No, gracias','No, thanks','Non, merci','Não, obrigado','No, grazie'],
+});
+// Staffel 3 (Chile)
+Object.assign(UI,{
+ s3teaser:['Und jetzt: <b>Staffel 3</b> – eine Reise nach Chile, zur kleinen Schwester deiner Oma. Valparaíso, die Atacama-Wüste und rund 60 Wörter chilenisches Spanisch.','Y ahora: <b>temporada 3</b>, un viaje a Chile, donde vive la hermana pequeña de tu abuela. Valparaíso, el desierto de Atacama y unas 60 palabras del español de Chile.','And now: <b>season 3</b> – a trip to Chile to visit your grandmother’s little sister. Valparaíso, the Atacama Desert and around 60 words of Chilean Spanish.','Et maintenant : <b>saison 3</b> – un voyage au Chili, chez la petite sœur de ta grand-mère. Valparaíso, le désert d’Atacama et une soixantaine de mots d’espagnol du Chili.','E agora: <b>temporada 3</b> – uma viagem ao Chile, para visitar a irmã mais nova da sua avó. Valparaíso, o deserto do Atacama e umas 60 palavras do espanhol chileno.','E ora: <b>stagione 3</b> – un viaggio in Cile, dalla sorella minore di tua nonna. Valparaíso, il deserto di Atacama e circa 60 parole di spagnolo cileno.'],
+ s3start:['Staffel 3 beginnen','Empezar la temporada 3','Start season 3','Commencer la saison 3','Começar a temporada 3','Inizia la stagione 3'],
+ s3endDe:['Ende der dritten Staffel','Fin de la tercera temporada','End of season three','Fin de la troisième saison','Fim da terceira temporada','Fine della terza stagione'],
+});
+Object.assign(TPH,{
+ season3:['Staffel 3','Temporada 3','Season 3','Saison 3','Temporada 3','Stagione 3'],
+ s3end:['Ende der dritten Staffel','Fin de la temporada 3','End of season 3','Fin de la saison 3','Fim da temporada 3','Fine della stagione 3'],
+ 'reg.valpo':['Valparaíso','Valparaíso','Valparaíso','Valparaíso','Valparaíso','Valparaíso'],
+ 'reg.casamer':['Das Haus der Tante','La casa de la tía','Auntie’s house','La maison de la tante','A casa da tia','La casa della zia'],
+ 'reg.atacama':['Die Atacama-Wüste','El desierto de Atacama','The Atacama Desert','Le désert d’Atacama','O deserto do Atacama','Il deserto di Atacama'],
+});
+
 // Sprachdaten: Kern (es, de) + nachgeladene Pakete aus lang/xx.js (window.LP)
 const W={};
 const TXD={"es":{"prologo.insp":"Inspiración: los pueblos blancos de Andalucía como Frigiliana – casas blancas, puertas azules, macetas con geranios.","plaza.insp":"Inspiración: las plazas de los pueblos andaluces, con fuentes, bancos y naranjos.","mercado.insp":"Inspiración: el Mercado Central de Valencia – puestos de fruta y verdura muy juntos.","cafe.insp":"Inspiración: las cafeterías con terraza de las plazas andaluzas.","panaderia.insp":"Inspiración: pequeñas panaderías de pueblo con horno de leña.","parque.insp":"Inspiración: la Rosaleda del parque del Retiro de Madrid, creada en 1915 por el jardinero Cecilio Rodríguez.","biblioteca.insp":"Inspiración: pequeñas bibliotecas municipales con sala de lectura.","colegio.insp":"Inspiración: las pequeñas escuelas de pueblo de Andalucía – pizarra, pupitres de madera y una campana para el recreo.","bar.insp":"Inspiración: los bares de tapas de Granada – allí con cada bebida te dan una tapa gratis.","feria.insp":"Inspiración: la Feria de Abril de Sevilla – una portada enorme de luces, calles de albero amarillo, casetas y miles de farolillos.","bus.insp":"Inspiración: los autobuses interurbanos que unen los pueblos de España.","playa.insp":"Inspiración: Nerja, en la Costa del Sol – con el Balcón de Europa, un mirador sobre el Mediterráneo, palmeras en el paseo y pequeñas calas.","puerto.insp":"Inspiración: los pequeños puertos pesqueros de la costa andaluza – barcas de madera de colores, redes en el muelle, gaviotas.","faro.insp":"Inspiración: los faros rojos y blancos de la costa mediterránea española, que vigilan las rocas por la noche.","campo.insp":"Inspiración: La Mancha – campos de trigo y los molinos blancos de Consuegra en el cerro Calderico.","granja.insp":"Inspiración: las granjas de Castilla con ovejas, gallinas y prados.","zorro.insp":"Al día siguiente, a la misma hora.","estacion.insp":"Inspiración: las pequeñas estaciones rurales de La Mancha.","tren.insp":"Inspiración: los trenes regionales de Andalucía – entre olivares y túneles hasta el pie de Sierra Nevada.","montana.insp":"Inspiración: Sierra Nevada, cerca de Granada – senderos, pinares, cascadas con el deshielo, cabras montesas y cabañas.","cima.insp":"El principito, capítulo XIX: el principito sube a una montaña muy alta. Solo ve rocas puntiagudas, grita «¡Buenos días!» y solo responde el eco. Modelo para la cima: el Mulhacén, con 3479 m el pico más alto de la península ibérica.","desierto.insp":"Inspiración: el desierto de Tabernas, en Almería – el único desierto de Europa.","pozo.insp":"Inspiración: las ramblas y laderas de arcilla del desierto de Tabernas con la luz del atardecer.","observatorio.insp":"Inspiración: el observatorio de Calar Alto, en la Sierra de los Filabres, a más de 2000 m, al norte del desierto de Tabernas.","b612.insp":"Inspiración: el paisaje volcánico de Timanfaya, en Lanzarote – lava, tierra roja y negra.","rosa.insp":"La rosa del principito – orgullosa, frágil y única.","rey.insp":"El primer planeta: un rey sin súbditos.","vanidoso.insp":"Dos planetas pequeños, dos habitantes extraños.","negocios.insp":"Un planeta lleno de números.","farolero.insp":"El planeta más pequeño: aquí un día dura un minuto.","geografo.insp":"Un sabio que solo conoce el mundo por los libros.","epilogo.insp":"De vuelta en el desierto, bajo el cielo estrellado de Almería.","s2llegada.insp":"Temporada 2 – inspiración: una gran ciudad española junto a un río, como Valencia con su parque en el antiguo cauce del Turia, además de los edificios antiguos y las avenidas de Madrid.","s2piso.insp":"Inspiración: los típicos pisos antiguos españoles – techos altos, balcón, un ascensor viejo y una casera que lo sabe todo.","s2mudanza.insp":"Una mudanza en España: cajas, muebles para montar – y un compañero de piso con destornillador.","s2super.insp":"Inspiración: los supermercados de barrio españoles – ofertas, marcas blancas, congeladores y la cola de la caja.","s2ayto.insp":"Inspiración: el empadronamiento – quien se muda en España se inscribe en el ayuntamiento de su municipio, normalmente con cita previa.","s2banco.insp":"Abrir una cuenta: tarjeta, PIN, comisiones – las palabras que necesitas para cualquier conversación en el banco.","s2entrevista.insp":"Inspiración: las pequeñas librerías independientes de los cascos antiguos españoles, con escaparate, mesa de lectura y notas de recomendación.","s2trabajo.insp":"El primer día de trabajo: tareas, compañeros, clientes – y el primer error.","s2metro.insp":"Inspiración: el metro de Madrid y Valencia – máquinas, tornos, escaleras mecánicas, planos de líneas y trenes llenos en hora punta.","s2salud.insp":"Inspiración: el centro de salud español – la consulta de medicina de familia del barrio, con tarjeta sanitaria, sala de espera y receta.","s2ropa.insp":"Inspiración: las tiendas de moda de las calles comerciales españolas – tallas, probadores, rebajas en enero y julio.","s2gym.insp":"El cuerpo en otro idioma: espalda, rodillas, hombros – aprendido en el gimnasio del barrio.","s2cena.insp":"Una cena con amigos en España: tarde, ruidosa, cariñosa – y con muchas palabras de sentimientos.","s2noticias.insp":"Un problema típico de las grandes ciudades: la subida de los alquileres amenaza a las tiendas pequeñas de los barrios antiguos.","s2radio.insp":"Inspiración: las radios locales y los periódicos de barrio españoles, que dan voz a las campañas vecinales.","s2rio.insp":"Inspiración: el Jardín del Turia de Valencia – un parque en el antiguo cauce del río, con carriles bici, árboles y puentes.","s2comisaria.insp":"Algo que ojalá nunca necesites, pero que deberías entender: poner una denuncia en la policía.","s2reunion.insp":"Inspiración: las asociaciones de vecinos españolas, que se reúnen en el centro cívico para debatir y votar.","s2fiesta.insp":"Inspiración: las ferias del libro y el Día del Libro, el 23 de abril, cuando en España se venden y firman libros en calles y plazas.","s2fin.insp":"El final de la segunda temporada: palabras para mirar atrás y adelante – los conectores que sostienen las frases de nivel B2."},"de":{"prologo.s0.say":"So müde! Es ist acht Uhr.","prologo.s1.say":"Dieses T-Shirt gefällt mir.","prologo.s3.say":"Ein Hut? Nein … das ist eine Boa, die einen Elefanten frisst!","plaza.s2.say":"Es riecht nach Orangen.","plaza.s3.say":"Von hier aus sieht man das ganze Dorf.","plaza.s5.say":"Da ist ein Zettel: „Rosa hat etwas für dich. — Markt“.","cafe.s3.say":"Lecker!","panaderia.s3.say":"Mmm, es ist noch warm!","parque.s3.say":"Was für ein Duft!","parque.s4.say":"Eine Raupe. Eines Tages wird sie ein Schmetterling.","parque.s6.say":"Sie ist anders als alle anderen. Darunter liegt ein Zettel …","biblioteca.s2.say":"Hier ist es nicht …","biblioteca.s3.say":"Es ist „Der kleine Prinz“. Eine Seite ist markiert: der Asteroid B 612.","biblioteca.s4.say":"Ein sehr kleiner Planet … der Asteroid B 612!","colegio.s2.say":"Ein Hut? Nein … das ist die Boa aus dem Buch!","colegio.s3.say":"Ich zeichne ein Schaf … in einer Kiste.","colegio.s4.say":"Hier steht ein Name: „Carmen, 1962“.","colegio.s5.say":"Vier bunte Planeten. Wie im Buch!","colegio.s6.say":"Ring, ring! Die Schüler rennen hinaus.","bar.s2.say":"Mit Zwiebeln! Wie bei Oma.","bar.s3.say":"Kalt und frisch. Perfekt im Sommer!","bar.s5.say":"Tapas sind zum Teilen da.","bar.s6.say":"Da steht etwas: „Feria – Mitternacht“.","feria.s1.say":"Wie schön! Es sieht aus wie aus Sternen gemacht.","feria.s3.say":"Drinnen wird gesungen und gegessen. Was für eine Stimmung!","feria.s5.say":"Eins, zwei, drei … olé!","feria.s6.say":"Schön warm!","feria.s7.say":"Von oben sieht man das Dorf … und in der Ferne das Meer.","bus.s3.say":"Olivenbäume, Berge … und ganz hinten das Meer!","playa.s0.say":"Das Meer! So blau hatte ich es noch nie gesehen.","playa.s2.say":"Grün: Man darf schwimmen!","playa.s3.say":"Wie schön frisch!","playa.s4.say":"Wenn man hineinhorcht, rauscht das Meer.","playa.s5.say":"Sie hat vier Türme und eine Fahne.","playa.s6.say":"Eine Möwe. Sie will mein Brötchen!","puerto.s2.say":"Es ist sehr schwer … und riecht nach Fisch!","puerto.s4.say":"Ein altes Floß aus Baumstämmen.","puerto.s5.say":"Nichts … Man braucht Geduld.","puerto.s6.say":"In der Ferne sieht man eine kleine Insel.","faro.s2.say":"Hundertzwanzig Stufen … puh!","faro.s3.say":"Dort berühren sich Meer und Himmel.","faro.s4.say":"Die Nadel zeigt nach Norden … aufs Land.","campo.s1.say":"Sie sieht aus wie ein Riese!","campo.s2.say":"Alles ist golden.","granja.s2.say":"Es sieht aus wie das Schaf in der Kiste.","granja.s3.say":"Ein Huhn, ein Ei … und Vorsicht vor dem Fuchs!","zorro.s1.say":"…","estacion.s3.say":"Er hat ein Etikett: „Sierra Nevada“.","tren.s2.say":"Olivenbäume, Olivenbäume und noch mehr Olivenbäume … und dahinter Berge mit Schnee.","tren.s3.say":"Wie dunkel! … Und wieder Licht.","tren.s4.say":"Wagen Nummer drei. Hier ist mein Platz.","montana.s2.say":"Der Schnee schmilzt und das Wasser stürzt mit Wucht herab.","montana.s3.say":"Ziegen! Sie springen von Fels zu Fels.","montana.s4.say":"Puh! Langsam … Schritt für Schritt.","montana.s5.say":"Von hier aus sieht man das ganze Tal.","montana.s6.say":"Wie kalt! Und das im Sommer …","cima.s0.say":"Mulhacén: 3479 Meter. Der höchste Gipfel der Halbinsel!","cima.s2.say":"Er fliegt furchtlos über die Felsen.","cima.s4.say":"„… Tag … Tag …“ Das Echo wiederholt nur, was man sagt.","desierto.s0.say":"Sand, Sand und noch mehr Sand.","pozo.s0.say":"Die Rolle klingt wie ein Lied. Und im Eimer … eine Zeichnung!","b612.s0.say":"Ich bin auf dem Asteroiden B 612!","b612.s2.say":"Man kann nie wissen … ich fege ihn auch.","b612.s3.say":"Wenn ich ihn nicht ausreiße, wächst ein riesiger Affenbrotbaum.","b612.s5.say":"Wenn man traurig ist, liebt man Sonnenuntergänge.","rey.s1.say":"Er bedeckt den ganzen Planeten!","vanidoso.s4.say":"Manche sind voll …","vanidoso.s5.say":"… und andere sind leer.","negocios.s1.say":"Nur Zahlen …","negocios.s2.say":"Noch mehr Zettel mit noch mehr Zahlen.","negocios.s3.say":"Ein Stern gehört niemandem.","farolero.s2.say":"Eine Minute … und schon ist wieder Nacht.","geografo.s2.say":"Ich schreibe: „Eine Rose. Vergänglich … und einzigartig.“","s2llegada.s0.say":"Flussviertel … meine Straße ist in der Nähe der Allee.","s2llegada.s2.say":"Hup, hup! Keiner bewegt sich.","s2llegada.s4.say":"Zuerst schaue ich nach links … und dann nach rechts.","s2llegada.s6.say":"Nummer 12. Hier ist es!","s2piso.s1.say":"Was für ein alter Aufzug! Er macht Lärm.","s2piso.s3.say":"Ein alter Heizkörper. Er ist warm.","s2piso.s4.say":"„LEO“. Mein Mitbewohner.","s2piso.s5.say":"Ein Jahresvertrag. Alles scheint in Ordnung.","s2piso.s6.say":"Geschafft. Ich habe eine Wohnung!","s2mudanza.s1.say":"Ist die schwer! Das sind … alle meine Bücher.","s2mudanza.s3.say":"Schritt eins, Schritt zwei … warum bleibt eine Schraube übrig?","s2mudanza.s4.say":"Fertig! Ein bisschen schief, aber fertig.","s2mudanza.s5.say":"Die Hut-Zeichnung … wohnt jetzt hier.","s2super.s3.say":"Zwei zum Preis von einem beim Öl!","s2super.s4.say":"Die Eigenmarke ist billiger … und riecht genauso.","s2super.s5.say":"Läuft morgen ab. Ich nehme lieber eine andere.","s2super.s7.say":"Lange Schlange … Geduld.","s2ayto.s1.say":"Nummer 47. Sie sind bei 31 …","s2ayto.s4.say":"Name, Adresse, Geburtsdatum …","s2ayto.s8.say":"„Meldebescheinigung“. Jetzt bin ich offiziell Einwohner!","s2banco.s2.say":"Vier Ziffern. Die verrate ich niemandem.","s2banco.s4.say":"Fünfzig Euro … ohne Gebühr.","s2banco.s5.say":"„Heute sparen, morgen träumen.“","s2banco.s6.say":"Wenn ich weniger ausgebe, als ich verdiene, kann ich sparen.","s2entrevista.s0.say":"„Der kleine Prinz“ mitten im Schaufenster!","s2entrevista.s2.say":"„Buchhändler/in gesucht. Teilzeitstelle.“","s2trabajo.s3.say":"Oje! Ich habe mich vertan: Das ist Lyrik, nicht Kochen.","s2trabajo.s5.say":"Ein Fünf-Minuten-Kaffee.","s2metro.s2.say":"Ein ganzer Monat für zwanzig Euro.","s2metro.s3.say":"Piep! Ich bin drin.","s2metro.s6.say":"So viele Leute! Es ist Stoßzeit.","s2metro.s7.say":"Entschuldigung … Entschuldigung … nicht drängeln, meine Dame!","s2salud.s2.say":"Sprechzimmer 3, um Viertel nach neun.","s2salud.s5.say":"Siebenunddreißig Komma acht.","s2ropa.s1.say":"Dreißig Prozent Rabatt!","s2ropa.s6.say":"Er steht mir … sehr gut!","s2gym.s4.say":"Die Beine, der Rücken … autsch!","s2gym.s6.say":"Wie ich schwitze!","s2gym.s7.say":"Puh! Was für eine Anstrengung …","s2cena.s0.say":"„Ich lade dich am Samstag zum Abendessen ein – Leo“.","s2cena.s1.say":"Tortilla, Salat und Brot. Wie im Dorf!","s2cena.s4.say":"Oma Carmen auf der Feria. Eine kostbare Erinnerung.","s2cena.s6.say":"Auf die neuen Freunde … und auf die alten! Prost!","s2noticias.s1.say":"„Mieterhöhung: fünfzig Prozent mehr ab Januar.“","s2noticias.s2.say":"Ausgaben: viele. Einnahmen: wenige.","s2noticias.s3.say":"Mit diesem Budget kommen wir nicht hin.","s2noticias.s4.say":"„Krise der Läden im Viertel“.","s2noticias.s6.say":"Noch nicht. Noch nicht.","s2radio.s1.say":"Wenn es rot ist: Ruhe!","s2radio.s3.say":"Hallo an alle Hörerinnen und Hörer …","s2radio.s4.say":"„Ich kaufe alle meine Bücher dort! Sie muss gerettet werden!“","s2radio.s5.say":"„Rettet El Asteroide“.","s2radio.s6.say":"Hundert Likes in zehn Minuten.","s2rio.s2.say":"Flaschen, Dosen … wie schade!","s2rio.s5.say":"Recyceln ist leicht, wenn man die Farben kennt.","s2rio.s6.say":"Er läuft mit Sonnenenergie.","s2comisaria.s3.say":"Groß, rote Mütze, grüner Rucksack …","s2comisaria.s5.say":"Der Mülleimer auf der Brücke!","s2reunion.s2.say":"„Das ist eine geniale Idee!“ – „Das ist zu viel Arbeit!“","s2reunion.s3.say":"Vorteile: Das Viertel hält zusammen, wir verkaufen Bücher.","s2reunion.s4.say":"Nachteile: viel Arbeit – und wenn es regnet?","s2reunion.s7.say":"Die Mehrheit stimmt mit Ja! Es gibt ein Bücherfest.","s2fiesta.s0.say":"„Bücherfest – Flussviertel“.","s2fiesta.s1.say":"Eintritt frei. Es kommen unglaublich viele Leute!","s2fiesta.s4.say":"Danke, dass ihr alle gekommen seid …","s2fiesta.s5.say":"Sie klatschen, lachen … alle sind da!","s2fin.s2.say":"Mein Viertel. Mein Zuhause.","cap0":"Die Boa und der Elefant","cap1":"Die Panne und das Schaf","cap2":"Das Flugzeug","cap3":"Der Asteroid B 612","cap4":"Die Affenbrotbäume","cap5":"Die Sonnenuntergänge","cap6":"Die Dornen","cap7":"Die Rose","cap8":"Der Aufbruch","cap9":"Der König","cap10":"Der Eitle","cap11":"Der Säufer","cap12":"Der Geschäftsmann","cap13":"Der Laternenanzünder","cap14":"Der Geograph","cap15":"Die Erde","cap16":"Die Schlange","cap17":"Die Wüstenblume","cap18":"Das Echo","cap19":"Der Rosengarten","cap20":"Der Fuchs","cap21":"Der Weichensteller","cap22":"Der Händler","cap23":"Der Brunnen in der Wüste","cap24":"Das Wasser aus dem Brunnen","cap25":"Die Schlange und die Mauer","cap26":"Sechs Jahre später"}};
@@ -3562,7 +3992,7 @@ function applyLang(){
  DRAWINGS.forEach((x,i)=>{if(!x)return;const a=x.es,b=x.de;x.es=segIn('draw'+i,a,b,LT);x.de=segIn('draw'+i,a,b,NL)});
  for(let i=0;i<CHAPTERS.length;i++)CHAPTERS[i]=segIn('cap'+i,CHAPTERS[i],'',NL);
  // Episodennummern
- let n=1,m=1;STORY.forEach(c=>{if(c.season===2)c.num=TP('season2')+' · '+TP('episode')+' '+(m++);else if(c.id==='prologo')c.num=TP('prologue');else if(c.id==='epilogo')c.num=TP('epilogue');else c.num=TP('episode')+' '+(n++)});
+ let n=1,m=1,o=1;STORY.forEach(c=>{if(c.season===3)c.num=TP('season3')+' · '+TP('episode')+' '+(o++);else if(c.season===2)c.num=TP('season2')+' · '+TP('episode')+' '+(m++);else if(c.id==='prologo')c.num=TP('prologue');else if(c.id==='epilogo')c.num=TP('epilogue');else c.num=TP('episode')+' '+(n++)});
 }
 function buildRom(){if(!ROMLANGS.includes(LT))return;const R=(typeof TXR!=='undefined'&&TXR[LT])||{};const T=TX[LT]||{};
  for(const id in R){if(T[id]!=null)ROMMAP.set(stripMk(T[id]).trim(),R[id])}
@@ -3667,7 +4097,7 @@ function init(){
  sun=new THREE.DirectionalLight(0xfff6e0,0.62);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);const sc=sun.shadow.camera;sc.left=-26;sc.right=26;sc.top=26;sc.bottom=-26;sc.near=1;sc.far=140;sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.04;scene.add(sun);scene.add(sun.target);
  const sg=new THREE.BufferGeometry();const sp=[];for(let i=0;i<1400;i++){const v=new THREE.Vector3().randomDirection?new THREE.Vector3().randomDirection():new THREE.Vector3(Math.random()-0.5,Math.random()-0.5,Math.random()-0.5).normalize();if(v.y<-0.1)v.y=-v.y;v.multiplyScalar(300);sp.push(v.x,v.y,v.z)}
  sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:2,sizeAttenuation:false,transparent:true,opacity:0,fog:false}));scene.add(stars);
- buildWorld();buildWorld2();buildWorld3();buildExtras();
+ buildWorld();buildWorld2();buildWorld3();if(typeof buildWorld4==='function')buildWorld4();buildExtras();
  player=chibi(lookOf());scene.add(player);pRig=player.userData.rig;
  const p=S.pos&&S.pos.length===3&&S.story?S.pos:STORY[0].start;teleport(p[0],p[1],p[2],true);
  clock3=new THREE.Clock();bindUI();loop();
@@ -3727,6 +4157,7 @@ function updatePlayer(dt,t){let ix=0,iz=0;if(!uiBlock()){if(keys.KeyW||keys.Arro
   spd=(run?7.2:4.2)*Math.min(1,len);let nx=player.position.x+mx*spd*dt,nz=player.position.z+mz*spd*dt;[nx,nz]=collide(nx,nz);[nx,nz]=bound(nx,nz);
   player.position.x=nx;player.position.z=nz;player.userData.head=Math.atan2(mx,mz);lastMove=t;sitting=false;sitLift=0}
  moveSpd+=((spd/4.2)-moveSpd)*Math.min(1,dt*10);
+ if(spd>0&&jumpY===0&&!sitting){stepAcc+=spd*dt;if(stepAcc>1.5){stepAcc=0;try{Amb.step()}catch(e){}}}else if(spd===0)stepAcc=1.2;
  if(jumpY>0||vy>0){vy-=16*dt;jumpY=Math.max(0,jumpY+vy*dt);if(jumpY===0)vy=0}
  const gy=groundY(player.position.x,player.position.z,curReg);player.position.y=gy+jumpY+(sitting?(sitLift||-0.05):0);
  const n=normalAt(player.position.x,player.position.z,curReg);const hq=new THREE.Quaternion().setFromAxisAngle(up,player.userData.head||0);const tq=new THREE.Quaternion().setFromUnitVectors(up,n).multiply(hq);
@@ -3735,7 +4166,7 @@ function updatePlayer(dt,t){let ix=0,iz=0;if(!uiBlock()){if(keys.KeyW||keys.Arro
  animChar(player,t,moveSpd*(run?1.6:1),actT>t?actKind:(sitting?'sit':''),typeof actT0!=='undefined'?t-actT0:0);if(pRig.scarf)pRig.scarf.rotation.x=0.3+moveSpd*0.5+Math.sin(t*6)*0.08*moveSpd;
  if(lying&&len>0.1)lying=false;
  const reg=regionAt(player.position.x,player.position.z);if(reg!==curReg){curReg=reg;onRegion()}}
-let sitting=false,lying=false,sitLift=0,camAct=0;
+let sitting=false,lying=false,sitLift=0,camAct=0,stepAcc=1.2;
 function bound(x,z){const r=curReg;if(r.b){return [Math.max(r.b[0],Math.min(r.b[1],x)),Math.max(r.b[2],Math.min(r.b[3],z))]}const [cx,cz,rr]=r.disc;const dx=x-cx,dz=z-cz,d=Math.hypot(dx,dz);if(d>rr)return [cx+dx/d*rr,cz+dz/d*rr];return [x,z]}
 function collide(x,z){const pr=0.38;for(const c of COLL){if(Math.abs(c.x-x)>16||Math.abs(c.z-z)>16)continue;
   if(c.t==='c'){const dx=x-c.x,dz=z-c.z,d=Math.hypot(dx,dz),m=c.r+pr;if(d<m&&d>0.0001){x=c.x+dx/d*m;z=c.z+dz/d*m}}
@@ -3831,6 +4262,7 @@ function interact(ob,fromClick){if(!ob)return;if(dlg){nextLine();return}
  if(tr==='train'){if(ob.reg==='tren'){openTrain();return}if(!regionUnlocked('tren')&&!isStepObj&&!(s&&s.go==='tren')){locked(TP('noticket'));return}
   doAct(ob,null,true,isStepObj?s.f:null);if(isStepObj&&s.f==='la taquilla')openCard(ob,s.f);if(isStepObj)completeStep();boardTrain(ob.reg,isStepObj?900:200);return}
  if(tr==='space'){if(!regionUnlocked('b612')&&!isStepObj){openCard(ob,mainKey(ob));return}if(isStepObj){openCard(ob,s.f);completeStep();const r0=curReg;setTimeout(()=>{if(curReg===r0&&!modalOpen&&!dlg)openTravel()},900);return}if(!modalOpen)openTravel();return}
+ if(tr==='plane'){if(isStepObj)completeStep();if(!modalOpen)openPlane();return}
  const act=ob.o.act&&DICT[ob.o.act]?ob.o.act:null;
  doAct(ob,act,isStepObj&&s.say,isStepObj?s.f:null);
  const key=isStepObj?s.f:mainKey(ob);if(key)openCard(ob,key);
@@ -3867,20 +4299,21 @@ function startChapter(jump){const c=CH();S.story.max=Math.max(S.story.max||0,S.s
  if(p)fadeTo(()=>{teleport(p[0],p[1],p[2]);go()});else go()}
 // Startpunkte für jede Episode (Checkpoints)
 const CP={colegio:[33.5,-12,PI/2],bar:[-33.5,-6,-PI/2],feria:[50,20,PI/2],playa:[614,30.6,PI],puerto:[628,-4,PI/2],faro:[562,-4,-PI/2],tren:[0,523.6,PI],montana:[900,34,PI],cima:[900,-32,PI],plaza:[-18.4,17,PI/2],mercado:[-6,-9,PI],cafe:[12,-8,PI],panaderia:[-14,-4,-PI/2],parque:[-26,-22,PI*0.75],biblioteca:[15.5,17,PI/2],bus:[10,25,PI*0.5],campo:[314,30.6,PI],granja:[290,8,-PI/2],estacion:[300,-34,PI],desierto:[-286,30.6,PI],pozo:[-286,-14,PI],observatorio:[-322,-24,PI],b612:[0,-396.6,PI],rosa:[0,-396.6,PI],rey:[60,-396.6,PI],vanidoso:[120,-396.6,PI],negocios:[240,-396.6,PI],farolero:[300,-396.8,PI],geografo:[360,-396.6,PI]};
-function playFrom(i){if(!(i>=0&&i<STORY.length))return;S.story=Object.assign(S.story||{},{max:REACH(),ch:i,step:0,fin:false,v:4});save();closeModal();if(!S.started){S.started=true;$('#start').classList.add('hide');document.body.classList.add('playing');try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}pickVoice()}startChapter(true);updateStats()}
+function playFrom(i){if(!(i>=0&&i<STORY.length))return;S.story=Object.assign(S.story||{},{max:REACH(),ch:i,step:0,fin:false,v:CL_ON?5:4});save();closeModal();if(!S.started){S.started=true;$('#start').classList.add('hide');document.body.classList.add('playing');try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}pickVoice()}startChapter(true);updateStats()}
 function openCheckpoints(){const mx=REACH(),cur=S.story?S.story.ch:-1;
  showModal(`<h2>${U('cpTitle')}</h2><p class="sub">${U('cpText')}</p><div class="eps">${STORY.map((c,i)=>i>mx?'':`<button class="ep cp ${i===cur?'now':''}" data-cp="${i}"><span class="epn">${esc(c.num)}</span><span class="ept"><b>${esc(c.t)}</b><small>${esc(c.de)}${i===cur&&S.story&&!S.story.fin&&S.story.step>0?' · '+U('youHere',{a:S.story.step+1,b:c.steps.length}):''}</small></span><span class="go-s">${U('fromHere')}</span></button>`).join('')}</div>`,'cp');
  $('#modal').querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>playFrom(+b.dataset.cp))}
 // Spielstand als Code oder Datei übertragen
 function encodeSave(){const w={};for(const k in S.w)if(DICT[k]){const x=S.w[k];w[k]=[x.b,Math.round(x.d/6e4),x.c,x.x,Math.round(x.s/6e4)]}
- const o={v:2,lt:LT,st:S.story,dr:S.draws||[],w,lk:S.look,p:S.pos,tm:S.time,sn:S.sunsets||0};return 'PE2-'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+ const o={v:2,lt:LT,st:S.story,dr:S.draws||[],w,lk:S.look,p:S.pos,tm:S.time,sn:S.sunsets||0,ac:S.act||{}};return 'PE2-'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
 function decodeSave(code){const s=String(code).replace(/\s+/g,'').replace(/^PE2-/,'');const o=JSON.parse(decodeURIComponent(escape(atob(s))));if(o.v!==2||!o.w)throw new Error('no save');
- const w={};for(const k in o.w){const a=o.w[k];w[k]={b:a[0],d:a[1]*6e4,c:a[2],x:a[3],s:a[4]*6e4}}return {w,story:o.st||null,draws:o.dr||[],look:o.lk||null,pos:o.p||null,time:o.tm||9*60,sunsets:o.sn||0}}
+ const w={};for(const k in o.w){const a=o.w[k];w[k]={b:a[0],d:a[1]*6e4,c:a[2],x:a[3],s:a[4]*6e4}}return {w,story:o.st||null,draws:o.dr||[],look:o.lk||null,pos:o.p||null,time:o.tm||9*60,sunsets:o.sn||0,act:o.ac||{},lt:o.lt||null}}
 function openSaveModal(){const code=encodeSave();const n=Object.keys(S.w).filter(k=>DICT[k]).length;
  showModal(`<h2>${U('saveTitle')}</h2><p class="sub">${U('saveText')}</p>
-  <h3>${U('saveTake')}</h3><p class="sub">${S.story?esc(CH().num+' · '+CH().t):U('noProgress')} · ${n} ${U('words')} · ${(S.draws||[]).length} / 7 ${U('drawings')}</p><textarea id="sv-code" readonly>${esc(code)}</textarea><div class="row left"><button class="go" id="sv-copy">${U('copy')}</button><button class="ghost" id="sv-file">${U('saveFile')}</button></div>
+  <h3>${U('saveTake')}</h3><p class="sub">${S.story?esc(CH().num+' · '+CH().t):U('noProgress')} · ${n} ${U('words')} · ${(S.draws||[]).length} / 7 ${U('drawings')}</p><textarea id="sv-code" readonly>${esc(code)}</textarea><div class="row left"><button class="go" id="sv-copy">${U('copy')}</button><button class="ghost" id="sv-file">${U('saveFile')}</button></div><p class="sub">${U('linkText')}</p><div class="row left"><button class="go" id="sv-link">${U('linkCopy')}</button></div>
   <h3>${U('load')}</h3><p class="sub">${U('loadText')}</p><textarea id="sv-in" placeholder="PE2-…"></textarea><div class="row left"><button class="go" id="sv-load">${U('loadCode')}</button><label class="ghost filebtn">${U('chooseFile')}<input type="file" id="sv-up" accept=".txt,text/plain"></label></div><div id="sv-msg" class="sub"></div>`,'save');
  $('#sv-copy').onclick=async()=>{try{await navigator.clipboard.writeText(code);$('#sv-copy').textContent=U('copied')}catch(e){const t=$('#sv-code');t.focus();t.select();$('#sv-copy').textContent=U('selected')}};
+ $('#sv-link').onclick=async()=>{const url=location.href.split('#')[0]+'#s='+code;try{if(navigator.share&&isTouch){await navigator.share({title:'Pueblo Estrella',url});return}await navigator.clipboard.writeText(url);$('#sv-link').textContent=U('copied')}catch(e){const t=$('#sv-code');t.value=url;t.focus();t.select();$('#sv-link').textContent=U('selected')}};
  $('#sv-file').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code],{type:'text/plain'}));a.download='pueblo-estrella-spielstand.txt';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
  const load=txt=>{let d;try{d=decodeSave(txt)}catch(e){$('#sv-msg').textContent=U('badCode');return}const b=$('#sv-load');if(!b.dataset.sure){b.dataset.sure=1;b._d=d;b.textContent=U('sure');$('#sv-msg').textContent=`${U('found')}: ${d.story?STORY[Math.min(d.story.ch,STORY.length-1)].t:U('start0')} · ${Object.keys(d.w).length} ${U('words')}`;return}
   Object.assign(S,b._d);S.started=false;try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}location.reload()};
@@ -3900,9 +4333,13 @@ let doneDue=false;function chapterDone(){doneDue=false;const c=CH();c.words.forE
   <div class="diary-snip"><div class="dl">${esc(TP('diary'))}</div><p>${diaryHTML(c)}</p>${RM(c.diary[0])}<small>${esc(c.diary[1])}</small></div>
   <div class="row"><button class="ghost" id="ov-rev">${U('practice5')}</button><button class="go" id="ov-next">${S.story.ch>=STORY.length-1?U('toEnd'):U('next')}</button></div></div>`,'done');
  $('#ov-next').onclick=()=>{closeOv();nextChapter()};$('#ov-rev').onclick=()=>{closeOv();startQuiz(shuffle(c.words.slice()).slice(0,5),TP('review')+' · '+c.t,{after:nextChapter})}}
-function nextChapter(){const wasEp=CH().id==='epilogo';S.story.ch++;S.story.step=0;if(wasEp&&S.story.ch<STORY.length){save();showEnding(true);return}if(S.story.ch>=STORY.length){S.story.fin=true;S.story.ch=STORY.length-1;S.story.step=CH().steps.length;save();computeAvail();refreshTargets();renderObjective();showEnding();return}save();startChapter()}
-function showEnding(s1){const n=Object.keys(S.w).filter(k=>DICT[k]).length;
- if(!s1){showOv(`<div class="tc done"><div class="tc-num">${esc(TP('s2end'))}</div><h2>${esc(STORY[STORY.length-1].t)}</h2><div class="tc-de">${U('s2endDe')}</div><p>${U('s2endText',{n,m:Object.keys(S.w).filter(k=>DICT[k]&&DICT[k].lvl).length})}</p><p class="tc-big">${esc(TP('done!'))}</p><div class="row"><button class="ghost" id="ov-lv">${U('seeLevel')}</button><button class="go" id="ov-go">${U('explore')}</button></div></div>`,'end');$('#ov-go').onclick=closeOv;$('#ov-lv').onclick=()=>{closeOv();openBook('nivel')};return}
+function nextChapter(){const wasEp=CH().id==='epilogo',pSeason=CH().season;S.story.ch++;S.story.step=0;if(pSeason===2&&S.story.ch<STORY.length&&STORY[S.story.ch].season===3){save();showSeasonEnd();return}if(wasEp&&S.story.ch<STORY.length){save();showEnding(true);return}if(S.story.ch>=STORY.length){S.story.fin=true;S.story.ch=STORY.length-1;S.story.step=CH().steps.length;save();computeAvail();refreshTargets();renderObjective();showEnding();return}save();startChapter()}
+// Ende von Staffel 2, wenn danach Chile kommt
+function showSeasonEnd(){const n=Object.keys(S.w).filter(k=>DICT[k]).length,c=STORY[S.story.ch-1];
+ showOv(`<div class="tc done"><div class="tc-num">${esc(TP('s2end'))}</div><h2>${esc(c.t)}</h2><div class="tc-de">${U('s2endDe')}</div><p>${U('s2endText',{n,m:Object.keys(S.w).filter(k=>DICT[k]&&DICT[k].lvl).length})}</p><p>${U('s3teaser')}</p><div class="row"><button class="go" id="ov-go">${U('s3start')}</button></div></div>`,'end');
+ $('#ov-go').onclick=()=>{closeOv();startChapter()}}
+function showEnding(s1){const n=Object.keys(S.w).filter(k=>DICT[k]).length,s3=STORY[STORY.length-1].season===3;
+ if(!s1){showOv(`<div class="tc done"><div class="tc-num">${esc(TP(s3?'s3end':'s2end'))}</div><h2>${esc(STORY[STORY.length-1].t)}</h2><div class="tc-de">${U(s3?'s3endDe':'s2endDe')}</div><p>${U('s2endText',{n,m:Object.keys(S.w).filter(k=>DICT[k]&&DICT[k].lvl).length})}</p><p class="tc-big">${esc(TP('done!'))}</p><div class="row"><button class="ghost" id="ov-lv">${U('seeLevel')}</button><button class="go" id="ov-go">${U('explore')}</button></div></div>`,'end');$('#ov-go').onclick=closeOv;$('#ov-lv').onclick=()=>{closeOv();openBook('nivel')};return}
  showOv(`<div class="tc done"><div class="tc-num">${esc(TP('fin'))}</div><h2>${esc(TP('found7'))}</h2><div class="tc-de">${esc(TPn('found7'))}</div>
   <div class="draws">${[1,2,3,4,5,6,7].map(i=>`<canvas width="150" height="110" data-draw="${i}"></canvas>`).join('')}</div>
   <p>${U('end1Text',{n})}</p>
@@ -3940,6 +4377,10 @@ let trainLeaving=false;function openTrain(){if(trainLeaving)return;const opts=Ob
  showModal(`<h2>${esc(TP('whereOff'))}</h2><p class="sub">${U('nextHalt')}</p><div class="dest">${opts.map(k=>`<button data-go="${k}"><b>${esc(TSTOPS[k].es)}</b><span>${esc(TSTOPS[k].de)}</span></button>`).join('')}<button data-go="stay"><b>${esc(TP('notYet'))}</b><span>${U('stayTrain')}</span></button></div>`,'travel');
  $('#modal').querySelectorAll('.dest button').forEach(b=>b.onclick=()=>{const k=b.dataset.go;closeModal();if(k==='stay')return;const st=TSTOPS[k];toast(esc(TP('nextStation'))+esc(st.es),st.de);if(S.sound)speak(TP('nextStation')+st.es);
   trainLeaving=true;setTimeout(()=>fadeTo(()=>{trainLeaving=false;teleport(st.x,st.z,st.r)}),2000)})}
+// Flugzeug zwischen Stadt, Valparaíso und Atacama (Staffel 3)
+function openPlane(){if(typeof FLY==='undefined')return;const opts=Object.keys(FLY).filter(k=>k!==curReg.id&&canGo(k));if(!opts.length){toast(U('nowhere'));return}
+ const nm=k=>stopNm(FLY[k]);showModal(`<h2>${esc(TP('flyWhere'))}</h2><div class="dest">${opts.map(k=>`<button data-go="${k}"><b>${esc(nm(k)[0])}</b><span>${esc(nm(k)[1])}</span></button>`).join('')}</div>`,'travel');
+ $('#modal').querySelectorAll('.dest button').forEach(b=>b.onclick=()=>{const st=FLY[b.dataset.go];closeModal();toast('✈ '+esc(nm(b.dataset.go)[0]),nm(b.dataset.go)[1]);fadeTo(()=>teleport(st.x,st.z,st.r))})}
 function openTravel(){const opts=REGIONS.filter(r=>r.disc&&r.id!==curReg.id&&canGo(r.id)).map(r=>({k:r.id,es:placeName(r),de:TPx('reg.'+r.id,NL)!=='reg.'+r.id?TPx('reg.'+r.id,NL):(ZONES[r.id]?ZONES[r.id].de:'')}));
  if(curReg.env==='space'){['desierto','costa','campo','pueblo'].forEach(k=>{if(canGo(k)){const st=STOPS[k];opts.push({k:'E:'+k,es:TP('earth')+' · '+st.es,de:U('backEarth')+': '+st.de})}})}
  if(!opts.length){toast(U('noGoal'));return}
@@ -3947,9 +4388,17 @@ function openTravel(){const opts=REGIONS.filter(r=>r.disc&&r.id!==curReg.id&&can
  $('#modal').querySelectorAll('.dest button').forEach(b=>b.onclick=()=>{const k=b.dataset.go;closeModal();
   if(k.startsWith('E:')){const st=STOPS[k.slice(2)];fadeTo(()=>teleport(st.x,st.z-3,0));return}const r=REGIONS.find(x=>x.id===k);fadeTo(()=>teleport(r.disc[0],r.disc[1]+3.4,PI))})}
 // ---------- Lernstand ----------
-const INT=[0,10*60e3,24*3600e3,3*24*3600e3,7*24*3600e3,16*24*3600e3];
+const INT=[0,10*60e3,24*3600e3,3*24*3600e3,7*24*3600e3,16*24*3600e3,35*24*3600e3,90*24*3600e3];
+// Tägliche Wiederholung: geübte Wörter je Tag, Serie, Tagesziel
+const DAYGOAL=15;
+function dayKey(t){const d=new Date(t==null?now():t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function todayN(){return (S.act&&S.act[dayKey()])||0}
+function logAct(){S.act=S.act||{};const k=dayKey();S.act[k]=(S.act[k]||0)+1;const ks=Object.keys(S.act).sort();while(ks.length>60)delete S.act[ks.shift()];
+ if(S.act[k]===DAYGOAL){toast(U('goalDone'));try{chime()}catch(e){}}}
+function streak(){const a=S.act||{};const d=new Date(now());d.setHours(12,0,0,0);if(!a[dayKey(+d)])d.setDate(d.getDate()-1);let n=0;while(a[dayKey(+d)]){n++;d.setDate(d.getDate()-1)}return n}
+function srsLine(){const n=streak();return (n?'🔥 '+(n===1?U('streak1'):U('streak',{n}))+' · ':'')+U('today',{a:todayN(),b:DAYGOAL})}
 function seen(k,quiet){const d=DICT[k];if(!d||S.w[k])return false;S.w[k]={s:now(),b:0,d:now(),c:0,x:0};if(!quiet){toast(`${U('newWord')}${artHTML(k)}`,d.de,k);chime()}updateStats();save();return true}
-function grade(k,ok){const w=S.w[k]||(S.w[k]={s:now(),b:0,d:now(),c:0,x:0});if(ok){w.b=Math.min(5,w.b+1);w.c++;w.d=now()+INT[w.b]}else{w.b=Math.min(1,w.b);w.x++;w.d=now()+INT[1]/2}save()}
+function grade(k,ok){const w=S.w[k]||(S.w[k]={s:now(),b:0,d:now(),c:0,x:0});logAct();if(ok){w.b=Math.min(INT.length-1,w.b+1);w.c++;w.d=now()+INT[w.b]}else{w.b=Math.min(1,w.b);w.x++;w.d=now()+INT[1]/2}save()}
 const learned=k=>S.w[k]&&S.w[k].b>=2;
 function dueList(){return Object.keys(S.w).filter(k=>DICT[k]&&S.w[k].d<=now()).sort((a,b)=>S.w[a].d-S.w[b].d)}
 const PKEYS=DICT_ORDER.filter(k=>DICT[k].caps.length);
@@ -3989,7 +4438,7 @@ function wakeAudio(){try{if(!actx)actx=new (window.AudioContext||window.webkitAu
  try{if(speechSynthesis.paused)speechSynthesis.resume();
   // Handys erlauben Sprachausgabe erst, nachdem sie einmal direkt beim Tippen gestartet wurde
   if(!speechUnlocked){speechUnlocked=true;const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang=LOCALE[LT];speechSynthesis.speak(u)}}catch(e){}
- try{if(S.started)Music.start()}catch(e){}}
+ try{if(S.started){Music.start();Amb.start()}}catch(e){}}
 addEventListener('pointerdown',wakeAudio,true);addEventListener('keydown',wakeAudio,true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)wakeAudio()});
 let actx=null;function chime(){try{if(!actx)return;if(actx.state==='suspended')actx.resume();const t=actx.currentTime;[784,988,1319].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*0.07);g.gain.linearRampToValueAtTime(0.07,t+i*0.07+0.02);g.gain.exponentialRampToValueAtTime(0.001,t+i*0.07+0.35);o.connect(g).connect(actx.destination);o.start(t+i*0.07);o.stop(t+i*0.07+0.4)})}catch(e){}}
@@ -4083,15 +4532,15 @@ function answer(a,btn){const Q=quiz.qs[quiz.i];if(Q.done)return;Q.done=true;cons
  grade(Q.k,ok);if(ok)quiz.ok++;else quiz.wrong.push(Q.k);blip(ok);if(S.sound)speak(d.es);
  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${esc(TP(ok?'great':'almost'))}</b> ${!ok?esc(U('right')+d.es+' – '+d.de):note?esc(note):''}${d.ex?`<div class="fbx">${esc(d.ex)}<small>${esc(d.exde)}</small></div>`:''}<button class="next">${quiz.i<quiz.qs.length-1?U('next'):U('done')}</button></div>`;
  $('#fb .next').onclick=nextQ;setTimeout(()=>{const n=$('#fb .next');if(n)n.focus()},30)}
-function nextQ(){if(!quiz)return;quiz.i++;if(quiz.i<quiz.qs.length){renderQ();return}quiz.finished=true;
- $('#qz').innerHTML=`<div class="res"><div class="big">${quiz.ok} / ${quiz.qs.length}</div><p>${quiz.ok===quiz.qs.length?esc(TP('perfect')):U('goodJob')}</p><div class="row"><button class="go" id="qclose">${U('next')}</button></div></div>`;
- $('#qclose').onclick=closeModal;updateStats()}
+function nextQ(){if(!quiz)return;quiz.i++;if(quiz.i<quiz.qs.length){renderQ();return}quiz.finished=true;const more=quiz.opt.review&&dueList().length;
+ $('#qz').innerHTML=`<div class="res"><div class="big">${quiz.ok} / ${quiz.qs.length}</div><p>${quiz.ok===quiz.qs.length?esc(TP('perfect')):U('goodJob')}</p><p class="srsl">${esc(srsLine())}</p><div class="row">${more?`<button class="ghost" id="qmore">${U('more5')}</button>`:''}<button class="go" id="qclose">${U('next')}</button></div></div>`;
+ $('#qclose').onclick=closeModal;if(more)$('#qmore').onclick=()=>{closeModal();startReview()};updateStats()}
 function startReview(){const due=dueList();if(!due.length){showModal(`<h2>${U('allDone')}</h2><p class="sub">${U('nothingDue')}</p>`,'info');return}
- startQuiz(due.slice(0,5),TP('review'))}
+ startQuiz(due.slice(0,5),TP('review'),{review:true})}
 // ---------- Cuaderno ----------
 let bookTab='historia',bookSearch='';
 function openBook(tab){bookTab=tab||bookTab;closeCard();showModal('<div id="bk"></div>','book');renderBook()}
-function renderBook(){const tabs=[['historia',TP('tab.story')],['nivel',U('tab.level')],['diario',TP('tab.diary')],['palabras',TP('tab.words')],['pp',TP('book')],['help',U('tab.help')]];const cur=S.story?S.story.ch:0;const fin=S.story&&S.story.fin;
+function renderBook(){const tabs=[['historia',TP('tab.story')],['nivel',U('tab.level')],['repaso',U('srsTab')],['diario',TP('tab.diary')],['palabras',TP('tab.words')],['pp',TP('book')],['help',U('tab.help')]];const cur=S.story?S.story.ch:0;const fin=S.story&&S.story.fin;
  let h=`<h2>${esc(TP('notebook'))}</h2><div class="btabs">${tabs.map(([k,l])=>`<button class="${k===bookTab?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div><div class="bbody">`;
  if(bookTab==='historia'){h+=`<p class="sub">${U('histText')}</p><div class="row left"><button class="mini" id="bk-cp">${U('cpTitle')}</button><button class="mini" id="bk-save">${U('saveBtn')}</button></div><div class="eps">`;
   STORY.forEach((c,i)=>{const done=fin||i<cur,now_=!fin&&i===cur,vis=i<=cur+1||fin;
@@ -4103,6 +4552,18 @@ function renderBook(){const tabs=[['historia',TP('tab.story')],['nivel',U('tab.l
   ${row(U('lvBase',{B:esc(TP('book'))}),G.base,U('lvBaseSub'))}${row('B1',G.B1,U('lvB1Sub'))}${row('B2',G.B2,U('lvB2Sub'))}
   <div class="est"><div class="lvh"><b>${U('est')}</b><span>${U('goalB2')}</span></div><div class="big">≈ ${est.toLocaleString(LOCALE[NL])}</div><div class="bar"><i class="s2" style="width:${Math.min(100,est/4500*100)}%"></i></div>
   <small>${U('estText',{b:lB,left:Math.max(0,4000-est).toLocaleString(LOCALE[NL])})}</small></div>`}
+ if(bookTab==='repaso'){const ks=Object.keys(S.w).filter(k=>DICT[k]);const c=[0,0,0,0];ks.forEach(k=>{const b=S.w[k].b;c[b>=6?3:b>=4?2:b>=2?1:0]++});
+  const due=dueList().length,tom=ks.filter(k=>S.w[k].d>now()&&S.w[k].d<=now()+24*3600e3).length,a=S.act||{};
+  const days=[];for(let i=13;i>=0;i--){const d=new Date(now());d.setHours(12,0,0,0);d.setDate(d.getDate()-i);days.push([a[dayKey(+d)]||0,d])}const mx=Math.max(DAYGOAL,...days.map(x=>x[0]));
+  const COL=['#f6d36a','#f3a25b','var(--leaf)','#4a8fd8'],tot=Math.max(1,ks.length);let x0=0;
+  const hard=ks.filter(k=>S.w[k].x>=2&&S.w[k].b<4).sort((p,q)=>S.w[q].x-S.w[p].x).slice(0,12);
+  h+=`<p class="sub">${U('srsIntro')}</p><div class="srs-top"><div><b>🔥 ${streak()}</b><small>${U('streakL')}</small></div><div><b>${todayN()} / ${DAYGOAL}</b><small>${U('todayL')}</small></div><div><b>${due}</b><small>${U('dueL')}</small></div></div>
+  <div class="row left"><button class="mini" id="bk-rev" ${due?'':'disabled'}>${U('dailyT')}</button></div>
+  <div class="lv"><div class="lvh"><b>${U('last14')}</b><span>${U('dueTom',{n:tom})}</span></div><div class="days">${days.map(([n,d],i)=>`<i class="${n?'':'z'} ${i===13?'t':''}" style="height:${Math.max(4,n/mx*100)}%" title="${d.toLocaleDateString(LOCALE[NL])}: ${n}"></i>`).join('')}</div></div>
+  <div class="lv"><div class="lvh"><b>${U('boxesT')}</b><span>${ks.length}</span></div><div class="bar">${c.map((n,i)=>{const w=n/tot*100;const r=`<i style="left:${x0}%;width:${w}%;background:${COL[i]};border-radius:0"></i>`;x0+=w;return r}).join('')}</div>
+  <div class="bxl">${c.map((n,i)=>`<span><i style="background:${COL[i]}"></i>${U('bx'+i)} ${n}</span>`).join('')}</div></div>
+  ${hard.length?`<div class="lv"><div class="lvh"><b>${U('hard')}</b><button class="mini" id="bk-hard">${U('hardBtn')}</button></div><div class="hardw">${hard.map(k=>`<span>${esc(DICT[k].es)}</span>`).join('')}</div></div>`:''}`;
+  setTimeout(()=>{const r=$('#bk-rev');if(r)r.onclick=()=>{closeModal();startReview()};const hb=$('#bk-hard');if(hb)hb.onclick=()=>{closeModal();startQuiz(shuffle(hard.slice()).slice(0,5),U('hard'))}},0)}
  if(bookTab==='diario'){h+=`<div class="draws">${[1,2,3,4,5,6,7].map(i=>`<figure><canvas width="150" height="110" data-draw="${i}"></canvas><figcaption>${(S.draws||[]).includes(i)?esc(DRAWINGS[i].es):'?'}</figcaption></figure>`).join('')}</div>`;
   const done=STORY.filter((c,i)=>fin||i<cur);if(!done.length)h+=`<p class="sub">${U('diaryEmpty')}</p>`;
   done.forEach((c,i)=>{h+=`<div class="page"><div class="dl">${esc(c.num)} · ${esc(c.t)}</div><p class="hand">${diaryHTML(c)}</p><details><summary>${esc(LNAME[NL])}</summary><p>${esc(c.diary[1])}</p></details></div>`})}
@@ -4129,12 +4590,14 @@ function renderStart(){const L=lookOf();const sw=(k,lab)=>`<div class="sw"><span
  $('#start .cr').innerHTML=`<div class="lrow">${langPick('s')}</div>${L.ears==='blackcat'?'':sw('skin',U('skin'))+sw('hair',U('hair'))+sw('shirt',U('shirt'))+sw('pants',U('pants'))}<div class="sw"><span>${U('ears')}</span><div class="ears">${EARS.map(([k,l])=>`<button class="e ${L.ears===k?'on':''}" data-ear="${k}">${l}</button>`).join('')}</div></div><label class="tg"><input type="checkbox" id="scarf" ${L.scarf?'checked':''}> ${U('scarf')}</label>`;bindLangPick('s');
  const has=!!S.story;$('#go').textContent=has?U('continue'):TP('begin');$('#newgame').style.display=has?'block':'none';
  if(has)$('#go-sub').textContent=S.story.fin?U('freeExplore'):`${CH().num} · ${CH().t}`+(STEP()?` – ${U('goalOf',{a:S.story.step+1,b:CH().steps.length})}: ${STEP().es}`:'');else $('#go-sub').textContent='';$('#b-cp').style.display=has?'':'none';
+ if(has&&Object.keys(S.w).length&&!S.story.needStart){const due=dueList().length;const d=document.createElement('div');d.className='srsl';d.innerHTML=`${esc(srsLine())} · ${esc(U('dueNow',{n:due}))}${due?` <button class="linkbtn inl" id="s-rev">${U('dailyT')}</button>`:''}`;$('#go-sub').appendChild(d);
+  const sr=$('#s-rev');if(sr)sr.onclick=()=>{beginPlay();setTimeout(()=>{if(!modalOpen)startReview()},700)}}
  $('#start').querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{const L=lookOf();L[b.dataset.sw]=+b.dataset.c;S.look=L;rebuildPlayer();renderStart();save()});
  $('#start').querySelectorAll('[data-ear]').forEach(b=>b.onclick=()=>{const L=lookOf();L.ears=b.dataset.ear;L.tail=b.dataset.ear==='fox'?'fox':b.dataset.ear==='cat'?'cat':b.dataset.ear==='blackcat'?'blackcat':null;S.look=L;rebuildPlayer();renderStart();save()});
  $('#scarf').onchange=e=>{const L=lookOf();L.scarf=e.target.checked?0xffd23f:null;S.look=L;rebuildPlayer();save()}}
 const isTouch=matchMedia('(pointer: coarse)').matches;
 function beginPlay(){if(S.story&&S.story.max==null)S.story.max=S.story.ch;if(S.story&&S.story.needStart){delete S.story.needStart;save();try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}pickVoice();S.started=true;$('#start').classList.add('hide');document.body.classList.add('playing');camSnap=true;startChapter();updateStats();return}try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}pickVoice();S.started=true;$('#start').classList.add('hide');document.body.classList.add('playing');camSnap=true;
- if(!S.story){S.story={ch:0,step:0,max:0,v:4};S.draws=[];save();startChapter()}else{computeAvail();refreshTargets();resumeSpot();renderObjective();if(CH().time!=null&&!S.story.fin)S.time=CH().time*60;toast(U('goal')+esc(STEP()?STEP().es:TP('exploreT'))+(STEP()?RM(STEP().es):''),STEP()?STEP().de:'')}updateStats()}
+ if(!S.story){S.story={ch:0,step:0,max:0,v:CL_ON?5:4};S.draws=[];save();startChapter()}else{computeAvail();refreshTargets();resumeSpot();renderObjective();if(CH().time!=null&&!S.story.fin)S.time=CH().time*60;toast(U('goal')+esc(STEP()?STEP().es:TP('exploreT'))+(STEP()?RM(STEP().es):''),STEP()?STEP().de:'')}updateStats()}
 function bindUI(){if(S.story)computeAvail();renderStart();updateStats();
  $('#pts').innerHTML=U('pts',{n:STORY.length});applyTemplateText();
  $('#go').onclick=beginPlay;$('#b-cp').onclick=openCheckpoints;$('#b-save').onclick=openSaveModal;$('#newgame').onclick=()=>{if($('#newgame').dataset.sure){S.story=null;S.w={};S.draws=[];S.pos=null;save();const p=STORY[0].start;teleport(p[0],p[1],p[2]);beginPlay()}else{$('#newgame').dataset.sure=1;$('#newgame').textContent=U('newSure')}};
@@ -4182,7 +4645,14 @@ function validate(){const miss=[];const kOK=k=>DICT[k];
   if(s.at){if(s.at[0]==='#'?!OBJS.some(o=>o.o.tag===s.at.slice(1)):!OBJS.some(o=>o.words.includes(s.at)))miss.push(c.id+' at '+s.at)}})});
  const core=new Set();STORY.forEach(c=>c.words.forEach(k=>core.add(k)));
  return {missing:miss,core:core.size,chapters:STORY.length,objs:OBJS.length}}
-function boot(){try{init();window.__ok=validate();$('#loading').remove()}catch(e){console.error(e);$('#loading').textContent=U('loadErr')+': '+e.message}}
+// Spielstand aus einem Link (…#s=PE2-…) übernehmen
+function linkSave(){const h=location.hash;if(!/^#s=PE2-/.test(h))return;let d;try{d=decodeSave(decodeURIComponent(h.slice(3)))}catch(e){history.replaceState(null,'',location.href.split('#')[0]);return}
+ showModal(`<h2>${U('linkFound')}</h2><p class="sub">${d.story?esc(STORY[Math.min(d.story.ch,STORY.length-1)].t):U('start0')} · ${Object.keys(d.w).length} ${U('words')} · ${(d.draws||[]).length} / 7 ${U('drawings')}</p><p class="sub">${U('linkAsk')}</p><div class="row"><button class="ghost" id="lk-no">${U('linkNo')}</button><button class="go" id="lk-yes">${U('linkYes')}</button></div>`,'save');
+ const clear=()=>history.replaceState(null,'',location.href.split('#')[0]);
+ $('#lk-no').onclick=()=>{clear();closeModal()};
+ $('#lk-yes').onclick=()=>{clear();const lt=d.lt||LT;delete d.lt;const st=Object.assign({},S,d,{started:false});
+  try{localStorage.setItem(lt==='es'?'pueblo-estrella-v2':'pueblo-estrella-v2-'+lt,JSON.stringify(st));if(lt!==LT)localStorage.setItem(LKEY,JSON.stringify({n:NL===lt?(lt==='es'?'de':'es'):NL,t:lt}))}catch(e){}location.reload()}}
+function boot(){try{init();window.__ok=validate();$('#loading').remove();linkSave()}catch(e){console.error(e);$('#loading').textContent=U('loadErr')+': '+e.message}}
 if(document.readyState==='complete')boot();else window.addEventListener('load',boot);
 
 // Feste Texte im HTML in die Muttersprache bringen
@@ -4196,9 +4666,11 @@ setInterval(()=>{if(!S.started||!S.story||S.story.fin||doneDue||STEP()||ovOpen||
 const Music=(()=>{let master=null,timer=0,next=0,step=0,on=false;const SEQS={
  day:{bpm:84,ch:[[57,64,69,72,76],[55,62,67,71,74],[53,60,65,69,72],[52,59,64,68,71]]},          // Am G F E
  city:{bpm:92,ch:[[60,64,67,72,76],[57,64,69,72,76],[53,60,65,69,72],[55,62,67,71,74]]},        // C Am F G
- night:{bpm:66,ch:[[57,64,69,72,76],[53,60,65,69,72],[50,57,62,65,69],[52,59,64,68,71]]}};      // Am F Dm E
+ night:{bpm:66,ch:[[57,64,69,72,76],[53,60,65,69,72],[50,57,62,65,69],[52,59,64,68,71]]},      // Am F Dm E
+ sea:{bpm:76,ch:[[60,67,72,76,79],[65,72,77,81,84],[62,69,74,77,81],[67,74,79,83,86]]},          // C F Dm G
+ space:{bpm:58,ch:[[60,67,71,76,79],[65,72,76,81,84],[57,64,69,72,79],[62,69,72,77,81]]}};      // Cmaj7 Fmaj7 Am7 Dm7
  const pat=[0,2,1,3,2,4,3,2];
- function mood(){const r=curReg||{};if(r.disc||r.env==='space'||(typeof isNight==='function'&&isNight()))return 'night';if(/^s2|ciudad|piso|metro/.test((CH()&&CH().id)||'')||r.city)return 'city';return 'day'}
+ function mood(){const r=curReg||{};if(r.disc||r.env==='space')return 'space';if((r.id==='costa'||r.id==='valpo')&&!(typeof isNight==='function'&&isNight()))return 'sea';if((typeof isNight==='function'&&isNight()))return 'night';if(/^s2|ciudad|piso|metro/.test((CH()&&CH().id)||'')||r.city)return 'city';return 'day'}
  function hz(m){return 440*Math.pow(2,(m-69)/12)}
  function pluck(m,t,v){const o=actx.createOscillator(),o2=actx.createOscillator(),g=actx.createGain(),f=actx.createBiquadFilter();
   o.type='triangle';o2.type='sine';o.frequency.value=hz(m);o2.frequency.value=hz(m)*2.003;f.type='lowpass';f.frequency.setValueAtTime(2600,t);f.frequency.exponentialRampToValueAtTime(700,t+0.9);
@@ -4214,8 +4686,63 @@ const Music=(()=>{let master=null,timer=0,next=0,step=0,on=false;const SEQS={
    master.gain.setTargetAtTime(0.09,actx.currentTime,1.2);next=actx.currentTime+0.1;timer=setInterval(tick,120)},
   stop(){if(!on)return;on=false;clearInterval(timer);try{master.gain.setTargetAtTime(0,actx.currentTime,0.3)}catch(e){}},
   get on(){return on}}})();
+// ---------- Geräusche je Ort: Vögel, Meer, Wind, Stadt, Menschen, Grillen, Zug – und Schritte ----------
+const Amb=(()=>{let on=false,master=null,timer=0,cur='',grp=null,wb=null,bb=null,clackT=0;
+ const SC={country:{wind:[0.018,700],ev:{bird:0.16}},night:{wind:[0.01,500],ev:{cricket:0.4}},sea:{waves:0.11,wind:[0.012,1100],ev:{gull:0.035}},
+  mount:{wind:[0.05,420],ev:{bird:0.02}},desert:{wind:[0.035,900]},dnight:{wind:[0.02,600],ev:{cricket:0.25}},feria:{crowd:0.05,ev:{clap:0.02}},
+  city:{hum:0.06,ev:{horn:0.012}},citynight:{hum:0.035,ev:{cricket:0.08}},crowd:{crowd:0.045},metro:{rumble:0.07},room:{hum:0.008},
+  bus:{rumble:0.06},train:{rumble:0.07,clack:1},space:{drone:0.03}};
+ function buf(brown){if(brown&&bb)return bb;if(!brown&&wb)return wb;const n=actx.sampleRate*3,b=actx.createBuffer(1,n,actx.sampleRate),d=b.getChannelData(0);let l=0;
+  for(let i=0;i<n;i++){const w=Math.random()*2-1;if(brown){l=(l+0.02*w)/1.02;d[i]=l*3.5}else d[i]=w*0.6}
+  // weicher Übergang am Schleifenende
+  for(let i=0;i<2000;i++){const k=i/2000;d[n-2000+i]=d[n-2000+i]*(1-k)+d[i]*k}if(brown)bb=b;else wb=b;return b}
+ function noise(brown,dest){const s=actx.createBufferSource();s.buffer=buf(brown);s.loop=true;s.loopStart=0.05;s.loopEnd=s.buffer.duration-0.05;s.start(actx.currentTime,Math.random()*2);s.connect(dest);return s}
+ function filt(type,f,q){const x=actx.createBiquadFilter();x.type=type;x.frequency.value=f;x.Q.value=q||0.7;return x}
+ function gain(v,dest){const g=actx.createGain();g.gain.value=v;if(dest)g.connect(dest);return g}
+ function lfo(param,rate,depth){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=rate;g.gain.value=depth;o.connect(g);g.connect(param);o.start();return o}
+ function build(key){const sc=SC[key]||{};const G=gain(0,master);const src=[];G.mod=[];
+  if(sc.wind){const g=gain(sc.wind[0],G),f=filt('bandpass',sc.wind[1],0.6);f.connect(g);src.push(noise(false,f));G.mod.push(()=>{const t=actx.currentTime;g.gain.setTargetAtTime(sc.wind[0]*(0.45+Math.random()*1.1),t,1.2);f.frequency.setTargetAtTime(sc.wind[1]*(0.7+Math.random()*0.7),t,1.5)})}
+  if(sc.waves){const g=gain(sc.waves*0.55,G),f=filt('lowpass',700);f.connect(g);src.push(noise(true,f));src.push(lfo(g.gain,0.12,sc.waves*0.5));src.push(lfo(f.frequency,0.12,420))}
+  if(sc.crowd){const g=gain(sc.crowd,G),f=filt('bandpass',520,1.3),f2=filt('bandpass',1150,2);f.connect(g);f2.connect(g);src.push(noise(false,f));src.push(noise(false,f2));
+   G.mod.push(()=>g.gain.setTargetAtTime(sc.crowd*(0.6+Math.random()*0.8),actx.currentTime,0.15))}
+  if(sc.hum){const g=gain(sc.hum,G),f=filt('lowpass',380);f.connect(g);src.push(noise(true,f));G.mod.push(()=>g.gain.setTargetAtTime(sc.hum*(0.7+Math.random()*0.6),actx.currentTime,0.8))}
+  if(sc.rumble){const g=gain(sc.rumble,G),f=filt('lowpass',180);f.connect(g);src.push(noise(true,f));src.push(lfo(g.gain,0.7,sc.rumble*0.25))}
+  if(sc.drone){const g=gain(sc.drone,G);[55,82.4,110.3].forEach((fr,i)=>{const o=actx.createOscillator();o.type='sine';o.frequency.value=fr;o.connect(g);o.start();src.push(o);src.push(lfo(o.frequency,0.05+i*0.03,0.6))})}
+  G.src=src;G.sc=sc;G.gain.setTargetAtTime(1,actx.currentTime,1.2);return G}
+ function drop(G){if(!G)return;const t=actx.currentTime;G.gain.setTargetAtTime(0,t,0.8);setTimeout(()=>{G.src.forEach(s=>{try{s.stop()}catch(e){}});try{G.disconnect()}catch(e){}},4000)}
+ function tone(type,f0,f1,t,dur,v,dest,fq){const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+Math.min(0.02,dur/4));g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  if(fq){const f=filt('bandpass',fq,3);o.connect(f);f.connect(g)}else o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+0.05)}
+ function burst(t,dur,v,f,type,dest){const s=actx.createBufferSource();s.buffer=buf(false);const x=filt(type||'lowpass',f,1),g=actx.createGain();
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);s.connect(x);x.connect(g);g.connect(dest||master);s.start(t,Math.random()*2);s.stop(t+dur+0.02)}
+ const EV={
+  bird(d){const t=actx.currentTime,n=2+(Math.random()*4|0),b=2200+Math.random()*1800;for(let i=0;i<n;i++)tone('sine',b*(0.9+Math.random()*0.2),b*(1.2+Math.random()*0.5),t+i*0.11,0.07,0.035,d)},
+  gull(d){const t=actx.currentTime;for(let i=0;i<2+(Math.random()*2|0);i++)tone('sawtooth',1300,750,t+i*0.42,0.34,0.03,d,1400)},
+  cricket(d){const t=actx.currentTime,f=4300+Math.random()*600;for(let i=0;i<3;i++)tone('sine',f,f,t+i*0.045,0.03,0.012,d)},
+  horn(d){const t=actx.currentTime;tone('square',415,415,t,0.22,0.008,d,900);tone('square',523,523,t,0.22,0.006,d,900)},
+  clap(d){const t=actx.currentTime;for(let i=0;i<4+(Math.random()*4|0);i++)burst(t+i*0.19+Math.random()*0.02,0.05,0.05,1800,'bandpass',d)}};
+ function key(){const r=curReg||{};const n=typeof isNight==='function'&&isNight();
+  if(r.env==='space')return 'space';if(r.id==='tren')return 'train';if(r.id==='bus')return 'bus';
+  if(r.env==='in')return r.id==='bar'?'crowd':r.id==='metro'?'metro':'room';
+  if(r.id==='costa'||r.id==='valpo')return 'sea';if(r.id==='montana')return 'mount';if(r.id==='desierto')return n?'dnight':'desert';if(r.id==='feria')return 'feria';
+  if(r.city||r.id==='ciudad')return n?'citynight':'city';return n?'night':'country'}
+ function tick(){if(!on||!actx)return;try{master.gain.setTargetAtTime(speechSynthesis.speaking?0.45:1,actx.currentTime,0.25)}catch(e){}
+  const k=key();if(k!==cur){drop(grp);cur=k;grp=build(k)}const sc=grp.sc;
+  if(Math.random()<0.25)grp.mod.forEach(f=>f());
+  if(sc.ev)for(const e in sc.ev)if(Math.random()<sc.ev[e]*0.25)EV[e](grp);
+  if(sc.clack&&actx.currentTime>clackT){const t=actx.currentTime;burst(t,0.06,0.07,500,'lowpass',grp);burst(t+0.16,0.06,0.06,500,'lowpass',grp);clackT=t+1.3}}
+ return{start(){if(on||!S.music||!actx)return;on=true;if(!master){master=actx.createGain();master.gain.value=1;master.connect(actx.destination)}cur='';timer=setInterval(tick,250)},
+  stop(){if(!on)return;on=false;clearInterval(timer);drop(grp);grp=null;cur=''},
+  // Schritte: Untergrund je Ort
+  step(){if(!on||!actx)return;const r=curReg||{},t=actx.currentTime;const v=0.05+Math.random()*0.02;
+   if(r.env==='desert'||r.id==='costa'||r.id==='feria')burst(t,0.09,v*0.9,900,'lowpass');
+   else if(r.env==='in'||r.env==='bus')burst(t,0.05,v*0.8,1700,'bandpass');
+   else if(r.env==='space')burst(t,0.07,v*0.5,600,'lowpass');
+   else if(r.id==='pueblo'||r.id==='ciudad')burst(t,0.05,v,2300,'bandpass');
+   else burst(t,0.08,v*0.8,1300,'lowpass')},
+  get key(){return cur}}})();
 if(S.music==null)S.music=true;
-function toggleMusic(){S.music=!S.music;save();if(S.music){wakeAudio();Music.start()}else Music.stop();renderMusicBtn()}
+function toggleMusic(){S.music=!S.music;save();if(S.music){wakeAudio();Music.start();Amb.start()}else{Music.stop();Amb.stop()}renderMusicBtn()}
 function renderMusicBtn(){const b=$('#b-mus');if(b){b.classList.toggle('off',!S.music);b.setAttribute('aria-label',U(S.music?'musicOff':'musicOn'))}}
 
 function voiceBox(){const vs=voicesFor();const cur=esVoice&&esVoice.name;const want=(S.voice||{})[LT]||'';
@@ -4466,3 +4993,4 @@ function startAction(ob,act,stepKey){if(!player||!pRig)return;const t=clock3.ela
  if(spec[3]&&ob.g&&!OFX.some(f=>f.g===ob.g)){const box=new THREE.Box3().setFromObject(ob.g),sz=box.getSize(new THREE.Vector3());
   if(spec[3]==='hide'){if(Math.max(sz.x,sz.y,sz.z)<1.6)OFX.push({g:ob.g,kind:'hide',t0:t,s0:ob.g.scale.clone()})}
   else OFX.push({g:ob.g,kind:'shake',t0:t+(pose==='throw'?0.75:0.3),rz:ob.g.rotation.z,rx:ob.g.rotation.x})}}
+if(typeof KEYPOSE3!=='undefined')Object.assign(KEYPOSE,KEYPOSE3);

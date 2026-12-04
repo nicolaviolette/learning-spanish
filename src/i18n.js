@@ -154,7 +154,7 @@ function applyLang(){
  DRAWINGS.forEach((x,i)=>{if(!x)return;const a=x.es,b=x.de;x.es=segIn('draw'+i,a,b,LT);x.de=segIn('draw'+i,a,b,NL)});
  for(let i=0;i<CHAPTERS.length;i++)CHAPTERS[i]=segIn('cap'+i,CHAPTERS[i],'',NL);
  // Episodennummern
- let n=1,m=1;STORY.forEach(c=>{if(c.season===2)c.num=TP('season2')+' · '+TP('episode')+' '+(m++);else if(c.id==='prologo')c.num=TP('prologue');else if(c.id==='epilogo')c.num=TP('epilogue');else c.num=TP('episode')+' '+(n++)});
+ let n=1,m=1,o=1;STORY.forEach(c=>{if(c.season===3)c.num=TP('season3')+' · '+TP('episode')+' '+(o++);else if(c.season===2)c.num=TP('season2')+' · '+TP('episode')+' '+(m++);else if(c.id==='prologo')c.num=TP('prologue');else if(c.id==='epilogo')c.num=TP('epilogue');else c.num=TP('episode')+' '+(n++)});
 }
 function buildRom(){if(!ROMLANGS.includes(LT))return;const R=(typeof TXR!=='undefined'&&TXR[LT])||{};const T=TX[LT]||{};
  for(const id in R){if(T[id]!=null)ROMMAP.set(stripMk(T[id]).trim(),R[id])}

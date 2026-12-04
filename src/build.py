@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.abspath(OUT))
 rd = lambda f: open(os.path.join(D, f), encoding='utf8').read()
 
 LANGFILES = ['lang_words.js', 'lang_words2.js', 'lang_alias.js', 'lang_story.js', 'lang_story2.js', 'lang_ui2.js'] + \
-    sorted(f for f in os.listdir(D) if f.startswith('lang_x_'))
+    sorted(f for f in os.listdir(D) if f.startswith('lang_x_')) + ['lang_cl.js', 'lang_cl2.js']
 TABLES = ['W', 'TXD', 'TXR', 'TPH2', 'SIGNS2', 'WALIAS']
 CORE = ['es', 'de']          # klein, immer eingebaut
 
@@ -32,8 +32,8 @@ for l in langs:
     open(os.path.join(ROOT, 'lang', l + '.js'), 'w', encoding='utf8').write(body)
     ver[l] = hashlib.md5(body.encode()).hexdigest()[:8]
 
-game = '\n'.join(rd(f) for f in ['data.js', 'models.js', 'world.js', 'world2.js', 'world3.js', 'story2.js', 'story.js',
-                                   'lang_ui.js']) + '\n' + coreJs + '\n'.join(rd(f) for f in ['i18n.js', 'engine.js', 'ui.js', 'actions.js'])
+game = '\n'.join(rd(f) for f in ['data.js', 'models.js', 'world.js', 'world2.js', 'world3.js', 'story3.js', 'world4.js', 'story2.js', 'story.js',
+                                   'lang_ui.js', 'lang_ui3.js']) + '\n' + coreJs + '\n'.join(rd(f) for f in ['i18n.js', 'engine.js', 'ui.js', 'actions.js'])
 open(os.path.join(ROOT, 'game.js'), 'w', encoding='utf8').write(game)
 gv = hashlib.md5(game.encode()).hexdigest()[:8]
 
