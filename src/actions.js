@@ -223,3 +223,4 @@ function startAction(ob,act,stepKey){if(!player||!pRig)return;const t=clock3.ela
  if(spec[3]&&ob.g&&!OFX.some(f=>f.g===ob.g)){const box=new THREE.Box3().setFromObject(ob.g),sz=box.getSize(new THREE.Vector3());
   if(spec[3]==='hide'){if(Math.max(sz.x,sz.y,sz.z)<1.6)OFX.push({g:ob.g,kind:'hide',t0:t,s0:ob.g.scale.clone()})}
   else OFX.push({g:ob.g,kind:'shake',t0:t+(pose==='throw'?0.75:0.3),rz:ob.g.rotation.z,rx:ob.g.rotation.x})}}
+if(typeof KEYPOSE3!=='undefined')Object.assign(KEYPOSE,KEYPOSE3);
