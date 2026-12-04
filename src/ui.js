@@ -416,7 +416,8 @@ function validate(){const miss=[];const kOK=k=>DICT[k];
   if(s.at){if(s.at[0]==='#'?!OBJS.some(o=>o.o.tag===s.at.slice(1)):!OBJS.some(o=>o.words.includes(s.at)))miss.push(c.id+' at '+s.at)}})});
  const core=new Set();STORY.forEach(c=>c.words.forEach(k=>core.add(k)));
  return {missing:miss,core:core.size,chapters:STORY.length,objs:OBJS.length}}
-window.addEventListener('load',()=>{try{init();window.__ok=validate();$('#loading').remove()}catch(e){console.error(e);$('#loading').textContent=U('loadErr')+': '+e.message}});
+function boot(){try{init();window.__ok=validate();$('#loading').remove()}catch(e){console.error(e);$('#loading').textContent=U('loadErr')+': '+e.message}}
+if(document.readyState==='complete')boot();else window.addEventListener('load',boot);
 
 // Feste Texte im HTML in die Muttersprache bringen
 function applyTemplateText(){document.documentElement.lang=NL;document.querySelectorAll('[data-u]').forEach(e=>{e.textContent=U(e.dataset.u)});document.querySelectorAll('[data-ua]').forEach(e=>{const v=U(e.dataset.ua);e.setAttribute('aria-label',v);e.setAttribute('title',v)});

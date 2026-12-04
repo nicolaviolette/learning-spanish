@@ -25,7 +25,7 @@ Zwei Staffeln mit 52 Episoden – im Stil von *Life is Strange*: Deine Oma Carme
 
 ## Aufbau
 
-Die Website ist eine einzige Datei: `index.html`. Sie wird aus den Quellen in `src/` gebaut:
+Die Website besteht aus `index.html` (Seite + kleiner Lader), `game.js` (das Spiel mit Spanisch und Deutsch) und `lang/xx.js` (je eine Datei pro weiterer Sprache). Geladen werden nur die beiden Sprachen, die man gewählt hat – so startet das Spiel auch auf dem Handy schnell. Alles wird aus den Quellen in `src/` gebaut:
 
 | Datei | Inhalt |
 |---|---|
@@ -39,6 +39,7 @@ Die Website ist eine einzige Datei: `index.html`. Sie wird aus den Quellen in `s
 | `src/engine.js` | 3D-Engine: Szene, Bewegung, Kamera |
 | `src/ui.js` | Story-Ablauf, Lernsystem, Oberfläche |
 | `src/actions.js` | Aktionen: passende Pose für jede Aufgabe, Gegenstand in der Hand, kleine Effekte und Nahkamera |
+| `src/loader.js` | Lader: liest die Sprachwahl und lädt nur die nötigen Sprachpakete, dann `game.js` |
 | `src/i18n.js` | Sprachwahl, Übersetzungslogik, automatisches Markieren der Lernwörter |
 | `src/lang_words.js` | Wörter und Beispielsätze auf Englisch, Französisch, Portugiesisch, Italienisch |
 | `src/lang_words2.js` | Wörter und Beispielsätze auf Plattdeutsch, Japanisch, Chinesisch, Koreanisch (mit Umschrift) |
